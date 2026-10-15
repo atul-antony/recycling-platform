@@ -58,7 +58,7 @@ CREATE TABLE audit.data_dictionary (
     table_name    VARCHAR(60)  NOT NULL,
     column_name   VARCHAR(60)  NOT NULL,
     data_type     VARCHAR(40)  NOT NULL,
-    unit          VARCHAR(30),
+    unit          VARCHAR(80),
     definition    VARCHAR(500) NOT NULL,
     source        VARCHAR(200),
     transformation VARCHAR(500),

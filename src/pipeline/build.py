@@ -25,6 +25,7 @@ CHECKSUM_TABLES = {
     "dw.fact_rurality": ["council_code", "ur_scheme", "ur_class"],
     "dw.fact_land_area": ["council_code", "source"],
     "dw.dim_council": ["council_code"],
+    "dw.fact_lgbf_waste": ["council_code", "year", "indicator_code"],
 }
 
 
@@ -132,7 +133,9 @@ def run(eng: Engine) -> int:
                                        c.staging["stg.urc2020_dz"], councils),
                 validate.v14_deprivation(cur["dw.fact_deprivation"], c.staging["stg.simd_dz"], councils),
                 validate.v15_per_person(b.fact, cur["dw.fact_population"], c.staging["stg.sepa_per_person"]),
-                validate.v16_land_area(cur["dw.fact_land_area"])]
+                validate.v16_land_area(cur["dw.fact_land_area"]),
+                validate.v17_lgbf_recycling(cur["dw.fact_lgbf_waste"], b.fact),
+                validate.v18_lgbf_coverage(cur["dw.fact_lgbf_waste"], councils)]
 
     if any(r.severity == "stop" and not r.passed for r in results):
         return _finish(eng, run_id, results, "stopped")

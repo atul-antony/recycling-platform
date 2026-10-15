@@ -4,6 +4,9 @@ Newest first. Each entry: date, decision, reason, who agreed.
 
 | Date | Decision | Reason | Agreed |
 |---|---|---|---|
+| 2026-10-15 | LGBF waste indicators added (ENV01a/ENV02a costs per premises, ENV06 recycling rate, ENV07a satisfaction); costs used in real terms (2024-25 prices); LGBF year label 2024-25 mapped to year 2024 | Official, annual, all 32 councils; the year mapping is confirmed by ENV06 matching SEPA's calendar-year rate for 345+ of 352 council-years from 2014 | Atul |
+| 2026-10-15 | LGBF ENV06 kept as a check only (V17), not used as the recycling series | For 2011-13 LGBF holds earlier SEPA figures (up to 13.5 pp higher for Na h-Eileanan Siar and Orkney), likely before SEPA's compost modelling; the SEPA series stays the source | Atul |
+| 2026-10-15 | Collection services table (hand-compiled 15 Oct 2026) saved in Raw Data but not loaded | It is a current snapshot; loading waits for the group's decision on RQ1 | Atul |
 | 2026-10-15 | Land area for density: NRS mid-2025 Table 4 confirmed as primary | NRS and SG 2014 land area agree within 0.34% for all 32 councils; the boundary file is up to 15% larger (mean 3.6%), probably a different coastline and some water, so it is kept for maps only | Atul |
 | 2026-10-15 | Rurality uses URC 2022 as published; differences from a URC 2020 data-zone build are logged (V13b), not reconciled | The 2022 edition reclassifies parts of North and South Lanarkshire from Other urban to Large urban (shifts up to 29 pp); the Drivers member should know the variable depends on the edition | Atul |
 | 2026-10-15 | Deprivation (SIMD 2020v2) is one value per council, from the 2017 data-zone populations in the lookup | SIMD is not annual; models must treat it as time-invariant | Spec |

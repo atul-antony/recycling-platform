@@ -112,3 +112,27 @@ Generated from `docs/dictionary.yaml` by `python -m pipeline build`. Do not edit
 | area_km2 | numeric | no | km2 | Land area; hectares / 100 for the SG and boundary sources |  |
 | is_primary | boolean | no |  | true for the source used for density (NRS) |  |
 | release_id | character varying | no |  | Release | dw.dim_release |
+
+## dw.ref_lgbf_indicator
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| indicator_code | character varying | no |  | LGBF indicator code (ENV01a, ENV02a, ENV06, ENV07a) | LGBF Indicator_Information.csv |
+| title | character varying | no |  | Indicator title as published |  |
+| unit | character varying | yes |  | Unit as published |  |
+| reporting_period | character varying | yes |  | Annual, or 3 Year Aggregates for satisfaction |  |
+| series_break | character varying | yes |  | Published series-break note |  |
+
+## dw.fact_lgbf_waste
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | no | GSS code | Council | LGBF names matched via dw.council_name_map |
+| year | smallint | no |  | First calendar year of the LGBF label (2024-25 -> 2024). For ENV06 this is SEPA's calendar year (checked by V17); for costs it is the financial year starting April of that year; for ENV07a the last year of a 3-year rolling window |  |
+| indicator_code | character varying | no |  | LGBF indicator | dw.ref_lgbf_indicator |
+| fin_year | character | no |  | Year label as published (e.g. 2024-25) |  |
+| value_cash | numeric | yes | GBP per premises / proportion 0-1 | Indicator value in cash terms | LGBF_Data_Table_Cash.csv |
+| value_real | numeric | yes | GBP per premises at 2024-25 prices / proportion | Indicator value in real terms | LGBF_Data_Table_Real.csv |
+| numerator_cash | numeric | yes | GBP thousand (costs) | Numerator, e.g. net expenditure on waste collection |  |
+| denominator | numeric | yes | premises | Denominator |  |
+| release_id | character varying | no |  | Release | dw.dim_release |

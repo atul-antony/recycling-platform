@@ -269,7 +269,8 @@ def v15_per_person(fact: pd.DataFrame, pop: pd.DataFrame, pp: pd.DataFrame, rel_
             "note": "generated tonnes per person: SEPA table vs SEPA tonnes / NRS mid-2024"}
            for r in bad.itertuples()]
     return Result("V15", "SEPA per-person 2024", "log", bad.empty and len(j) == 32, len(bad),
-                  f"{len(j)} councils within {rel_tol:.0%}; largest {j.rel.abs().max():.2%}", exc)
+                  f"{len(j)} councils compared, tolerance {rel_tol:.0%}: {len(j) - len(bad)} within; "
+                  f"largest {j.rel.abs().max():.2%}", exc)
 
 
 def v16_land_area(area: pd.DataFrame, rel_tol: float = 0.01) -> Result:
@@ -290,3 +291,33 @@ def v16_land_area(area: pd.DataFrame, rel_tol: float = 0.01) -> Result:
                   big.empty and ok_primary, len(big),
                   f"NRS vs SG 2014 max {sg.abs().max():.2%} (tolerance {rel_tol:.0%}); boundary file "
                   f"vs NRS mean {bd.abs().mean():.1%}, max {bd.abs().max():.1%} (info only)", exc)
+
+
+def v17_lgbf_recycling(lgbf: pd.DataFrame, fact: pd.DataFrame, tol: float = 0.1) -> Result:
+    """LGBF ENV06 (SEPA rate re-published by the Improvement Service) vs our series.
+    Confirms the year mapping and shows where LGBF holds an older SEPA vintage."""
+    e = lgbf[lgbf.indicator_code == "ENV06"][["council_code", "year", "value_cash"]]
+    j = e.merge(fact[["council_code", "year", "recycling_rate_pub", "version_flag"]], on=["council_code", "year"])
+    j["diff"] = j.value_cash.astype(float) * 100 - j.recycling_rate_pub.astype(float)
+    bad = j[j["diff"].abs() > tol]
+    exc = [{"rule_id": "V17", "council_code": r.council_code, "year": int(r.year), "release_id": "LGBF_2026",
+            "expected": float(r.recycling_rate_pub), "observed": float(round(r.value_cash * 100, 3)),
+            "diff": float(round(r.diff, 3)), "note": f"LGBF ENV06 vs SEPA rate ({r.version_flag}), pp"}
+           for r in bad.itertuples()]
+    by_year = bad.groupby("year").size().to_dict()
+    return Result("V17", "dw.fact_lgbf_waste ENV06", "log", bad.empty, len(bad),
+                  f"{len(j)} council-years compared, tolerance {tol} pp; {len(j) - len(bad)} agree; "
+                  f"differences by year {by_year}", exc)
+
+
+def v18_lgbf_coverage(lgbf: pd.DataFrame, councils: set[str]) -> Result:
+    """Each waste indicator: all 32 councils in every year it is published."""
+    gaps = []
+    for code, g in lgbf.groupby("indicator_code"):
+        for y, gy in g.groupby("year"):
+            miss = councils - set(gy.council_code)
+            if miss:
+                gaps.append(f"{code} {y}: {len(miss)} missing")
+    spans = {c: f"{g.year.min()}-{g.year.max()}" for c, g in lgbf.groupby("indicator_code")}
+    return Result("V18", "dw.fact_lgbf_waste", "stop", not gaps, len(gaps),
+                  f"years by indicator {spans}; " + ("; ".join(gaps)[:300] if gaps else "no gaps"))

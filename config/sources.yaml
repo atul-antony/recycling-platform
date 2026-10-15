@@ -107,3 +107,22 @@ sources:
     parser: P12
     expected_rows: 32
     sha256: ea821a913bf540827113550e9a10c6fe6aa31f67379a59e63e73b9e126a61d34
+
+  lgbf_cash:
+    path: LGBF (Improvement Service, Sep 2026)/LGBF_Data_Table_Cash.csv
+    release_id: LGBF_2026
+    parser: P13
+    indicators: [ENV01a, ENV02a, ENV06, ENV07a]
+    sha256: d6f0a79e3b6d161075566e51f2eabb70847cd3ba4f414600ca10612bda520530
+
+  lgbf_real:
+    path: LGBF (Improvement Service, Sep 2026)/LGBF_Data_Table_Real.csv
+    release_id: LGBF_2026
+    parser: P13
+    sha256: 690513af7963eb06d12b412a0832000c2866367f49be6092c450661bd1b80710
+
+  lgbf_indicators:
+    path: LGBF (Improvement Service, Sep 2026)/Indicator_Information.csv
+    release_id: LGBF_2026
+    parser: P13
+    sha256: 8b7ee60d43ba405e0b06b52870a8d023ced81fb8e54805a253a1deb156d7e3d5

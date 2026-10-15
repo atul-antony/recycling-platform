@@ -11,6 +11,7 @@ import pandas as pd
 
 from . import config
 from .parsers import context as p
+from .parsers import lgbf as lg
 
 SCOTLAND = "S92000003"
 
@@ -21,6 +22,7 @@ class ContextBuild:
     curated: dict[str, pd.DataFrame] = field(default_factory=dict)
     boundary_hectares: dict[str, float] = field(default_factory=dict)
     unknown_codes: list[tuple[str, str]] = field(default_factory=list)
+    lgbf_indicators: pd.DataFrame | None = None
 
 
 def stage(file_ids: dict[str, int], name_map: dict[str, str]) -> ContextBuild:
@@ -58,6 +60,18 @@ def stage(file_ids: dict[str, int], name_map: dict[str, str]) -> ContextBuild:
     add("stg.land_area", "land_area", p.parse_land_area(raw / s["path"]))
     s = src["boundaries"]
     add("stg.boundary_props", "boundaries", p.parse_boundaries(raw / s["path"], s.get("expected_rows", 32)))
+
+    s = src["lgbf_cash"]
+    lgb = lg.parse_lgbf(raw / s["path"], raw / src["lgbf_real"]["path"], s["indicators"])
+    lgb["council_code"] = lgb.la_name.map(name_map)
+    b.unknown_codes += [("stg.lgbf", n) for n in sorted(lgb.loc[lgb.council_code.isna(), "la_name"].unique())]
+    add("stg.lgbf", "lgbf_cash", lgb)
+    info = pd.read_csv(raw / src["lgbf_indicators"]["path"], encoding="utf-8-sig")
+    info = info[info.Code.isin(s["indicators"])]
+    b.lgbf_indicators = pd.DataFrame({
+        "indicator_code": info.Code, "title": info.Title.str.strip(), "unit": info.Unit,
+        "reporting_period": info.ReportingPeriod,
+        "series_break": info.SeriesBreakText.fillna("").str.replace(r"\s+", " ", regex=True).str[:500]})
     return b
 
 
@@ -109,3 +123,12 @@ def curate(b: ContextBuild, councils: set[str], code_map: dict[str, str], years:
                       "area_km2": bd.hectares / 100, "is_primary": False, "release_id": "SPATIALHUB_LA"}),
     ], ignore_index=True)
     b.boundary_hectares = dict(zip(conform(bd.code, "boundaries"), bd.hectares))
+
+    # LGBF waste indicators: years inside dim_year only (ENV06 2010 is dropped)
+    g = b.staging["stg.lgbf"]
+    g = g[g.year.isin(years) & g.council_code.notna()]
+    b.curated["dw.ref_lgbf_indicator"] = b.lgbf_indicators
+    b.curated["dw.fact_lgbf_waste"] = pd.DataFrame({
+        "council_code": g.council_code, "year": g.year, "indicator_code": g.indicator_code,
+        "fin_year": g.fin_year, "value_cash": g.value_cash, "value_real": g.value_real,
+        "numerator_cash": g.numerator_cash, "denominator": g.denominator, "release_id": "LGBF_2026"})

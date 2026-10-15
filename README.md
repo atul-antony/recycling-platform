@@ -11,7 +11,7 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
 | Done | Next |
 |---|---|
-| All 13 sources (parsers P1-P12): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries; complete 448-row analysis panel; validation V01-V16; audit; data dictionary; 16 tests | Exports for the group, O5 comparison view, v1.0 tag (19-23 Oct) |
+| All sources (parsers P1-P13): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators; complete 448-row analysis panel; validation V01-V18; audit; data dictionary; 18 tests | Exports for the group, O5 comparison view, v1.0 tag (19-23 Oct) |
 
 ## One-time setup on Windows
 

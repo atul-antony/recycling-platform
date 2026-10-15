@@ -77,3 +77,22 @@ def test_kg_per_person_matches_sepa(built):
     assert len(rows) == 32
     diffs = sorted(abs(float(a) - float(b)) / float(b) for a, b in rows)
     assert diffs[-2] < 0.01          # all but one within 1% (Shetland differs by 1.6%; logged as V15)
+
+
+@needs_data
+def test_lgbf_loaded_and_mapped(built):
+    rows = dict(q(built, "SELECT indicator_code, COUNT(*) FROM dw.fact_lgbf_waste GROUP BY 1"))
+    assert rows == {"ENV01a": 416, "ENV02a": 416, "ENV06": 448, "ENV07a": 384}
+    # Aberdeen City 2024-25 collection cost per premises, cash = real (2024-25 prices)
+    v = q(built, "SELECT value_cash, value_real FROM dw.fact_lgbf_waste "
+                 "WHERE council_code='S12000033' AND year=2024 AND indicator_code='ENV01a'")[0]
+    assert float(v[0]) == pytest.approx(57.08) and float(v[1]) == pytest.approx(57.08)
+
+
+@needs_data
+def test_lgbf_recycling_matches_sepa_from_2014(built):
+    """Year mapping check: LGBF ENV06 equals the SEPA rate for almost all years from 2014."""
+    n = q(built, """SELECT COUNT(*) FILTER (WHERE abs(l.value_cash*100 - w.recycling_rate_pub) <= 0.1), COUNT(*)
+                    FROM dw.fact_lgbf_waste l JOIN dw.fact_household_waste w USING (council_code, year)
+                    WHERE l.indicator_code='ENV06' AND l.year >= 2014""")[0]
+    assert n[1] == 352 and n[0] >= 345

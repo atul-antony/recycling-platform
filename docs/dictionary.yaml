@@ -85,3 +85,21 @@ dw.fact_land_area:
   area_km2: {unit: km2, definition: "Land area; hectares / 100 for the SG and boundary sources"}
   is_primary: {definition: "true for the source used for density (NRS)"}
   release_id: {definition: Release, source: dw.dim_release}
+
+dw.ref_lgbf_indicator:
+  indicator_code: {definition: "LGBF indicator code (ENV01a, ENV02a, ENV06, ENV07a)", source: LGBF Indicator_Information.csv}
+  title: {definition: Indicator title as published}
+  unit: {definition: Unit as published}
+  reporting_period: {definition: "Annual, or 3 Year Aggregates for satisfaction"}
+  series_break: {definition: Published series-break note, if any}
+
+dw.fact_lgbf_waste:
+  council_code: {unit: GSS code, definition: Council, transformation: "LGBF names matched via dw.council_name_map"}
+  year: {definition: "First calendar year of the LGBF label (2024-25 -> 2024). For ENV06 this is SEPA's calendar year (checked by V17); for costs it is the financial year starting April of that year; for ENV07a the last year of a 3-year rolling window"}
+  indicator_code: {definition: LGBF indicator, source: dw.ref_lgbf_indicator}
+  fin_year: {definition: Year label as published (e.g. 2024-25)}
+  value_cash: {unit: "GBP per premises / proportion 0-1", definition: Indicator value in cash terms, source: LGBF_Data_Table_Cash.csv}
+  value_real: {unit: "GBP per premises at 2024-25 prices / proportion", definition: Indicator value in real terms, source: LGBF_Data_Table_Real.csv}
+  numerator_cash: {unit: "GBP thousand (costs)", definition: "Numerator, e.g. net expenditure on waste collection"}
+  denominator: {unit: premises, definition: Denominator, e.g. number of premises for refuse collection}
+  release_id: {definition: Release, source: dw.dim_release}

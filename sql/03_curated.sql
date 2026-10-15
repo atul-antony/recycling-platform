@@ -103,3 +103,25 @@ CREATE TABLE dw.fact_land_area (
 );
 -- At most one primary area source per council
 CREATE UNIQUE INDEX ux_land_area_primary ON dw.fact_land_area (council_code) WHERE is_primary;
+
+-- LGBF waste indicators by council and year (year = first year of LGBF label)
+CREATE TABLE dw.ref_lgbf_indicator (
+    indicator_code  VARCHAR(10)  PRIMARY KEY,
+    title           VARCHAR(200) NOT NULL,
+    unit            VARCHAR(40),
+    reporting_period VARCHAR(40),
+    series_break    VARCHAR(500)
+);
+
+CREATE TABLE dw.fact_lgbf_waste (
+    council_code    CHAR(9)      NOT NULL REFERENCES dw.dim_council,
+    year            SMALLINT     NOT NULL REFERENCES dw.dim_year,
+    indicator_code  VARCHAR(10)  NOT NULL REFERENCES dw.ref_lgbf_indicator,
+    fin_year        CHAR(7)      NOT NULL,
+    value_cash      NUMERIC,
+    value_real      NUMERIC,                  -- 2024-25 prices for cost indicators
+    numerator_cash  NUMERIC,
+    denominator     NUMERIC,
+    release_id      VARCHAR(20)  NOT NULL REFERENCES dw.dim_release,
+    PRIMARY KEY (council_code, year, indicator_code)
+);

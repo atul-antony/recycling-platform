@@ -164,3 +164,21 @@ CREATE TABLE stg.sepa_per_person (
     carbon_tpp          NUMERIC,
     PRIMARY KEY (src_file_id, src_row)
 );
+
+-- P13 LGBF waste indicators (cash and real terms joined)
+CREATE TABLE stg.lgbf (
+    src_file_id         INT          NOT NULL REFERENCES stg.source_file,
+    src_row             INT          NOT NULL,           -- row in the cash table
+    indicator_code      VARCHAR(10)  NOT NULL,
+    la_name             VARCHAR(80)  NOT NULL,
+    council_code        CHAR(9)      REFERENCES dw.dim_council,
+    fin_year            CHAR(7)      NOT NULL,           -- e.g. 2024-25
+    year                SMALLINT     NOT NULL,           -- first calendar year of the label
+    value_cash          NUMERIC,
+    numerator_cash      NUMERIC,
+    denominator         NUMERIC,
+    value_real          NUMERIC,
+    numerator_real      NUMERIC,
+    scotland_value_cash NUMERIC,
+    PRIMARY KEY (src_file_id, src_row)
+);

@@ -35,7 +35,10 @@ SELECT w.council_code,
        r.ur1_large_urban, r.ur2_other_urban, r.ur3_accessible_small_towns,
        r.ur4_remote_small_towns, r.ur5_accessible_rural, r.ur6_remote_rural,
        ROUND(p.population / NULLIF(a.area_km2, 0), 1)            AS density_per_km2,
-       s.delta_pp                                                AS seam_delta_pp
+       s.delta_pp                                                AS seam_delta_pp,
+       lc.value_real                                             AS collection_cost_per_premise_real,
+       ld.value_real                                             AS disposal_cost_per_premise_real,
+       ls.value_cash                                             AS refuse_satisfaction_3yr
 FROM dw.fact_household_waste w
 JOIN dw.dim_council c       ON c.council_code = w.council_code
 JOIN dw.dim_year y          ON y.year = w.year
@@ -43,7 +46,10 @@ LEFT JOIN dw.fact_population p  ON p.council_code = w.council_code AND p.year = 
 LEFT JOIN dw.fact_deprivation d ON d.council_code = w.council_code AND d.simd_version = '2020v2'
 LEFT JOIN rur r                 ON r.council_code = w.council_code
 LEFT JOIN dw.fact_land_area a   ON a.council_code = w.council_code AND a.is_primary
-LEFT JOIN dw.seam_estimate s    ON s.council_code = w.council_code;
+LEFT JOIN dw.seam_estimate s    ON s.council_code = w.council_code
+LEFT JOIN dw.fact_lgbf_waste lc ON lc.council_code = w.council_code AND lc.year = w.year AND lc.indicator_code = 'ENV01a'
+LEFT JOIN dw.fact_lgbf_waste ld ON ld.council_code = w.council_code AND ld.year = w.year AND ld.indicator_code = 'ENV02a'
+LEFT JOIN dw.fact_lgbf_waste ls ON ls.council_code = w.council_code AND ls.year = w.year AND ls.indicator_code = 'ENV07a';
 
 -- Original vs revised (and old vs new method) recycling rates, for O5
 CREATE VIEW dw.v_waste_versions_compare AS
