@@ -1,0 +1,109 @@
+"""Export the hand-off tables to CSV for teammates working in Python, R or Excel.
+
+Files are written to data/exports/ with rows in a fixed order, so the same
+database always gives byte-identical files. A manifest records row counts,
+sha256 checksums and the load run they came from.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime, timezone
+
+import pandas as pd
+from sqlalchemy import text
+from sqlalchemy.engine import Engine
+
+from . import config
+
+EXPORT_DIR = config.REPO_ROOT / "data" / "exports"
+
+EXPORTS = {
+    "council_year_panel.csv": (
+        "SELECT * FROM dw.v_council_year_panel ORDER BY council_code, year",
+        "One row per council per year (2011-2024): SEPA waste series plus population, deprivation, "
+        "rurality, density, LGBF costs and satisfaction. The main analysis table."),
+    "waste_versions.csv": (
+        "SELECT * FROM dw.waste_versions ORDER BY council_code, year, release_id, version, method, measure",
+        "Every value from every SEPA release in long form (original, revised, old/new method). For O5."),
+    "waste_versions_compare.csv": (
+        "SELECT * FROM dw.v_waste_versions_compare ORDER BY council_code, year, release_id, method",
+        "Original vs revised recycling rate by council for each revised year, with change in pp."),
+    "seam_estimate.csv": (
+        "SELECT * FROM dw.seam_estimate ORDER BY council_code",
+        "Per-council size of the 2020/21 vintage break (2021 original vs revised rate)."),
+    "lgbf_waste.csv": (
+        "SELECT * FROM dw.fact_lgbf_waste ORDER BY council_code, year, indicator_code",
+        "LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms."),
+    "councils.csv": (
+        "SELECT * FROM dw.dim_council ORDER BY council_code",
+        "Council reference table (GSS codes, names, former codes)."),
+    "data_dictionary.csv": (
+        "SELECT * FROM audit.data_dictionary ORDER BY table_name, column_name",
+        "Column definitions for the curated tables."),
+    "validation_results.csv": (
+        "SELECT rule_id, table_name, severity, passed, rows_failed, detail FROM audit.validation_result "
+        "ORDER BY rule_id, table_name",
+        "Results of every validation rule in the build these files came from."),
+    "exceptions.csv": (
+        "SELECT rule_id, council_code, year, release_id, expected, observed, diff, known, note "
+        "FROM audit.exception ORDER BY rule_id, council_code, year, release_id, note",
+        "Logged issues (tonnage imbalances, cross-source differences), not corrected in the data."),
+}
+
+
+def run(eng: Engine) -> dict:
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    with eng.connect() as c:
+        run_row = c.execute(text("SELECT run_id, status, git_commit FROM audit.load_run "
+                                 "ORDER BY run_id DESC LIMIT 1")).first()
+        if run_row is None or run_row.status != "ok":
+            raise SystemExit("No successful build in the database. Run `python -m pipeline build` first.")
+        files = {}
+        for name, (sql, description) in EXPORTS.items():
+            df = pd.read_sql(text(sql), c)
+            path = EXPORT_DIR / name
+            df.to_csv(path, index=False, lineterminator="\n", encoding="utf-8")
+            files[name] = {"rows": len(df), "columns": len(df.columns),
+                           "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                           "description": description}
+    manifest = {"exported_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                "load_run_id": run_row.run_id, "git_commit": run_row.git_commit, "files": files}
+    (EXPORT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    _write_readme(files)
+    return manifest
+
+
+PANEL_COLUMNS = [
+    ("council_code, council_name", "GSS code and name (32 councils)"),
+    ("year", "Calendar year 2011-2024"),
+    ("period_code", "SEPA definition period: P1 2011-13, P2 2014-21, P3 2022+"),
+    ("compost_modelled", "true for 2011-13 (compost partly modelled by SEPA)"),
+    ("version_flag, release_id", "Which SEPA release the year comes from; sgov_vintage = 2011-20 older vintage"),
+    ("generated_t, recycled_t, other_diversion_t, landfilled_t", "Household waste, tonnes (as published)"),
+    ("recycling_rate_pub", "SEPA's published recycling rate, %"),
+    ("recycling_rate_calc", "recycled_t / generated_t x 100"),
+    ("carbon_tco2e", "Carbon impact, tCO2e (blank 2011-20)"),
+    ("population", "NRS mid-year population"),
+    ("generated_kg_per_person, recycled_kg_per_person", "Tonnes x 1000 / population"),
+    ("simd_q1_share", "Share of population in Scotland's most deprived 20% of data zones (SIMD 2020v2; same every year)"),
+    ("ur1_large_urban ... ur6_remote_rural", "Share of population in each urban-rural class (URC 2022; same every year)"),
+    ("density_per_km2", "Population / NRS land area"),
+    ("seam_delta_pp", "Council's 2021 revised minus original rate: size of the 2020/21 break"),
+    ("collection_cost_per_premise_real, disposal_cost_per_premise_real",
+     "LGBF net cost per premises, GBP at 2024-25 prices (financial year starting April of `year`; from 2012)"),
+    ("refuse_satisfaction_3yr", "LGBF share of adults satisfied with refuse collection, 3-year rolling (from 2013)"),
+]
+
+
+def _write_readme(files: dict) -> None:
+    lines = ["# Exports", "",
+             "Generated by `python -m pipeline export` from a successful build. Do not edit by hand;",
+             "rebuild and re-export instead. Checksums are in `manifest.json`.", "",
+             "| File | Rows | Contents |", "|---|---|---|"]
+    lines += [f"| `{n}` | {f['rows']} | {f['description']} |" for n, f in files.items()]
+    lines += ["", "## council_year_panel.csv columns", "", "| Column | Meaning |", "|---|---|"]
+    lines += [f"| `{c}` | {m} |" for c, m in PANEL_COLUMNS]
+    lines += ["", "Blank cells are values that are not published for that council-year, never zeros.",
+              "Full definitions: `docs/data_dictionary.md`. Decisions behind the data: `docs/decisions.md`.", ""]
+    (EXPORT_DIR / "README.md").write_text("\n".join(lines), encoding="utf-8")

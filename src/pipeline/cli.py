@@ -3,6 +3,7 @@
   check-sources   verify raw file checksums (rule V01)
   init-db         drop and rebuild the schema, load reference tables, verify
   build           init-db + load and validate every source (448-row panel)
+  export          write the hand-off tables to data/exports/ as CSV
 """
 from __future__ import annotations
 
@@ -40,12 +41,22 @@ def cmd_build(_args) -> int:
     return build.run(db.engine())
 
 
+def cmd_export(_args) -> int:
+    from . import export
+    m = export.run(db.engine())
+    for name, f in m["files"].items():
+        print(f"  {name:28} {f['rows']:6} rows")
+    print(f"Exported to data/exports/ from load run {m['load_run_id']}")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="pipeline")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("check-sources").set_defaults(func=cmd_check_sources)
     sub.add_parser("init-db").set_defaults(func=cmd_init_db)
     sub.add_parser("build").set_defaults(func=cmd_build)
+    sub.add_parser("export").set_defaults(func=cmd_export)
     args = p.parse_args(argv)
     return args.func(args)
 

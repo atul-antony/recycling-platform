@@ -1,0 +1,27 @@
+"""Export tests: files written, row counts, identical bytes on re-export."""
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+needs_data = pytest.mark.skipif(
+    not (os.getenv("DB_URL") and os.getenv("RAW_DIR") and Path(os.getenv("RAW_DIR", "")).is_dir()),
+    reason="needs DB_URL and RAW_DIR")
+
+
+@needs_data
+def test_export_is_complete_and_repeatable(tmp_path, monkeypatch):
+    from pipeline import build, db, export
+    monkeypatch.setattr(export, "EXPORT_DIR", tmp_path)
+    eng = db.engine()
+    assert build.run(eng) == 0
+    first = export.run(eng)["files"]
+    assert first["council_year_panel.csv"]["rows"] == 448
+    assert first["seam_estimate.csv"]["rows"] == 32
+    assert first["councils.csv"]["rows"] == 33
+    second = export.run(eng)["files"]
+    assert {k: v["sha256"] for k, v in first.items()} == {k: v["sha256"] for k, v in second.items()}
+    m = json.loads((tmp_path / "manifest.json").read_text())
+    assert set(m["files"]) == set(export.EXPORTS)
+    assert (tmp_path / "README.md").exists()

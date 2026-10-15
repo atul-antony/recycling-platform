@@ -1,0 +1,34 @@
+council_code,council_name,is_council,former_code,code_change_ref,boundary_hectares
+S12000005,Clackmannanshire,True,,,16391.19
+S12000006,Dumfries and Galloway,True,,,667525.68
+S12000008,East Ayrshire,True,,,127034.56
+S12000010,East Lothian,True,,,69948.16
+S12000011,East Renfrewshire,True,,,17424.73
+S12000013,Na h-Eileanan Siar,True,,,327034.79
+S12000014,Falkirk,True,,,31493.22
+S12000017,Highland,True,,,2647404.94
+S12000018,Inverclyde,True,,,17361.5
+S12000019,Midlothian,True,,,35527.2
+S12000020,Moray,True,,,225763.49
+S12000021,North Ayrshire,True,,,90387.45
+S12000023,Orkney Islands,True,,,108654.6
+S12000026,Scottish Borders,True,,,474268.72
+S12000027,Shetland Islands,True,,,165732.4
+S12000028,South Ayrshire,True,,,123468.04
+S12000029,South Lanarkshire,True,,,177401.6
+S12000030,Stirling,True,,,225481.6
+S12000033,Aberdeen City,True,,,20558.97
+S12000034,Aberdeenshire,True,,,633842.98
+S12000035,Argyll and Bute,True,,,716614.27
+S12000036,City of Edinburgh,True,,,27288.67
+S12000038,Renfrewshire,True,,,26924.1
+S12000039,West Dunbartonshire,True,,,18277.46
+S12000040,West Lothian,True,,,43157.8
+S12000041,Angus,True,,,220244.68
+S12000042,Dundee City,True,,,6241.03
+S12000045,East Dunbartonshire,True,,,17448.94
+S12000047,Fife,True,S12000015,SSI 2017/430,137242.81
+S12000048,Perth and Kinross,True,S12000024,SSI 2017/430,542136.33
+S12000049,Glasgow City,True,S12000046,SSI 2018/308,17635.76
+S12000050,North Lanarkshire,True,S12000044,SSI 2018/308,47229.98
+S92000003,Scotland,False,,,

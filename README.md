@@ -11,7 +11,7 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
 | Done | Next |
 |---|---|
-| All sources (parsers P1-P13): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators; complete 448-row analysis panel; validation V01-V18; audit; data dictionary; 18 tests | Exports for the group, O5 comparison view, v1.0 tag (19-23 Oct) |
+| All sources (parsers P1-P13): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators; complete 448-row analysis panel; validation V01-V18; audit; data dictionary; CSV exports; 19 tests | O5 comparison metrics, v1.0 tag (19-23 Oct) |
 
 ## One-time setup on Windows
 
@@ -43,8 +43,13 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
 python -m pipeline check-sources   # every raw file matches its recorded checksum
 python -m pipeline init-db         # drops and rebuilds the schema, loads reference tables only
 python -m pipeline build           # full rebuild: schema + all sources + validation + dictionary
+python -m pipeline export          # CSV copies of the hand-off tables in data/exports/
 pytest -q                          # tests, run in recycling_test (need TEST_DB_URL; data tests also need RAW_DIR)
 ```
+
+**No database?** The latest exports are committed in `data/exports/`, starting
+with `council_year_panel.csv` (see `data/exports/README.md` for every column).
+They are regenerated from a successful build with `python -m pipeline export`.
 
 `init-db` and `build` delete everything in the `stg`, `dw` and `audit` schemas and starts
 again. That is deliberate: the database can always be rebuilt from the raw

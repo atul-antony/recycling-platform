@@ -1,0 +1,81 @@
+table_name,column_name,data_type,unit,definition,source,transformation,nullable
+dw.dim_council,boundary_hectares,numeric,hectares,Area from the council boundary file (loaded later),Spatial Hub boundaries,,True
+dw.dim_council,code_change_ref,character varying,,Statutory instrument that changed the boundary and code,legislation.gov.uk,,True
+dw.dim_council,council_code,character,GSS code,Current 9-character GSS code; S92000003 = Scotland,reference/council_reference.csv,,False
+dw.dim_council,council_name,character varying,,Canonical council name,reference/council_reference.csv,,False
+dw.dim_council,former_code,character,GSS code,"Pre-2018 code, where the code changed",SSI 2017/430; SSI 2018/308,,True
+dw.dim_council,is_council,boolean,,"true for the 32 councils, false for Scotland",reference/council_reference.csv,,False
+dw.dim_year,compost_modelled,boolean,,"true for 2011-13, when SEPA modelled part of compost tonnage from 2014-15 proportions",SEPA quality report,,False
+dw.dim_year,is_forecast,boolean,,Year is in the forecast horizon only,config/sources.yaml,,False
+dw.dim_year,is_observed,boolean,,Year has published SEPA data in the series,config/sources.yaml,,False
+dw.dim_year,period_code,character,,"Definition period: P1 2011-13, P2 2014-21, P3 2022+",reference/definition_periods.csv,,False
+dw.dim_year,year,smallint,,"Calendar year, 2011-2030",config/sources.yaml (series),,False
+dw.fact_deprivation,council_code,character,GSS code,Council,,,False
+dw.fact_deprivation,dz_count,smallint,data zones,Number of 2011 data zones in the council,SIMD 2020v2 data zone lookup,,False
+dw.fact_deprivation,pop_q1,integer,persons,Population in data zones in SIMD quintile 1 (most deprived 20% in Scotland),,,False
+dw.fact_deprivation,pop_q2,integer,persons,Population in SIMD quintile 2,,,False
+dw.fact_deprivation,pop_q3,integer,persons,Population in SIMD quintile 3,,,False
+dw.fact_deprivation,pop_q4,integer,persons,Population in SIMD quintile 4,,,False
+dw.fact_deprivation,pop_q5,integer,persons,Population in SIMD quintile 5 (least deprived),,,False
+dw.fact_deprivation,pop_total,integer,persons,Sum of data-zone populations (2017 base used by SIMD 2020v2),SIMD 2020v2 lookup 'Population',,False
+dw.fact_deprivation,release_id,character varying,,Release,dw.dim_release,,False
+dw.fact_deprivation,share_q1,numeric,proportion 0-1,Share of the council's population living in quintile-1 data zones,,pop_q1 / pop_total (generated column),True
+dw.fact_deprivation,simd_version,character varying,,SIMD edition: 2020v2 (time-invariant; one value per council),,,False
+dw.fact_household_waste,carbon_tco2e,numeric,tCO2e,Carbon impact as published; NULL for 2011-20 (not in the sgov file),,,True
+dw.fact_household_waste,council_code,character,GSS code,Council,all SEPA files,names matched via dw.council_name_map; sgov file already has codes,False
+dw.fact_household_waste,generated_t,numeric,tonnes,Household waste generated,sgov: sum of 'Waste Generated' over 23 categories; otherwise the published column,,True
+dw.fact_household_waste,landfilled_t,numeric,tonnes,Household waste landfilled,as generated_t,,True
+dw.fact_household_waste,null_reason,character varying,,Reason code when a value is missing,dw.ref_reason_code,,True
+dw.fact_household_waste,other_diversion_t,numeric,tonnes,Household waste diverted from landfill other than by recycling,as generated_t,,True
+dw.fact_household_waste,period_code,character,,Definition period in force that year,dw.dim_year,,False
+dw.fact_household_waste,recycled_t,numeric,tonnes,Household waste recycled (incl. composted),as generated_t,,True
+dw.fact_household_waste,recycling_rate_calc,numeric,%,"recycled_t / generated_t x 100, computed in the database",,generated column,True
+dw.fact_household_waste,recycling_rate_pub,numeric,%,"Recycling rate as published by SEPA (1 dp in sgov, 2023 and 2024 files; full precision in 2022 tables)",,,True
+dw.fact_household_waste,release_id,character varying,,SEPA release the row comes from (latest release holding that year),dw.dim_release,,False
+dw.fact_household_waste,src_file_id,integer,,Source file of the row,stg.source_file,,False
+dw.fact_household_waste,src_row,integer,,"Row number as Excel shows it; NULL for sgov rows, which are sums over many CSV rows",,,True
+dw.fact_household_waste,src_sheet,character varying,,Worksheet in the source file; NULL for the sgov CSV,,,True
+dw.fact_household_waste,version_flag,character varying,,"sgov_vintage (2011-20, older vintage), revised (2021, 2023), first_published (2022), current (2024)",,,False
+dw.fact_household_waste,year,smallint,,Calendar year of the waste data,,,False
+dw.fact_land_area,area_km2,numeric,km2,Land area; hectares / 100 for the SG and boundary sources,,,False
+dw.fact_land_area,council_code,character,GSS code,Council,,,False
+dw.fact_land_area,is_primary,boolean,,true for the source used for density (NRS),,,False
+dw.fact_land_area,release_id,character varying,,Release,dw.dim_release,,False
+dw.fact_land_area,source,character varying,,"nrs (NRS mid-2025 Table 4) | sg_land_2014 (SG land area, 2011 data zones) | boundary (Spatial Hub boundary file)",,,False
+dw.fact_lgbf_waste,council_code,character,GSS code,Council,,LGBF names matched via dw.council_name_map,False
+dw.fact_lgbf_waste,denominator,numeric,premises,Denominator,,,True
+dw.fact_lgbf_waste,fin_year,character,,Year label as published (e.g. 2024-25),,,False
+dw.fact_lgbf_waste,indicator_code,character varying,,LGBF indicator,dw.ref_lgbf_indicator,,False
+dw.fact_lgbf_waste,numerator_cash,numeric,GBP thousand (costs),"Numerator, e.g. net expenditure on waste collection",,,True
+dw.fact_lgbf_waste,release_id,character varying,,Release,dw.dim_release,,False
+dw.fact_lgbf_waste,value_cash,numeric,GBP per premises / proportion 0-1,Indicator value in cash terms,LGBF_Data_Table_Cash.csv,,True
+dw.fact_lgbf_waste,value_real,numeric,GBP per premises at 2024-25 prices / proportion,Indicator value in real terms,LGBF_Data_Table_Real.csv,,True
+dw.fact_lgbf_waste,year,smallint,,First calendar year of the LGBF label (2024-25 -> 2024). For ENV06 this is SEPA's calendar year (checked by V17); for costs it is the financial year starting April of that year; for ENV07a the last year of a 3-year rolling window,,,False
+dw.fact_population,council_code,character,GSS code,Council,,,False
+dw.fact_population,population,integer,persons,"Mid-year population estimate, all persons","NRS mid-year estimates time series, Table 3 (rebased series to mid-2025)",,False
+dw.fact_population,release_id,character varying,,Release,dw.dim_release,,False
+dw.fact_population,year,smallint,,"Mid-year (30 June) of the estimate, 2011-2025",,,False
+dw.fact_rurality,council_code,character,GSS code,Council,,,False
+dw.fact_rurality,release_id,character varying,,Release,dw.dim_release,,False
+dw.fact_rurality,share,numeric,proportion 0-1,"Share of the council's Census 2022 population in the class, as published","SG Urban Rural Classification 2022, CA6FOLD sheet",,False
+dw.fact_rurality,ur_class,smallint,,6-fold class 1-6 (Large urban ... Remote rural),dw.ref_ur6_class,,False
+dw.fact_rurality,ur_scheme,character varying,,Classification edition: URC2022,,,False
+dw.ref_lgbf_indicator,indicator_code,character varying,,"LGBF indicator code (ENV01a, ENV02a, ENV06, ENV07a)",LGBF Indicator_Information.csv,,False
+dw.ref_lgbf_indicator,reporting_period,character varying,,"Annual, or 3 Year Aggregates for satisfaction",,,True
+dw.ref_lgbf_indicator,series_break,character varying,,Published series-break note,,,True
+dw.ref_lgbf_indicator,title,character varying,,Indicator title as published,,,False
+dw.ref_lgbf_indicator,unit,character varying,,Unit as published,,,True
+dw.seam_estimate,council_code,character,GSS code,Council,,,False
+dw.seam_estimate,delta_pp,numeric,percentage points,revised - original: estimated size of the 2020/21 vintage break for the council,,generated column,True
+dw.seam_estimate,rate_2021_original,numeric,%,2021 recycling rate as first published,"SEPA (2023) Table 16, ORIGINAL",,True
+dw.seam_estimate,rate_2021_revised,numeric,%,2021 recycling rate after SEPA's revisions,"SEPA (2023) Table 16, REVISED",,True
+dw.waste_versions,council_code,character,GSS code,Council or Scotland (S92000003),,,False
+dw.waste_versions,measure,character varying,,"generated_t, recycled_t, recycled_pct, other_diversion_t, other_diversion_pct, landfilled_t, landfilled_pct, carbon_tco2e",,,False
+dw.waste_versions,method,character varying,,2022 only: new (IBA metals counted as recycled) or old method; otherwise n/a,,,False
+dw.waste_versions,release_id,character varying,,SEPA release,dw.dim_release,,False
+dw.waste_versions,src_file_id,integer,,Source file,stg.source_file,,False
+dw.waste_versions,src_row,integer,,Row number as Excel shows it,,,True
+dw.waste_versions,src_sheet,character varying,,Worksheet,,,True
+dw.waste_versions,value,numeric,"tonnes, % or tCO2e by measure",Value exactly as published,,,True
+dw.waste_versions,version,character varying,,original | revised | first_published | current | restated (a rate repeated in a later file),,,False
+dw.waste_versions,year,smallint,,Calendar year of the waste data,,,False

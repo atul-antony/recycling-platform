@@ -1,0 +1,61 @@
+{
+  "exported_at": "2026-10-15",
+  "load_run_id": 1,
+  "git_commit": "4f9183ad9f9fac12e2886a839b17b90ab5326844",
+  "files": {
+    "council_year_panel.csv": {
+      "rows": 448,
+      "columns": 29,
+      "sha256": "5dc110a691151fe47e778c930763a3f8cb8219395d741cca0391e2b31e9efdc9",
+      "description": "One row per council per year (2011-2024): SEPA waste series plus population, deprivation, rurality, density, LGBF costs and satisfaction. The main analysis table."
+    },
+    "waste_versions.csv": {
+      "rows": 4237,
+      "columns": 10,
+      "sha256": "bf3c2c430744b13064539467c0bcadadcfebc7db66ed8cb4c53ab906b4075e24",
+      "description": "Every value from every SEPA release in long form (original, revised, old/new method). For O5."
+    },
+    "waste_versions_compare.csv": {
+      "rows": 66,
+      "columns": 8,
+      "sha256": "a78eb254d25e414a72d49cb4067023ae88842e5190fbd1465fb06eb86a0505df",
+      "description": "Original vs revised recycling rate by council for each revised year, with change in pp."
+    },
+    "seam_estimate.csv": {
+      "rows": 32,
+      "columns": 4,
+      "sha256": "d687579bd3dbd1b437bfadc3212b6227d8620a677a6008c56592029c47228217",
+      "description": "Per-council size of the 2020/21 vintage break (2021 original vs revised rate)."
+    },
+    "lgbf_waste.csv": {
+      "rows": 1664,
+      "columns": 9,
+      "sha256": "1a3dc8ec77f090beaa213cd8fb08ceea4c95381b164bf43b033667e5d01885ab",
+      "description": "LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms."
+    },
+    "councils.csv": {
+      "rows": 33,
+      "columns": 6,
+      "sha256": "e32e49aade2505bcfd344ee130e4f1233d5836df2ca2fde7721503fd537bef97",
+      "description": "Council reference table (GSS codes, names, former codes)."
+    },
+    "data_dictionary.csv": {
+      "rows": 80,
+      "columns": 8,
+      "sha256": "64272553749ff8ae7825eedb0059fc48141291ee275e9c02f69a1bf80683426e",
+      "description": "Column definitions for the curated tables."
+    },
+    "validation_results.csv": {
+      "rows": 27,
+      "columns": 6,
+      "sha256": "956813a599106bde4681cb0affe0502ab9678ff7cfe39ecc84d6440eb614e147",
+      "description": "Results of every validation rule in the build these files came from."
+    },
+    "exceptions.csv": {
+      "rows": 149,
+      "columns": 9,
+      "sha256": "6113cdc6e6e2d5521a44d7b5fc47051001070b2fb9adc3484aea189e02ec0b18",
+      "description": "Logged issues (tonnage imbalances, cross-source differences), not corrected in the data."
+    }
+  }
+}

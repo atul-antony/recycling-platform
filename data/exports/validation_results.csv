@@ -1,0 +1,28 @@
+rule_id,table_name,severity,passed,rows_failed,detail
+D01,docs/dictionary.yaml,log,True,0,every curated column documented
+V01,raw files,stop,True,0,16 files match
+V02,dw.fact_household_waste,stop,True,0,"expected 448 council-years, found 448; missing [] extra []"
+V03,dw.fact_household_waste,stop,True,0,council x year
+V03,dw.waste_versions,stop,True,0,council_code x year x release_id x version x method x measure
+V04,context sources,stop,True,0,every code / name resolves to dim_council; 
+V04,stg.sepa_*,stop,True,0,
+V05,dw.fact_household_waste,stop,True,0,"tonnages >= 0, rate 0-100, no missing values"
+V06,dw.fact_household_waste,log,False,75,|imbalance| > 1.0 t in 75 council-years (24 documented)
+V07,dw.fact_household_waste,log,True,0,tolerance 0.1 pp; largest difference 0.050 pp
+V08,dw.fact_population,stop,True,0,448 council-years required for the waste series; missing []
+V08,stg.nrs_population,stop,True,0,45 years (1981-2025): council sum = Scotland
+V08b,stg.nrs_area,log,True,0,32 councils: mid-2025 Table 4 = time-series 2025
+V09,dw.waste_versions,log,True,0,"22 release/measure totals compared, tolerance 1.0 t (16 t for whole-tonne releases)"
+V10,waste_versions 2021,log,True,0,"32 councils compared, tolerance 0.1 pp"
+V10,waste_versions 2023,log,True,0,"32 councils compared, tolerance 0.1 pp"
+V11,stg.sepa_revision (2023),stop,True,0,66 rows checked (33 areas x 2 versions); each % = its tonnes / generated within 0.1 pp
+V12,data zone -> council,stop,True,0,6976 data zones: SIMD council = 2011 lookup council
+V12,data zones,stop,True,0,"6,976 identical 2011 data zones in SIMD, URC 2020 and the 2011 lookup: 6976/6976/6976"
+V12a,stg.sepa_revision (Table 15),log,True,0,132 values compared
+V13,dw.fact_rurality,stop,True,0,32 councils x 6 classes; shares sum to 1 (+/-0.001)
+V13b,dw.fact_rurality vs URC 2020,log,False,20,council-class shares differing by > 5.0 pp: 20 of 192; largest 29.3 pp
+V14,dw.fact_deprivation,stop,True,0,"32 councils; 6976 data zones; population 5,424,800 = SIMD total; Q1 share 0.000-0.443"
+V15,SEPA per-person 2024,log,False,1,"32 councils compared, tolerance 1%: 31 within; largest 1.62%"
+V16,dw.fact_land_area,log,True,0,"NRS vs SG 2014 max 0.34% (tolerance 1%); boundary file vs NRS mean 3.6%, max 15.1% (info only)"
+V17,dw.fact_lgbf_waste ENV06,log,False,53,"448 council-years compared, tolerance 0.1 pp; 395 agree; differences by year {2011: 18, 2012: 17, 2013: 14, 2015: 1, 2020: 1, 2022: 2}"
+V18,dw.fact_lgbf_waste,stop,True,0,"years by indicator {'ENV01a': '2012-2024', 'ENV02a': '2012-2024', 'ENV06': '2011-2024', 'ENV07a': '2013-2024'}; no gaps"
