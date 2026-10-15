@@ -4,6 +4,7 @@ Newest first. Each entry: date, decision, reason, who agreed.
 
 | Date | Decision | Reason | Agreed |
 |---|---|---|---|
+| 2026-10-15 | Each member builds their own local copy of the database from the GitHub repo (a shared hosted database was considered and not adopted) | Matches the reproducibility aim: every member can rebuild identical tables from the raw files; no hosting account needed | Atul |
 | 2026-10-15 | Seam estimate taken from Table 16 original vs revised 2021 rates (same table, full precision), not from the statistics.gov.scot 2021 rate (1 dp) | Isolates the revision effect; the sgov 2021 rate is still kept in waste_versions | Atul |
 | 2026-10-15 | V11 (2023 column-position guard) checks each % against its own tonnes / generated, not that the three % shares sum to 100 | Orkney's shares sum to 92.8% in SEPA's file because of its tonnage imbalance, which V06 already logs | Atul |
 | 2026-10-15 | V09 tolerance 16 t for releases published in whole tonnes (32 councils x 0.5 t rounding); 1 t otherwise | 2023 council sums differ from SEPA's Scotland row by 5 t from rounding alone | Atul |

@@ -48,11 +48,32 @@ pytest -q                          # tests (need DB_URL; data tests also need RA
 again. That is deliberate: the database can always be rebuilt from the raw
 files, so nothing in it is edited by hand.
 
+## Shared database (one copy for the whole group)
+
+The group reads one hosted PostgreSQL database; only the Data Engineer builds
+it. Teammates get their own read-only login, so nobody can change the data by
+accident.
+
+- **Build into it:** set `DB_URL` in `.env` to the hosted connection string
+  (keep `?sslmode=require`), then `python -m pipeline build`.
+- **Test locally only:** set `TEST_DB_URL` to your local database. Tests drop
+  and rebuild every schema, so they refuse to run against anything that is not
+  `localhost`.
+- **Read access:** run once on the hosted database as its owner:
+  ```sql
+  CREATE ROLE recycling_readers NOLOGIN;
+  CREATE ROLE firstname LOGIN PASSWORD 'their-own-password' IN ROLE recycling_readers;
+  ```
+  One login per teammate. Every build re-grants `SELECT` on `stg`, `dw` and
+  `audit` to `recycling_readers` (`sql/06_grants.sql`).
+- A build takes a few seconds and recreates every table; tell the group before
+  rebuilding so nobody is mid-refresh.
+
 ## Connecting Power BI
 
 Power BI Desktop → Get data → PostgreSQL database → Server `localhost`,
-Database `recycling` → Import. Sign in with the `recycling` role (Database
-credentials). Use the views in `dw`, starting with `dw.v_council_year_panel`.
+Database `recycling` (or the hosted server and database) → Import. Sign in
+with your own login (Database credentials). Use the views in `dw`, starting with `dw.v_council_year_panel`.
 
 ## Layout
 

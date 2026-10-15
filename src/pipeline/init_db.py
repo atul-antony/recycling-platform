@@ -14,6 +14,7 @@ SQL_FILES = [
     "03_curated.sql",
     "04_audit.sql",
     "05_views.sql",
+    "06_grants.sql",
 ]
 
 
