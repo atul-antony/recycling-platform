@@ -1,0 +1,6 @@
+reason_code,description
+NP,Not published by the source
+SUP,Suppressed by the source
+NA_DEF,Not applicable under the definition in force for that year
+PENDING_SEPA,Awaiting figures requested from SEPA
+ZERO_DEN,Rate not computable because the denominator is zero

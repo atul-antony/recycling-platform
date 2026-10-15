@@ -1,0 +1,75 @@
+"""Integration tests on the real SEPA files. Skipped unless RAW_DIR and DB_URL
+are set (raw data is never committed, so CI skips these)."""
+import os
+from pathlib import Path
+
+import pytest
+from sqlalchemy import text
+
+needs_data = pytest.mark.skipif(
+    not (os.getenv("DB_URL") and os.getenv("RAW_DIR") and Path(os.getenv("RAW_DIR", "")).is_dir()),
+    reason="needs DB_URL and RAW_DIR")
+
+
+@pytest.fixture(scope="module")
+def built():
+    from pipeline import build, db
+    eng = db.engine()
+    assert build.run(eng) == 0
+    return eng
+
+
+def q(eng, sql):
+    with eng.connect() as c:
+        return c.execute(text(sql)).all()
+
+
+@needs_data
+def test_no_stop_rule_failed(built):
+    assert q(built, "SELECT rule_id FROM audit.validation_result WHERE severity='stop' AND NOT passed") == []
+
+
+@needs_data
+def test_448_council_years(built):
+    assert q(built, "SELECT COUNT(*), COUNT(DISTINCT council_code), MIN(year), MAX(year) "
+                    "FROM dw.fact_household_waste")[0] == (448, 32, 2011, 2024)
+
+
+@needs_data
+def test_release_per_year(built):
+    rows = dict(q(built, "SELECT year, string_agg(DISTINCT release_id || '/' || version_flag, ',') "
+                         "FROM dw.fact_household_waste GROUP BY year"))
+    assert all(rows[y] == "SEPA_SGOV/sgov_vintage" for y in range(2011, 2021))
+    assert rows[2021] == "SEPA_2023/revised"
+    assert rows[2022] == "SEPA_2023/first_published"
+    assert rows[2023] == "SEPA_2025/revised"
+    assert rows[2024] == "SEPA_2025/current"
+
+
+@needs_data
+def test_known_values(built):
+    """Spot checks against values read by eye from the source files."""
+    v = dict(((c, y), float(r)) for c, y, r in q(
+        built, "SELECT council_code, year, recycling_rate_pub FROM dw.fact_household_waste"))
+    assert v[("S12000033", 2021)] == pytest.approx(46.790188, abs=1e-4)   # Table 16 revised
+    assert v[("S12000033", 2022)] == pytest.approx(41.768338, abs=1e-4)   # Table 1
+    assert v[("S12000033", 2023)] == pytest.approx(41.8)                  # 2023 revisions
+    assert v[("S12000033", 2024)] == pytest.approx(43.1)                  # 2024 summary
+
+
+@needs_data
+def test_scotland_matches_sepa_national_series(built):
+    """Council sums vs SEPA's published national rate (hh-recycle-rate.xlsx)."""
+    sepa_national = {2021: 43.0, 2022: 43.3, 2023: 43.5, 2024: 44.3}
+    got = dict(q(built, "SELECT year, recycled_t / generated_t * 100 FROM dw.v_scotland_year"))
+    for y, rate in sepa_national.items():
+        assert float(got[y]) == pytest.approx(rate, abs=0.05), y
+
+
+@needs_data
+def test_rebuild_gives_identical_tables(built):
+    from pipeline import build
+    first = dict(q(built, "SELECT table_name, sha256 FROM audit.table_checksum"))
+    assert build.run(built) == 0
+    second = dict(q(built, "SELECT table_name, sha256 FROM audit.table_checksum"))
+    assert first == second and len(first) == 3

@@ -1,0 +1,54 @@
+# Data dictionary (v0, 15 Oct 2026): curated tables loaded so far.
+# Single source for docs/data_dictionary.md and audit.data_dictionary.
+# Every column of the listed tables must appear here (tests/test_dictionary.py).
+
+dw.dim_council:
+  council_code: {unit: GSS code, definition: "Current 9-character GSS code; S92000003 = Scotland", source: reference/council_reference.csv}
+  council_name: {definition: Canonical council name, source: reference/council_reference.csv}
+  is_council: {definition: "true for the 32 councils, false for Scotland", source: reference/council_reference.csv}
+  former_code: {unit: GSS code, definition: "Pre-2018 code, where the code changed", source: "SSI 2017/430; SSI 2018/308"}
+  code_change_ref: {definition: Statutory instrument that changed the boundary and code, source: legislation.gov.uk}
+  boundary_hectares: {unit: hectares, definition: Area from the council boundary file (loaded later), source: Spatial Hub boundaries}
+
+dw.dim_year:
+  year: {definition: "Calendar year, 2011-2030", source: config/sources.yaml (series)}
+  period_code: {definition: "Definition period: P1 2011-13, P2 2014-21, P3 2022+", source: reference/definition_periods.csv}
+  compost_modelled: {definition: "true for 2011-13, when SEPA modelled part of compost tonnage from 2014-15 proportions", source: SEPA quality report}
+  is_observed: {definition: Year has published SEPA data in the series, source: config/sources.yaml}
+  is_forecast: {definition: Year is in the forecast horizon only, source: config/sources.yaml}
+
+dw.fact_household_waste:
+  council_code: {unit: GSS code, definition: Council, source: all SEPA files, transformation: "names matched via dw.council_name_map; sgov file already has codes"}
+  year: {definition: Calendar year of the waste data}
+  release_id: {definition: "SEPA release the row comes from (latest release holding that year)", source: dw.dim_release}
+  version_flag: {definition: "sgov_vintage (2011-20, older vintage), revised (2021, 2023), first_published (2022), current (2024)"}
+  period_code: {definition: Definition period in force that year, source: dw.dim_year}
+  generated_t: {unit: tonnes, definition: Household waste generated, source: "sgov: sum of 'Waste Generated' over 23 categories; otherwise the published column"}
+  recycled_t: {unit: tonnes, definition: Household waste recycled (incl. composted), source: as generated_t}
+  other_diversion_t: {unit: tonnes, definition: Household waste diverted from landfill other than by recycling, source: as generated_t}
+  landfilled_t: {unit: tonnes, definition: Household waste landfilled, source: as generated_t}
+  recycling_rate_pub: {unit: "%", definition: "Recycling rate as published by SEPA (1 dp in sgov, 2023 and 2024 files; full precision in 2022 tables)"}
+  recycling_rate_calc: {unit: "%", definition: "recycled_t / generated_t x 100, computed in the database", transformation: generated column}
+  carbon_tco2e: {unit: tCO2e, definition: "Carbon impact as published; NULL for 2011-20 (not in the sgov file)"}
+  null_reason: {definition: Reason code when a value is missing, source: dw.ref_reason_code}
+  src_file_id: {definition: Source file of the row, source: stg.source_file}
+  src_sheet: {definition: "Worksheet in the source file; NULL for the sgov CSV"}
+  src_row: {definition: "Row number as Excel shows it; NULL for sgov rows, which are sums over many CSV rows"}
+
+dw.waste_versions:
+  council_code: {unit: GSS code, definition: "Council or Scotland (S92000003)"}
+  year: {definition: Calendar year of the waste data}
+  release_id: {definition: SEPA release, source: dw.dim_release}
+  version: {definition: "original | revised | first_published | current | restated (a rate repeated in a later file)"}
+  method: {definition: "2022 only: new (IBA metals counted as recycled) or old method; otherwise n/a"}
+  measure: {definition: "generated_t, recycled_t, recycled_pct, other_diversion_t, other_diversion_pct, landfilled_t, landfilled_pct, carbon_tco2e"}
+  value: {unit: "tonnes, % or tCO2e by measure", definition: Value exactly as published}
+  src_file_id: {definition: Source file, source: stg.source_file}
+  src_sheet: {definition: Worksheet}
+  src_row: {definition: Row number as Excel shows it}
+
+dw.seam_estimate:
+  council_code: {unit: GSS code, definition: Council}
+  rate_2021_original: {unit: "%", definition: "2021 recycling rate as first published", source: "SEPA (2023) Table 16, ORIGINAL"}
+  rate_2021_revised: {unit: "%", definition: "2021 recycling rate after SEPA's revisions", source: "SEPA (2023) Table 16, REVISED"}
+  delta_pp: {unit: percentage points, definition: "revised - original: estimated size of the 2020/21 vintage break for the council", transformation: generated column}

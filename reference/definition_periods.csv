@@ -1,0 +1,4 @@
+period_code,first_year,last_year,description
+P1,2011,2013,Compost partly modelled by SEPA from 2014-15 proportions
+P2,2014,2021,Only PAS100/PAS110 compost counts as recycled
+P3,2022,,Metals recovered from incineration bottom ash count as recycled

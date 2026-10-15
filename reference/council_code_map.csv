@@ -1,0 +1,5 @@
+source_code,council_code,note
+S12000015,S12000047,Fife pre-2018 code (SSI 2017/430); not present in current sources but mapped as a guard
+S12000024,S12000048,Perth and Kinross pre-2018 code (SSI 2017/430); guard only
+S12000046,S12000049,Glasgow City pre-2018 code (SSI 2018/308); guard only
+S12000044,S12000050,North Lanarkshire pre-2018 code (SSI 2018/308); guard only

@@ -1,0 +1,17 @@
+# secrets and machine-specific settings
+.env
+
+# raw and intermediate data are never committed (raw files live in "Raw Data")
+data/raw/
+data/staging/
+*.geojson
+*.shp
+*.zip
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+README.pdf

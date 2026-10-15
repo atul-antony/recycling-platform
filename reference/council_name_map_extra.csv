@@ -1,0 +1,12 @@
+name_variant,council_code,source
+Na h-Eileanan an Iar,S12000013,Spatial Hub council boundaries
+Comhairle nan Eilean Siar,S12000013,Council's own name (not seen in current files; guard)
+Edinburgh City,S12000036,Guard
+"Edinburgh, City of",S12000036,Guard
+Argyll & Bute,S12000035,Guard
+Dumfries & Galloway,S12000006,Guard
+Perth & Kinross,S12000048,Guard
+Eilean Siar,S12000013,Guard
+Orkney,S12000023,Guard
+Shetland,S12000027,Guard
+Total Scotland,S92000003,SEPA 2022 data tables

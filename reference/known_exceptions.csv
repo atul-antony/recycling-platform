@@ -1,0 +1,17 @@
+council_code,year_from,year_to,release_id,rule_id,approx_diff_t,note
+S12000023,2012,2020,SEPA_SGOV,V06,-660 to +290,Orkney: destinations do not sum to generated in every year (SEPA source data)
+S12000023,2021,2021,SEPA_2023,V06,-586,Orkney 2021 (Table 16 revised)
+S12000023,2022,2022,SEPA_2023,V06,-649,Orkney 2022 (Table 1)
+S12000023,2023,2023,SEPA_2025,V06,-681,Orkney 2023 (revisions file)
+S12000023,2024,2024,SEPA_2025,V06,-679,Orkney 2024 (summary table)
+S12000030,2012,2013,SEPA_SGOV,V06,-1440 / +1535,Stirling: offsetting imbalances in 2012 and 2013
+S12000006,2012,2012,SEPA_SGOV,V06,-2062,Dumfries and Galloway 2012
+S12000018,2021,2021,SEPA_SGOV,V06,-253,Inverclyde 2021 (statistics.gov.scot file)
+S12000018,2021,2021,SEPA_2023,V06,-253,Inverclyde 2021 (Table 16 revised)
+S12000026,2022,2022,SEPA_2023,V06,-189,Scottish Borders 2022
+S12000028,2022,2022,SEPA_2023,V06,-41,South Ayrshire 2022
+S12000021,2024,2024,SEPA_2025,V06,+267,North Ayrshire 2024
+S12000006,2024,2024,SEPA_2025,V06,+32,Dumfries and Galloway 2024
+S12000040,2024,2024,SEPA_2025,V06,+12,West Lothian 2024
+S12000030,2024,2024,SEPA_2025,V06,+8,Stirling 2024
+S12000014,2024,2024,SEPA_2025,V06,+6,Falkirk 2024

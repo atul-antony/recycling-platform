@@ -1,0 +1,109 @@
+# One entry per raw file the pipeline reads. Paths are relative to RAW_DIR
+# (set in .env). sha256 values match Raw Data/source_register.csv; a mismatch
+# stops the load (rule V01). header_row values are 1-based, as Excel shows them.
+
+series:
+  first_year: 2011
+  last_observed_year: 2024      # change to 2025 if the group extends the series
+  last_forecast_year: 2030
+
+sources:
+  sepa_sgov:
+    path: SEPA/2011-2021-hh-by-council-statistics-gov-scot.csv
+    release_id: SEPA_SGOV
+    parser: P1
+    expected_rows: 29524
+    sha256: d7ad16ea0656feb148ee8c3faf14b90b13d758f09e63b3bf566bb8127421479b
+
+  sepa_2022_tables:
+    path: SEPA/2022-hh-data-tables.xlsx
+    release_id: SEPA_2023
+    parser: P2
+    sheets:
+      table_1:  {name: Table 1,  header_row: 4}   # 2022 by council (new method)
+      table_15: {name: Table 15, header_row: 4}   # 2022 new vs old method
+      table_16: {name: Table 16, header_row: 4, subheader_row: 5}   # 2021 original vs revised
+    sha256: 5610ed6e95847c7d211bf2725fd37e6003b0680ae197f5b238839715d0ec4926
+
+  sepa_2023_revisions:
+    path: SEPA/2023-hh-revisions.xlsx
+    release_id: SEPA_2025
+    parser: P3
+    header_row: 2                 # row 1 is a title; columns mapped by position
+    expected_columns: 17
+    sha256: d77f1e372f24c6568656a32406ac5484609b53eea9e6667becdc9e211f9a22f1
+
+  sepa_2024_summary:
+    path: SEPA/2024-hh-summary-table-by-council.xlsx
+    release_id: SEPA_2025
+    parser: P4
+    expected_rows: 32
+    sha256: 268e785924c7ba8ebd88a9f5c3e813054656005e52c0095f491d7a0647db023f
+
+  sepa_2024_per_person:
+    path: SEPA/2024-hh-summary-table-per-person.xlsx
+    release_id: SEPA_2025
+    parser: P5
+    expected_rows: 32
+    sha256: d82ef7058c25c3a2f5ecad3ae650c9fc6004656599bd0d341bd3153c763a8437
+
+  nrs_time_series:
+    path: NRS population time series/mid-year-population-estimates-time-series-data.xlsx
+    release_id: NRS_MYE2025
+    parser: P6
+    sheet: Table 3
+    header_row: 5
+    sha256: d62b4289ee666a195e7737e24b5ef7b3d9ec6fbdb27e0e1f98dae087af47173f
+
+  nrs_mid2025:
+    path: NRS mid-year population estimates/data-mid-year-population-estimates-mid-2025.xlsx
+    release_id: NRS_MYE2025
+    parser: P6b
+    sheet: Table 4                # land area (km2) and density
+    header_row: 4
+    sha256: d9cc42bcff7551801e2243ae1a788ae017b6787633f6dab0bf764caa18389d76
+
+  simd_lookup:
+    path: SIMD 2020v2 (deprivation)/SIMD+2020v2+-+datazone+lookup+-+updated+2025.xlsx
+    release_id: SIMD_2020V2
+    parser: P7
+    sheet: SIMD 2020v2 DZ lookup data
+    expected_rows: 6976
+    sha256: 0a64937af60fb339a1be85cd2f65b6a3d410a38dc5b6c7f25a72ba2d7060a03e
+
+  urc2020_dz:
+    path: Scottish Government Urban Rural Classification 2020/scottish-government-urban-rural-classification-2020-data-zone-2011-lookup.csv
+    release_id: URC_2020
+    parser: P8
+    expected_rows: 6976
+    sha256: 0440de97902c393c2568780505901251dab9426f0781069fb9c6a3a383f04851
+
+  urc2022_ca:
+    path: Scottish Government Urban Rural Classification 2022/ScottishGovernmentUrbanRuralClassification2022-Census2022PopulationEstimatesTables.xlsx
+    release_id: URC_2022
+    parser: P9
+    sheet: CA6FOLD
+    header_row: 3
+    expected_rows: 32
+    sha256: ac9b8297f06efc0c4dd05d7411805568288f7ac5a0c8d426ef3abaeadd670176
+
+  dz2011_lookup:
+    path: 2011 Data Zone Lookup/2011 Data Zone Lookup.csv
+    release_id: SG_DZ2011
+    parser: P10
+    encoding: latin-1
+    expected_rows: 6976
+    sha256: 688416b875733f62d5ceede1ac2b73c9db021e816ea8a9c6c58da0f105b601b6
+
+  land_area:
+    path: Land area (based on 2011 data zones)/Land Area (based on 2011 Data Zones).csv
+    release_id: SG_LAND2014
+    parser: P11
+    sha256: d65a73c67c6854ba0ca8680667a94be4e40bf6bbd5927b638982bb1df01088f1
+
+  boundaries:
+    path: Council boundaries/Local_Authority_Boundaries_-_Scotland.json
+    release_id: SPATIALHUB_LA
+    parser: P12
+    expected_rows: 32
+    sha256: ea821a913bf540827113550e9a10c6fe6aa31f67379a59e63e73b9e126a61d34

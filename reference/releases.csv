@@ -1,0 +1,11 @@
+release_id,publisher,title,published,years_covered,citation
+SEPA_SGOV,SEPA via statistics.gov.scot,Household waste (statistics.gov.scot linked data),,2011-2021,SEPA (no date)
+SEPA_2023,SEPA,Household waste generated and managed 2022: data tables,,2021-2022,SEPA (2023)
+SEPA_2025,SEPA,Household waste generated and managed 2024 (incl. 2023 revisions),2025-10-28,2023-2024,SEPA (2025a)
+NRS_MYE2025,National Records of Scotland,Mid-2025 population estimates (time series and mid-2025 tables),,1981-2025,NRS
+SIMD_2020V2,Scottish Government,SIMD 2020v2 data zone lookup (updated 2025),,2020,Scottish Government
+URC_2022,Scottish Government,Urban Rural Classification 2022: Census 2022 population tables,2024-12-16,2022,Scottish Government
+URC_2020,Scottish Government,Urban Rural Classification 2020: data zone 2011 lookup,,2020,Scottish Government
+SG_DZ2011,Scottish Government,2011 Data Zone Lookup,,2011,Scottish Government (no date a)
+SG_LAND2014,Scottish Government,Land area (based on 2011 data zones),,2014,Scottish Government (no date b)
+SPATIALHUB_LA,Spatial Hub Scotland (Improvement Service),Local Authority Boundaries - Scotland,,current,Improvement Service
