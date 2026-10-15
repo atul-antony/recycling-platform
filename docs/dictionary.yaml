@@ -52,3 +52,36 @@ dw.seam_estimate:
   rate_2021_original: {unit: "%", definition: "2021 recycling rate as first published", source: "SEPA (2023) Table 16, ORIGINAL"}
   rate_2021_revised: {unit: "%", definition: "2021 recycling rate after SEPA's revisions", source: "SEPA (2023) Table 16, REVISED"}
   delta_pp: {unit: percentage points, definition: "revised - original: estimated size of the 2020/21 vintage break for the council", transformation: generated column}
+
+dw.fact_population:
+  council_code: {unit: GSS code, definition: Council}
+  year: {definition: "Mid-year (30 June) of the estimate, 2011-2025"}
+  population: {unit: persons, definition: "Mid-year population estimate, all persons", source: "NRS mid-year estimates time series, Table 3 (rebased series to mid-2025)"}
+  release_id: {definition: Release, source: dw.dim_release}
+
+dw.fact_deprivation:
+  council_code: {unit: GSS code, definition: Council}
+  simd_version: {definition: "SIMD edition: 2020v2 (time-invariant; one value per council)"}
+  dz_count: {unit: data zones, definition: Number of 2011 data zones in the council, source: SIMD 2020v2 data zone lookup}
+  pop_total: {unit: persons, definition: "Sum of data-zone populations (2017 base used by SIMD 2020v2)", source: SIMD 2020v2 lookup 'Population'}
+  pop_q1: {unit: persons, definition: Population in data zones in SIMD quintile 1 (most deprived 20% in Scotland)}
+  pop_q2: {unit: persons, definition: Population in SIMD quintile 2}
+  pop_q3: {unit: persons, definition: Population in SIMD quintile 3}
+  pop_q4: {unit: persons, definition: Population in SIMD quintile 4}
+  pop_q5: {unit: persons, definition: Population in SIMD quintile 5 (least deprived)}
+  share_q1: {unit: proportion 0-1, definition: "Share of the council's population living in quintile-1 data zones", transformation: "pop_q1 / pop_total (generated column)"}
+  release_id: {definition: Release, source: dw.dim_release}
+
+dw.fact_rurality:
+  council_code: {unit: GSS code, definition: Council}
+  ur_scheme: {definition: "Classification edition: URC2022"}
+  ur_class: {definition: "6-fold class 1-6 (Large urban ... Remote rural)", source: dw.ref_ur6_class}
+  share: {unit: proportion 0-1, definition: "Share of the council's Census 2022 population in the class, as published", source: "SG Urban Rural Classification 2022, CA6FOLD sheet"}
+  release_id: {definition: Release, source: dw.dim_release}
+
+dw.fact_land_area:
+  council_code: {unit: GSS code, definition: Council}
+  source: {definition: "nrs (NRS mid-2025 Table 4) | sg_land_2014 (SG land area, 2011 data zones) | boundary (Spatial Hub boundary file)"}
+  area_km2: {unit: km2, definition: "Land area; hectares / 100 for the SG and boundary sources"}
+  is_primary: {definition: "true for the source used for density (NRS)"}
+  release_id: {definition: Release, source: dw.dim_release}

@@ -14,12 +14,17 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from . import build_sepa, checksums, config, dictionary, init_db, validate
+from . import build_context, build_sepa, checksums, config, dictionary, init_db, validate
 
 CHECKSUM_TABLES = {
     "dw.fact_household_waste": ["council_code", "year"],
     "dw.waste_versions": ["council_code", "year", "release_id", "version", "method", "measure"],
     "dw.seam_estimate": ["council_code"],
+    "dw.fact_population": ["council_code", "year"],
+    "dw.fact_deprivation": ["council_code", "simd_version"],
+    "dw.fact_rurality": ["council_code", "ur_scheme", "ur_class"],
+    "dw.fact_land_area": ["council_code", "source"],
+    "dw.dim_council": ["council_code"],
 }
 
 
@@ -89,6 +94,8 @@ def run(eng: Engine) -> int:
         councils = set(conn.execute(text("SELECT council_code FROM dw.dim_council WHERE is_council")).scalars())
         period_of = dict(conn.execute(text("SELECT year, period_code FROM dw.dim_year")).all())
         known = pd.read_sql(text("SELECT * FROM dw.ref_known_exception"), conn)
+        code_map = dict(conn.execute(text("SELECT source_code, council_code FROM dw.council_code_map")).all())
+        dim_years = set(conn.execute(text("SELECT year FROM dw.dim_year")).scalars())
 
     # 4. SEPA: stage, assemble, validate ---------------------------------------
     b = build_sepa.stage(name_map, file_ids)
@@ -109,14 +116,36 @@ def run(eng: Engine) -> int:
                 validate.v11_positional(b.versions),
                 validate.v_t15_matches_t1(b.versions, b.staging["stg.sepa_revision"])]
 
+    # 5. context sources: stage, curate, validate -----------------------------
+    c = build_context.stage(file_ids, name_map)
+    with eng.begin() as conn:
+        for table, df in c.staging.items():
+            _insert(conn, table, df)
+    build_context.curate(c, councils, code_map, dim_years)
+    cur = c.curated
+    results += [validate.v04_codes(c.unknown_codes),
+                *validate.v08_population(c.staging["stg.nrs_population"], cur["dw.fact_population"],
+                                         c.staging["stg.nrs_area"], councils, list(years)),
+                *validate.v12_datazones(c.staging["stg.simd_dz"], c.staging["stg.urc2020_dz"],
+                                        c.staging["stg.dz2011_lookup"]),
+                *validate.v13_rurality(cur["dw.fact_rurality"], c.staging["stg.simd_dz"],
+                                       c.staging["stg.urc2020_dz"], councils),
+                validate.v14_deprivation(cur["dw.fact_deprivation"], c.staging["stg.simd_dz"], councils),
+                validate.v15_per_person(b.fact, cur["dw.fact_population"], c.staging["stg.sepa_per_person"]),
+                validate.v16_land_area(cur["dw.fact_land_area"])]
+
     if any(r.severity == "stop" and not r.passed for r in results):
         return _finish(eng, run_id, results, "stopped")
 
-    # 5. curated load + checksums ----------------------------------------------
+    # 6. curated load + checksums ----------------------------------------------
     with eng.begin() as conn:
         _insert(conn, "dw.waste_versions", b.versions)
         _insert(conn, "dw.fact_household_waste", b.fact)
         _insert(conn, "dw.seam_estimate", b.seam)
+        for table, df in cur.items():
+            _insert(conn, table, df)
+        conn.execute(text("UPDATE dw.dim_council SET boundary_hectares = :h WHERE council_code = :c"),
+                     [{"c": k, "h": v} for k, v in c.boundary_hectares.items()])
         sums = [{"run_id": run_id, "table_name": t, **dict(zip(["row_count", "sha256"],
                                                               table_checksum(conn, t, k)))}
                 for t, k in CHECKSUM_TABLES.items()]

@@ -150,3 +150,17 @@ CREATE TABLE stg.boundary_props (
     hectares      NUMERIC(14,2),
     PRIMARY KEY (src_file_id, src_row)
 );
+
+-- P5 SEPA 2024 per-person table (validation only)
+CREATE TABLE stg.sepa_per_person (
+    src_file_id         INT          NOT NULL REFERENCES stg.source_file,
+    src_row             INT          NOT NULL,
+    council_name        VARCHAR(80)  NOT NULL,
+    council_code        CHAR(9)      REFERENCES dw.dim_council,
+    generated_tpp       NUMERIC,
+    recycled_tpp        NUMERIC,
+    other_diversion_tpp NUMERIC,
+    landfilled_tpp      NUMERIC,
+    carbon_tpp          NUMERIC,
+    PRIMARY KEY (src_file_id, src_row)
+);

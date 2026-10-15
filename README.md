@@ -11,7 +11,7 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
 | Done | Next |
 |---|---|
-| Schema, reference tables, SEPA parsers P1-P4, 448-row waste fact, waste_versions, seam estimate, validation V01-V12, audit, data dictionary v0, tests | NRS population, SIMD, urban-rural, land area (17-18 Oct) |
+| All 13 sources (parsers P1-P12): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries; complete 448-row analysis panel; validation V01-V16; audit; data dictionary; 16 tests | Exports for the group, O5 comparison view, v1.0 tag (19-23 Oct) |
 
 ## One-time setup on Windows
 
@@ -25,7 +25,9 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
    ```sql
    CREATE ROLE recycling LOGIN PASSWORD 'choose-a-password';
    CREATE DATABASE recycling OWNER recycling;
+   CREATE DATABASE recycling_test OWNER recycling;
    ```
+   `recycling` is your working copy; `recycling_test` is wiped by the tests.
 3. **Python environment.** Python 3.12, from this folder:
    ```
    py -3.12 -m venv .venv
@@ -40,25 +42,25 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
 ```
 python -m pipeline check-sources   # every raw file matches its recorded checksum
 python -m pipeline init-db         # drops and rebuilds the schema, loads reference tables only
-python -m pipeline build           # full rebuild: schema + SEPA series + validation + dictionary
-pytest -q                          # tests (need DB_URL; data tests also need RAW_DIR)
+python -m pipeline build           # full rebuild: schema + all sources + validation + dictionary
+pytest -q                          # tests, run in recycling_test (need TEST_DB_URL; data tests also need RAW_DIR)
 ```
 
 `init-db` and `build` delete everything in the `stg`, `dw` and `audit` schemas and starts
 again. That is deliberate: the database can always be rebuilt from the raw
 files, so nothing in it is edited by hand.
 
-## Shared database (one copy for the whole group)
+## Shared database (optional, not in use)
 
-The group reads one hosted PostgreSQL database; only the Data Engineer builds
-it. Teammates get their own read-only login, so nobody can change the data by
+The group currently builds separate local copies (see `docs/decisions.md`).
+If that changes, the group can read one hosted PostgreSQL database that only
+the Data Engineer builds. Teammates get their own read-only login, so nobody can change the data by
 accident.
 
 - **Build into it:** set `DB_URL` in `.env` to the hosted connection string
   (keep `?sslmode=require`), then `python -m pipeline build`.
-- **Test locally only:** set `TEST_DB_URL` to your local database. Tests drop
-  and rebuild every schema, so they refuse to run against anything that is not
-  `localhost`.
+- **Tests:** always run in the local `recycling_test` database (`TEST_DB_URL`);
+  they refuse to run against anything else.
 - **Read access:** run once on the hosted database as its owner:
   ```sql
   CREATE ROLE recycling_readers NOLOGIN;

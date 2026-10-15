@@ -2,7 +2,7 @@
 
   check-sources   verify raw file checksums (rule V01)
   init-db         drop and rebuild the schema, load reference tables, verify
-  build           init-db + load and validate the SEPA series (448 council-years)
+  build           init-db + load and validate every source (448-row panel)
 """
 from __future__ import annotations
 

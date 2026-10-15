@@ -168,3 +168,125 @@ def v_t15_matches_t1(versions: pd.DataFrame, staging_revision: pd.DataFrame) -> 
     bad = (m.value_15 - m.value_1).abs() > 1e-6
     return Result("V12a", "stg.sepa_revision (Table 15)", "log", not bad.any() and len(m) == 132,
                   int(bad.sum()), f"{len(m)} values compared")
+
+
+# ======================================================== context sources
+def v04_codes(unknown: list[tuple[str, str]]) -> Result:
+    return Result("V04", "context sources", "stop", not unknown, len(unknown),
+                  "every code / name resolves to dim_council; " +
+                  "; ".join(f"{t}: {c!r}" for t, c in unknown)[:400])
+
+
+def v08_population(stg_pop: pd.DataFrame, fact_pop: pd.DataFrame, nrs_area: pd.DataFrame,
+                   councils: set[str], years: list[int]) -> list[Result]:
+    """32 councils sum to Scotland in every year; every council-year present;
+    the mid-2025 table agrees with the time series."""
+    p = stg_pop[stg_pop.sex == "Persons"]
+    ca = p[p.area_type == "Council area"].groupby("year").population.sum()
+    sc = p[p.area_type == "Country"].set_index("year").population
+    diff = (ca - sc).dropna()
+    bad = diff[diff != 0]
+    r1 = Result("V08", "stg.nrs_population", "stop", bad.empty and len(diff) > 0, len(bad),
+                f"{len(diff)} years ({diff.index.min()}-{diff.index.max()}): council sum = Scotland"
+                + (f"; differs in {list(bad.index)[:5]}" if len(bad) else ""))
+    want = {(c, y) for c in councils for y in years}
+    have = set(zip(fact_pop.council_code, fact_pop.year))
+    miss = sorted(want - have)
+    r2 = Result("V08", "dw.fact_population", "stop", not miss, len(miss),
+                f"{len(want)} council-years required for the waste series; missing {miss[:5]}")
+    t4 = nrs_area[nrs_area.area_type == "Council area"].set_index("area_code").population
+    ts = p[(p.area_type == "Council area") & (p.year == 2025)].set_index("area_code").population
+    j = pd.concat([t4.rename("t4"), ts.rename("ts")], axis=1).dropna()
+    d = j[j.t4 != j.ts]
+    exc = [{"rule_id": "V08", "council_code": c, "year": 2025, "release_id": "NRS_MYE2025",
+            "expected": float(r.ts), "observed": float(r.t4), "diff": float(r.t4 - r.ts),
+            "note": "mid-2025 Table 4 population vs time series"} for c, r in d.iterrows()]
+    r3 = Result("V08b", "stg.nrs_area", "log", d.empty and len(j) == 32, len(d),
+                f"{len(j)} councils: mid-2025 Table 4 = time-series 2025", exc)
+    return [r1, r2, r3]
+
+
+def v12_datazones(simd: pd.DataFrame, urc20: pd.DataFrame, dz11: pd.DataFrame) -> list[Result]:
+    s, u, z = set(simd.dz_code), set(urc20.dz_code), set(dz11.dz_code)
+    same = s == u == z and len(s) == 6976
+    r1 = Result("V12", "data zones", "stop", same, len(s ^ u) + len(s ^ z),
+                f"6,976 identical 2011 data zones in SIMD, URC 2020 and the 2011 lookup: "
+                f"{len(s)}/{len(u)}/{len(z)}")
+    m = simd[["dz_code", "la_code"]].merge(dz11[["dz_code", "la_code"]], on="dz_code", suffixes=("_s", "_z"))
+    bad = m[m.la_code_s != m.la_code_z]
+    r2 = Result("V12", "data zone -> council", "stop", bad.empty, len(bad),
+                f"{len(m)} data zones: SIMD council = 2011 lookup council")
+    return [r1, r2]
+
+
+def v13_rurality(rur: pd.DataFrame, simd: pd.DataFrame, urc20: pd.DataFrame,
+                 councils: set[str], pp_tol: float = 5.0) -> list[Result]:
+    s = rur.groupby("council_code").share.sum()
+    bad = s[(s - 1).abs() > 0.001]
+    r1 = Result("V13", "dw.fact_rurality", "stop",
+                bad.empty and set(s.index) == councils and len(rur) == 192, len(bad),
+                f"{len(s)} councils x 6 classes; shares sum to 1 (+/-0.001)")
+    # cross-check: URC 2020 class of each 2011 data zone, weighted by SIMD (2017) population
+    d = simd[["dz_code", "la_code", "population"]].merge(urc20[["dz_code", "ur6fold"]], on="dz_code")
+    alt = d.groupby(["la_code", "ur6fold"]).population.sum() / d.groupby("la_code").population.sum()
+    alt = alt.rename("share_2020").reset_index().rename(columns={"la_code": "council_code",
+                                                                 "ur6fold": "ur_class"})
+    j = rur.merge(alt, on=["council_code", "ur_class"], how="left").fillna({"share_2020": 0})
+    j["diff_pp"] = (j.share - j.share_2020) * 100
+    big = j[j.diff_pp.abs() > pp_tol]
+    exc = [{"rule_id": "V13b", "council_code": r.council_code, "year": 2022, "release_id": "URC_2022",
+            "expected": float(r.share_2020 * 100), "observed": float(r.share * 100),
+            "diff": float(r.diff_pp), "note": f"class {int(r.ur_class)}: URC 2022 % vs URC 2020 data-zone build %"}
+           for r in big.itertuples()]
+    r2 = Result("V13b", "dw.fact_rurality vs URC 2020", "log", big.empty, len(big),
+                f"council-class shares differing by > {pp_tol} pp: {len(big)} of {len(j)}; "
+                f"largest {j.diff_pp.abs().max():.1f} pp", exc)
+    return [r1, r2]
+
+
+def v14_deprivation(dep: pd.DataFrame, simd: pd.DataFrame, councils: set[str]) -> Result:
+    ok = (set(dep.council_code) == councils and int(dep.pop_total.sum()) == int(simd.population.sum())
+          and int(dep.dz_count.sum()) == len(simd))
+    share = dep.pop_q1 / dep.pop_total
+    ok &= bool(share.between(0, 1).all())
+    return Result("V14", "dw.fact_deprivation", "stop", ok, 0 if ok else 1,
+                  f"{len(dep)} councils; {int(dep.dz_count.sum())} data zones; population "
+                  f"{int(dep.pop_total.sum()):,} = SIMD total; Q1 share "
+                  f"{share.min():.3f}-{share.max():.3f}")
+
+
+def v15_per_person(fact: pd.DataFrame, pop: pd.DataFrame, pp: pd.DataFrame, rel_tol: float = 0.01) -> Result:
+    """Our tonnes per person (SEPA tonnes / NRS population) vs SEPA's 2024 per-person table."""
+    f = fact[fact.year == 2024][["council_code", "generated_t"]].merge(
+        pop[pop.year == 2024][["council_code", "population"]], on="council_code")
+    f["ours"] = f.generated_t.astype(float) / f.population.astype(float)
+    j = f.merge(pp[["council_code", "generated_tpp"]], on="council_code")
+    j["rel"] = (j.ours - j.generated_tpp) / j.generated_tpp
+    bad = j[j.rel.abs() > rel_tol]
+    exc = [{"rule_id": "V15", "council_code": r.council_code, "year": 2024, "release_id": "SEPA_2025",
+            "expected": float(r.generated_tpp), "observed": float(round(r.ours, 4)),
+            "diff": float(round(r.ours - r.generated_tpp, 4)),
+            "note": "generated tonnes per person: SEPA table vs SEPA tonnes / NRS mid-2024"}
+           for r in bad.itertuples()]
+    return Result("V15", "SEPA per-person 2024", "log", bad.empty and len(j) == 32, len(bad),
+                  f"{len(j)} councils within {rel_tol:.0%}; largest {j.rel.abs().max():.2%}", exc)
+
+
+def v16_land_area(area: pd.DataFrame, rel_tol: float = 0.01) -> Result:
+    """NRS (primary) vs SG 2014 land area must agree within rel_tol. The
+    boundary file is reported only: it measures to a different coastline and
+    includes some water, so it runs larger (not used for density)."""
+    w = area.pivot_table(index="council_code", columns="source", values="area_km2")
+    sg = (w.sg_land_2014 / w.nrs - 1)
+    bd = (w.boundary / w.nrs - 1)
+    big = sg[sg.abs() > rel_tol]
+    exc = [{"rule_id": "V16", "council_code": c, "year": None, "release_id": "SG_LAND2014",
+            "expected": float(w.loc[c, "nrs"]), "observed": float(w.loc[c, "sg_land_2014"]),
+            "diff": float(sg[c] * 100), "note": "land area: SG 2014 vs NRS primary (% difference)"}
+           for c in big.index]
+    primary = area[area.is_primary].council_code
+    ok_primary = primary.is_unique and len(primary) == 32
+    return Result("V16", "dw.fact_land_area", "log" if ok_primary else "stop",
+                  big.empty and ok_primary, len(big),
+                  f"NRS vs SG 2014 max {sg.abs().max():.2%} (tolerance {rel_tol:.0%}); boundary file "
+                  f"vs NRS mean {bd.abs().mean():.1%}, max {bd.abs().max():.1%} (info only)", exc)

@@ -67,3 +67,48 @@ Generated from `docs/dictionary.yaml` by `python -m pipeline build`. Do not edit
 | rate_2021_original | numeric | yes | % | 2021 recycling rate as first published | SEPA (2023) Table 16, ORIGINAL |
 | rate_2021_revised | numeric | yes | % | 2021 recycling rate after SEPA's revisions | SEPA (2023) Table 16, REVISED |
 | delta_pp | numeric | yes | percentage points | revised - original: estimated size of the 2020/21 vintage break for the council | generated column |
+
+## dw.fact_population
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | no | GSS code | Council |  |
+| year | smallint | no |  | Mid-year (30 June) of the estimate, 2011-2025 |  |
+| population | integer | no | persons | Mid-year population estimate, all persons | NRS mid-year estimates time series, Table 3 (rebased series to mid-2025) |
+| release_id | character varying | no |  | Release | dw.dim_release |
+
+## dw.fact_deprivation
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | no | GSS code | Council |  |
+| simd_version | character varying | no |  | SIMD edition: 2020v2 (time-invariant; one value per council) |  |
+| dz_count | smallint | no | data zones | Number of 2011 data zones in the council | SIMD 2020v2 data zone lookup |
+| pop_total | integer | no | persons | Sum of data-zone populations (2017 base used by SIMD 2020v2) | SIMD 2020v2 lookup 'Population' |
+| pop_q1 | integer | no | persons | Population in data zones in SIMD quintile 1 (most deprived 20% in Scotland) |  |
+| pop_q2 | integer | no | persons | Population in SIMD quintile 2 |  |
+| pop_q3 | integer | no | persons | Population in SIMD quintile 3 |  |
+| pop_q4 | integer | no | persons | Population in SIMD quintile 4 |  |
+| pop_q5 | integer | no | persons | Population in SIMD quintile 5 (least deprived) |  |
+| share_q1 | numeric | yes | proportion 0-1 | Share of the council's population living in quintile-1 data zones | pop_q1 / pop_total (generated column) |
+| release_id | character varying | no |  | Release | dw.dim_release |
+
+## dw.fact_rurality
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | no | GSS code | Council |  |
+| ur_scheme | character varying | no |  | Classification edition: URC2022 |  |
+| ur_class | smallint | no |  | 6-fold class 1-6 (Large urban ... Remote rural) | dw.ref_ur6_class |
+| share | numeric | no | proportion 0-1 | Share of the council's Census 2022 population in the class, as published | SG Urban Rural Classification 2022, CA6FOLD sheet |
+| release_id | character varying | no |  | Release | dw.dim_release |
+
+## dw.fact_land_area
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | no | GSS code | Council |  |
+| source | character varying | no |  | nrs (NRS mid-2025 Table 4) | sg_land_2014 (SG land area, 2011 data zones) | boundary (Spatial Hub boundary file) |  |
+| area_km2 | numeric | no | km2 | Land area; hectares / 100 for the SG and boundary sources |  |
+| is_primary | boolean | no |  | true for the source used for density (NRS) |  |
+| release_id | character varying | no |  | Release | dw.dim_release |
