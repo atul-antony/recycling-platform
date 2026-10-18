@@ -1,0 +1,2 @@
+# Exports keep LF line endings on every OS, so files match the sha256 in manifest.json
+data/exports/** text eol=lf
