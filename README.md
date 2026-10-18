@@ -44,8 +44,15 @@ python -m pipeline check-sources   # every raw file matches its recorded checksu
 python -m pipeline init-db         # drops and rebuilds the schema, loads reference tables only
 python -m pipeline build           # full rebuild: schema + all sources + validation + dictionary
 python -m pipeline export          # CSV copies of the hand-off tables in data/exports/
-pytest -q                          # tests, run in recycling_test (need TEST_DB_URL; data tests also need RAW_DIR)
+pytest -q -ra                      # tests, run in recycling_test (need TEST_DB_URL; data tests also need RAW_DIR)
 ```
+
+**What the green CI tick covers.** CI has a PostgreSQL database but not the
+raw files (they are never committed), so it runs only the 4 schema, reference
+and dictionary tests. The 15 data tests (SEPA series, context sources, LGBF,
+exports, rebuild checksums) skip there, and the CI log lists them. They run only
+on a machine with the Raw Data folder, so run `pytest -q -ra` locally after
+every build and before every push: all 19 should pass with 0 skipped.
 
 **No database?** The latest exports are committed in `data/exports/`, starting
 with `council_year_panel.csv` (see `data/exports/README.md` for every column).
@@ -89,7 +96,7 @@ config/sources.yaml   every raw file: path, release, parser, header rows, sha256
 reference/            hand-maintained tables (councils, name variants, periods, releases, known exceptions)
 sql/                  00 schemas · 01 reference · 02 staging · 03 curated · 04 audit · 05 views
 src/pipeline/         Python package (python -m pipeline ...)
-tests/                pytest; CI runs them against PostgreSQL 17 on every push
+tests/                pytest; CI runs the schema/reference tests against PostgreSQL 17 on every push (data tests run locally)
 docs/decisions.md     dated design decisions
 ```
 

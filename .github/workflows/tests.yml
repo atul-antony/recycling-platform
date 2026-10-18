@@ -23,4 +23,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt -e .
-      - run: pytest -q
+      # Raw data is never committed, so the 15 data tests skip here; -ra lists them in the log.
+      - run: pytest -q -ra

@@ -4,6 +4,7 @@ Newest first. Each entry: date, decision, reason, who agreed.
 
 | Date | Decision | Reason | Agreed |
 |---|---|---|---|
+| 2026-10-18 | Data tests run locally against the real releases and are skipped in CI; CI uses `pytest -ra` so the skips are listed in the log | Raw files are not committed (published data kept as downloaded, checked by sha256), so CI covers only the 4 schema/reference tests. A trimmed fixture workbook would only test the parsers on made-up data, not the published values the tests check | Atul |
 | 2026-10-15 | Hand-off tables exported as CSV to data/exports/ and committed to GitHub, with a manifest of row counts and checksums | Teammates can use the data in Python, R or Excel without setting up PostgreSQL; files are byte-identical on re-export, so changes in git show real data changes | Atul |
 | 2026-10-15 | LGBF waste indicators added (ENV01a/ENV02a costs per premises, ENV06 recycling rate, ENV07a satisfaction); costs used in real terms (2024-25 prices); LGBF year label 2024-25 mapped to year 2024 | Official, annual, all 32 councils; the year mapping is confirmed by ENV06 matching SEPA's calendar-year rate for 345+ of 352 council-years from 2014 | Atul |
 | 2026-10-15 | LGBF ENV06 kept as a check only (V17), not used as the recycling series | For 2011-13 LGBF holds earlier SEPA figures (up to 13.5 pp higher for Na h-Eileanan Siar and Orkney), likely before SEPA's compost modelling; the SEPA series stays the source | Atul |
