@@ -4,6 +4,7 @@
   init-db         drop and rebuild the schema, load reference tables, verify
   build           init-db + load and validate every source (448-row panel)
   export          write the hand-off tables to data/exports/ as CSV
+  measures        regenerate the Power BI measure files from powerbi/measures.yaml
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ def cmd_check_sources(_args) -> int:
 def cmd_init_db(_args) -> int:
     eng = db.engine()
     init_db.run_ddl(eng)
-    print("Schema built (stg, dw, audit).")
+    print("Schema built (stg, dw, audit, bi).")
     for table, n in init_db.load_reference(eng).items():
         print(f"  {table:28} {n:3} rows")
     failed = 0
@@ -50,6 +51,15 @@ def cmd_export(_args) -> int:
     return 0
 
 
+def cmd_measures(_args) -> int:
+    from . import measures
+    measures.write_outputs()
+    n = len(measures.load()["measures"])
+    print(f"{n} measures written to powerbi/measures.dax, powerbi/create_measures.csx "
+          "and docs/measure_dictionary.md")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="pipeline")
     sub = p.add_subparsers(dest="command", required=True)
@@ -57,6 +67,7 @@ def main(argv=None) -> int:
     sub.add_parser("init-db").set_defaults(func=cmd_init_db)
     sub.add_parser("build").set_defaults(func=cmd_build)
     sub.add_parser("export").set_defaults(func=cmd_export)
+    sub.add_parser("measures").set_defaults(func=cmd_measures)
     args = p.parse_args(argv)
     return args.func(args)
 

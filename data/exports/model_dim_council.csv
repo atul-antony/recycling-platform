@@ -1,0 +1,33 @@
+council_code,council_name,is_island,island_group,simd_q1_share,rural_share,urban_share,main_urban_rural_class,population_latest,density_per_km2_latest,log_density_latest,area_km2,context_year,context_sources
+S12000005,Clackmannanshire,False,Mainland,0.26095,0.143083,0.406909,Accessible Small Towns,51970,326.48,5.7884,159.1843,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000006,Dumfries and Galloway,False,Mainland,0.08906,0.442469,0.234217,Other Urban Areas,145930,22.71,3.1228,6425.8268,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000008,East Ayrshire,False,Mainland,0.30633,0.277308,0.427549,Other Urban Areas,121320,96.12,4.5656,1262.1315,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000010,East Lothian,False,Mainland,0.05152,0.24739,0.631777,Other Urban Areas,115180,169.57,5.1333,679.2415,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000011,East Renfrewshire,False,Mainland,0.05648,0.050148,0.914038,Large Urban Areas,99440,570.68,6.3468,174.2474,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000013,Na h-Eileanan Siar,True,Island,0.0,0.733458,0.0,Remote Rural Areas,25930,8.49,2.1385,3055.5104,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000014,Falkirk,False,Mainland,0.15322,0.078385,0.921615,Other Urban Areas,159850,537.97,6.2878,297.1369,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000017,Highland,False,Mainland,0.09144,0.485452,0.320247,Other Urban Areas,237570,9.26,2.2258,25652.7842,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000018,Inverclyde,False,Mainland,0.43103,0.018037,0.856806,Other Urban Areas,78740,490.79,6.196,160.4351,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000019,Midlothian,False,Mainland,0.07902,0.112041,0.759857,Other Urban Areas,99720,281.95,5.6417,353.6823,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000020,Moray,False,Mainland,0.0276,0.411013,0.371855,Accessible Rural Areas,94890,42.41,3.7473,2237.5587,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000021,North Ayrshire,False,Mainland,0.41327,0.095038,0.716772,Other Urban Areas,133830,151.17,5.0184,885.289,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000023,Orkney Islands,True,Island,0.0,0.663411,0.0,Remote Rural Areas,22000,22.21,3.1006,990.4795,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000026,Scottish Borders,False,Mainland,0.06405,0.44429,0.249786,Accessible Rural Areas,117190,24.77,3.2095,4731.7651,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000027,Shetland Islands,True,Island,0.0,0.707159,0.0,Remote Rural Areas,22800,15.54,2.7432,1467.4657,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000028,South Ayrshire,False,Mainland,0.1709,0.211639,0.692835,Other Urban Areas,112270,91.86,4.5202,1222.2252,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000029,South Lanarkshire,False,Mainland,0.1973,0.101387,0.789359,Large Urban Areas,333070,187.97,5.2363,1771.8866,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000030,Stirling,False,Mainland,0.11819,0.331494,0.539003,Other Urban Areas,94620,43.28,3.7677,2186.1608,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000033,Aberdeen City,False,Mainland,0.10067,0.017317,0.961297,Large Urban Areas,231320,1246.52,7.1281,185.5726,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000034,Aberdeenshire,False,Mainland,0.02961,0.495433,0.306697,Accessible Rural Areas,265110,42.0,3.7376,6312.6275,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000035,Argyll and Bute,False,Mainland,0.08769,0.494804,0.187102,Remote Rural Areas,87780,12.71,2.5424,6906.4908,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000036,City of Edinburgh,False,Mainland,0.11626,0.007655,0.981435,Large Urban Areas,532070,2020.05,7.6109,263.3944,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000038,Renfrewshire,False,Mainland,0.24236,0.040436,0.89901,Large Urban Areas,188610,721.29,6.581,261.4891,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000039,West Dunbartonshire,False,Mainland,0.39772,0.014109,0.985891,Other Urban Areas,88820,559.45,6.327,158.762,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000040,West Lothian,False,Mainland,0.14787,0.082597,0.805318,Other Urban Areas,186160,435.22,6.0759,427.738,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000041,Angus,False,Mainland,0.07247,0.261854,0.622772,Other Urban Areas,114930,52.68,3.9643,2181.5109,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000042,Dundee City,False,Mainland,0.36646,0.013333,0.986667,Large Urban Areas,149330,2497.17,7.8229,59.7997,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000045,East Dunbartonshire,False,Mainland,0.04135,0.05167,0.87522,Large Urban Areas,109680,628.58,6.4435,174.4893,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000047,Fife,False,Mainland,0.19636,0.166499,0.649661,Other Urban Areas,374810,282.84,5.6449,1325.189,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000048,Perth and Kinross,False,Mainland,0.05631,0.448334,0.329003,Accessible Rural Areas,154490,29.23,3.3751,5285.6051,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000049,Glasgow City,False,Mainland,0.44334,0.003734,0.996266,Large Urban Areas,650320,3724.14,8.2226,174.6228,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area
+S12000050,North Lanarkshire,False,Mainland,0.32522,0.056137,0.838889,Large Urban Areas,343550,730.97,6.5944,469.9928,2024,SIMD 2020v2; URC 2022; NRS mid-2024 population; NRS land area

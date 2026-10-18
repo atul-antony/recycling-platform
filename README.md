@@ -11,7 +11,7 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
 | Done | Next |
 |---|---|
-| All sources (parsers P1-P13): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators; complete 448-row analysis panel; O5 revision and method-change metrics; validation V01-V19; audit; data dictionary; CSV exports; 20 tests | v1.0 tag; SEPA 2025 data when published |
+| All sources (parsers P1-P14): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 448-row analysis panel; O5 revision and method-change metrics; validation V01-V19; **reporting model (`bi` schema, 33 DAX measures, model test log M01-M08)**; audit; data dictionary; CSV exports; 37 tests | Build the model in Power BI (`docs/powerbi_model.md`); load the forecast table when delivered (due 9 Nov); v1.0 tag; SEPA 2025 data when published |
 
 ## One-time setup on Windows
 
@@ -44,15 +44,16 @@ python -m pipeline check-sources   # every raw file matches its recorded checksu
 python -m pipeline init-db         # drops and rebuilds the schema, loads reference tables only
 python -m pipeline build           # full rebuild: schema + all sources + validation + dictionary
 python -m pipeline export          # CSV copies of the hand-off tables in data/exports/
+python -m pipeline measures        # regenerate the Power BI measure files from powerbi/measures.yaml
 pytest -q -ra                      # tests, run in recycling_test (need TEST_DB_URL; data tests also need RAW_DIR)
 ```
 
 **What the green CI tick covers.** CI has a PostgreSQL database but not the
-raw files (they are never committed), so it runs only the 4 schema, reference
-and dictionary tests. The 16 data tests (SEPA series, O5, context sources, LGBF,
+raw files (they are never committed), so it runs only the schema, reference,
+dictionary, forecast-contract and measure-file tests (16). The 21 data tests (SEPA series, O5, context sources, LGBF,
 exports, rebuild checksums) skip there, and the CI log lists them. They run only
 on a machine with the Raw Data folder, so run `pytest -q -ra` locally after
-every build and before every push: all 20 should pass with 0 skipped.
+every build and before every push: all 37 should pass with 0 skipped.
 
 **No database?** The latest exports are committed in `data/exports/`, starting
 with `council_year_panel.csv` (see `data/exports/README.md` for every column).
@@ -79,7 +80,7 @@ accident.
   CREATE ROLE firstname LOGIN PASSWORD 'their-own-password' IN ROLE recycling_readers;
   ```
   One login per teammate. Every build re-grants `SELECT` on `stg`, `dw` and
-  `audit` to `recycling_readers` (`sql/06_grants.sql`).
+  `audit` to `recycling_readers` (`sql/08_grants.sql`).
 - A build takes a few seconds and recreates every table; tell the group before
   rebuilding so nobody is mid-refresh.
 
@@ -87,17 +88,23 @@ accident.
 
 Power BI Desktop → Get data → PostgreSQL database → Server `localhost`,
 Database `recycling` (or the hosted server and database) → Import. Sign in
-with your own login (Database credentials). Use the views in `dw`, starting with `dw.v_council_year_panel`.
+with your own login (Database credentials). For the dashboard, import the six
+reporting-model views in the `bi` schema and follow `docs/powerbi_model.md`
+(relationships, measures, checks). For analysis, `dw.v_council_year_panel` is the
+one-table panel.
 
 ## Layout
 
 ```
 config/sources.yaml   every raw file: path, release, parser, header rows, sha256
 reference/            hand-maintained tables (councils, name variants, periods, releases, known exceptions)
-sql/                  00 schemas · 01 reference · 02 staging · 03 curated · 04 audit · 05 views
+sql/                  00 schemas · 01 reference · 02 staging · 03 curated · 04 audit · 05 views · 07 reporting model (bi) · 08 grants
 src/pipeline/         Python package (python -m pipeline ...)
+powerbi/              measures.yaml (source of every DAX measure) → measures.dax, create_measures.csx
+data/inputs/          files from teammates (forecast_table.csv from Forecasting)
 tests/                pytest; CI runs the schema/reference tests against PostgreSQL 17 on every push (data tests run locally)
 docs/decisions.md     dated design decisions
+docs/powerbi_model.md building the Power BI model; measure_dictionary.md, model_test_log.md (generated)
 ```
 
 ## Checking a build

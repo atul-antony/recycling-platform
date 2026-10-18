@@ -1,0 +1,21 @@
+year,year_label,period_code,period_description,compost_modelled,is_observed,is_forecast,data_type,iba_metals_recycled,break_type,break_note,yoy_like_for_like,release_id,version_flag
+2011,2011,P1,Compost partly modelled by SEPA from 2014-15 proportions,True,True,False,Observed,False,,,False,SEPA_SGOV,sgov_vintage
+2012,2012,P1,Compost partly modelled by SEPA from 2014-15 proportions,True,True,False,Observed,False,,,True,SEPA_SGOV,sgov_vintage
+2013,2013,P1,Compost partly modelled by SEPA from 2014-15 proportions,True,True,False,Observed,False,,,True,SEPA_SGOV,sgov_vintage
+2014,2014,P2,Only PAS100/PAS110 compost counts as recycled,False,True,False,Observed,False,definition,From 2014 only PAS100/PAS110 compost counts as recycled; 2011-13 compost was partly modelled by SEPA,False,SEPA_SGOV,sgov_vintage
+2015,2015,P2,Only PAS100/PAS110 compost counts as recycled,False,True,False,Observed,False,,,True,SEPA_SGOV,sgov_vintage
+2016,2016,P2,Only PAS100/PAS110 compost counts as recycled,False,True,False,Observed,False,,,True,SEPA_SGOV,sgov_vintage
+2017,2017,P2,Only PAS100/PAS110 compost counts as recycled,False,True,False,Observed,False,,,True,SEPA_SGOV,sgov_vintage
+2018,2018,P2,Only PAS100/PAS110 compost counts as recycled,False,True,False,Observed,False,,,True,SEPA_SGOV,sgov_vintage
+2019,2019,P2,Only PAS100/PAS110 compost counts as recycled,False,True,False,Observed,False,,,True,SEPA_SGOV,sgov_vintage
+2020,2020,P2,Only PAS100/PAS110 compost counts as recycled,False,True,False,Observed,False,,,True,SEPA_SGOV,sgov_vintage
+2021,2021,P2,Only PAS100/PAS110 compost counts as recycled,False,True,False,Observed,True,method,2011-20 are the older statistics.gov.scot vintage on SEPA's old method (metals from incinerator bottom ash counted as other diversion); from 2021 SEPA's revised tables count them as recycled (see the seam estimate),False,SEPA_2023,revised
+2022,2022,P3,Metals recovered from incineration bottom ash count as recycled,False,True,False,Observed,True,,,True,SEPA_2023,first_published
+2023,2023,P3,Metals recovered from incineration bottom ash count as recycled,False,True,False,Observed,True,,,True,SEPA_2025,revised
+2024,2024,P3,Metals recovered from incineration bottom ash count as recycled,False,True,False,Observed,True,,,True,SEPA_2025,current
+2025,2025,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,forecast,"First forecast year: values from 2025 are model forecasts, not SEPA data",False,,
+2026,2026,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,
+2027,2027,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,
+2028,2028,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,
+2029,2029,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,
+2030,2030,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,

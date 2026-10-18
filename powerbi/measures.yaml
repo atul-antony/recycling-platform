@@ -1,0 +1,430 @@
+# Power BI measures for the reporting model: the single source for
+#   powerbi/measures.dax            (paste into Power BI, one measure at a time)
+#   powerbi/create_measures.csx     (Tabular Editor 2 script: creates them all at once)
+#   docs/measure_dictionary.md      (the measure dictionary for Governance)
+# Regenerate with `python -m pipeline measures` (the build does it too).
+#
+# Conventions
+# - Rates are percentages 0-100, as SEPA publishes them; differences are
+#   percentage points (pp). Format strings never use "%", which would multiply by 100.
+# - A rate over several councils or years is always summed tonnes divided by
+#   summed tonnes (tonnage-weighted), never an average of council rates. This is
+#   how SEPA computes Scotland's rate.
+# - Gap = benchmark minus rate: positive means short of the benchmark.
+# - Forecast measures return a value only for one council and one year, because
+#   forecast rates cannot be added up across councils.
+# - `sql` names the column of bi.v_measure_reference / bi.v_forecast_reference
+#   that holds the same number, for the check in docs/powerbi_model.md.
+
+measure_table: _Measures
+
+measures:
+
+  # ---- 1 Observed -----------------------------------------------------------
+  - name: Generated (t)
+    folder: 1 Observed
+    format: "#,0"
+    description: Household waste generated, tonnes (SEPA).
+    sql: v_measure_reference.generated_t
+    dax: SUM ( fact_waste[generated_t] )
+
+  - name: Recycled (t)
+    folder: 1 Observed
+    format: "#,0"
+    description: Household waste recycled, including composted, tonnes (SEPA).
+    sql: v_measure_reference.recycled_t
+    dax: SUM ( fact_waste[recycled_t] )
+
+  - name: Recycling rate (%)
+    folder: 1 Observed
+    format: "0.0"
+    description: >-
+      Recycled tonnes divided by generated tonnes x 100, for whatever councils and
+      years are selected. For one council-year this reproduces SEPA's published rate;
+      for all 32 councils it is Scotland's rate.
+    sql: v_measure_reference.rate_pct
+    dax: DIVIDE ( [Recycled (t)], [Generated (t)] ) * 100
+
+  - name: Recycled per person (kg)
+    folder: 1 Observed
+    format: "0.0"
+    description: Recycled tonnes x 1000 divided by NRS mid-year population.
+    sql: dw.v_council_year_panel.recycled_kg_per_person
+    dax: DIVIDE ( [Recycled (t)] * 1000, SUM ( fact_waste[population] ) )
+
+  - name: Generated per person (kg)
+    folder: 1 Observed
+    format: "0.0"
+    description: Generated tonnes x 1000 divided by NRS mid-year population.
+    sql: dw.v_council_year_panel.generated_kg_per_person
+    dax: DIVIDE ( [Generated (t)] * 1000, SUM ( fact_waste[population] ) )
+
+  # ---- 2 Change over time ---------------------------------------------------
+  - name: Recycling rate, previous year (%)
+    folder: 2 Change over time
+    format: "0.0"
+    description: >-
+      Recycling rate in the year before the one selected. Needs exactly one year
+      in the filter context; other filters on the year table are removed so the
+      previous year is not filtered out.
+    sql: v_measure_reference.rate_prev_pct
+    dax: |-
+      VAR y = SELECTEDVALUE ( dim_year[year] )
+      RETURN
+          IF (
+              NOT ISBLANK ( y ),
+              CALCULATE ( [Recycling rate (%)], REMOVEFILTERS ( dim_year ), dim_year[year] = y - 1 )
+          )
+
+  - name: Year-on-year change (pp)
+    folder: 2 Change over time
+    format: "+0.0;-0.0;0.0"
+    description: >-
+      Recycling rate minus the previous year's, in percentage points. Read with
+      [Year-on-year note]: across 2013-14 and 2020-21 the figures are not
+      like-for-like.
+    sql: v_measure_reference.yoy_change_pp
+    dax: |-
+      VAR cur = [Recycling rate (%)]
+      VAR prev = [Recycling rate, previous year (%)]
+      RETURN
+          IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( prev ), cur - prev )
+
+  - name: Year-on-year like-for-like
+    folder: 2 Change over time
+    format: "0"
+    description: >-
+      1 if the selected year is like-for-like with the year before, 0 if a
+      definition change, the 2020/21 change of vintage and metals method, or the start of the forecasts
+      falls between them. For conditional formatting.
+    sql: v_measure_reference.yoy_like_for_like
+    dax: |-
+      VAR y = SELECTEDVALUE ( dim_year[year] )
+      VAR ok = CALCULATE ( SELECTEDVALUE ( dim_year[yoy_like_for_like] ), REMOVEFILTERS ( dim_year ), dim_year[year] = y )
+      RETURN
+          IF ( NOT ISBLANK ( y ), IF ( ok, 1, 0 ) )
+
+  - name: Year-on-year note
+    folder: 2 Change over time
+    format: ""
+    description: Why the selected year is not like-for-like with the year before; blank if it is.
+    sql: bi.dim_year.break_note
+    dax: |-
+      VAR y = SELECTEDVALUE ( dim_year[year] )
+      VAR note = CALCULATE ( MAX ( dim_year[break_note] ), REMOVEFILTERS ( dim_year ), dim_year[year] = y )
+      RETURN
+          IF ( NOT ISBLANK ( note ), "Not like-for-like with " & ( y - 1 ) & ": " & note )
+
+  # ---- 3 Benchmark ----------------------------------------------------------
+  - name: Benchmark rate (%)
+    folder: 3 Benchmark
+    format: "0.0"
+    description: >-
+      The project benchmark from dim_benchmark (60%). Blank if the table ever holds
+      more than one benchmark and none is selected, so a gap is never computed
+      against an unnamed target.
+    sql: v_measure_reference.benchmark_pct
+    dax: SELECTEDVALUE ( dim_benchmark[rate_pct] )
+
+  - name: Benchmark year
+    folder: 3 Benchmark
+    format: "0"
+    description: Year the benchmark is applied to (2030).
+    sql: bi.dim_benchmark.target_year
+    dax: SELECTEDVALUE ( dim_benchmark[target_year] )
+
+  - name: Benchmark caption
+    folder: 3 Benchmark
+    format: ""
+    description: >-
+      Label for visuals: the benchmark and whether Governance has confirmed it.
+      Shows "proposed" until reference/benchmarks.csv records the confirmation.
+    sql: bi.dim_benchmark.label
+    dax: |-
+      VAR lbl = SELECTEDVALUE ( dim_benchmark[label] )
+      VAR st = SELECTEDVALUE ( dim_benchmark[status] )
+      RETURN
+          IF (
+              NOT ISBLANK ( lbl ),
+              lbl & IF ( st = "confirmed", "", " (proposed, awaiting Governance confirmation)" )
+          )
+
+  - name: Latest observed year
+    folder: 3 Benchmark
+    format: "0"
+    description: Last year with SEPA data (2024), whatever years are filtered.
+    sql: v_measure_reference.year (is_latest_year)
+    dax: CALCULATE ( MAX ( dim_year[year] ), REMOVEFILTERS ( dim_year ), dim_year[is_observed] = TRUE () )
+
+  - name: Recycling rate, latest year (%)
+    folder: 3 Benchmark
+    format: "0.0"
+    description: Recycling rate in the latest observed year, whatever years are filtered.
+    sql: v_measure_reference.rate_pct (is_latest_year)
+    dax: |-
+      VAR ly = [Latest observed year]
+      RETURN
+          CALCULATE ( [Recycling rate (%)], REMOVEFILTERS ( dim_year ), dim_year[year] = ly )
+
+  - name: Gap to benchmark (pp)
+    folder: 3 Benchmark
+    format: "+0.0;-0.0;0.0"
+    description: Benchmark minus the recycling rate in the filtered years; positive = short of the benchmark.
+    sql: v_measure_reference.gap_to_benchmark_pp
+    dax: |-
+      VAR r = [Recycling rate (%)]
+      VAR b = [Benchmark rate (%)]
+      RETURN
+          IF ( NOT ISBLANK ( r ) && NOT ISBLANK ( b ), b - r )
+
+  - name: Gap to benchmark, latest year (pp)
+    folder: 3 Benchmark
+    format: "+0.0;-0.0;0.0"
+    description: >-
+      The "current gap": benchmark minus the latest observed rate (2024),
+      whatever years are filtered. Positive = short of the benchmark.
+    sql: v_measure_reference.gap_to_benchmark_pp (is_latest_year)
+    dax: |-
+      VAR r = [Recycling rate, latest year (%)]
+      VAR b = [Benchmark rate (%)]
+      RETURN
+          IF ( NOT ISBLANK ( r ) && NOT ISBLANK ( b ), b - r )
+
+  - name: Councils at or above benchmark, latest year
+    folder: 3 Benchmark
+    format: "0"
+    description: How many of the councils in the selection had a latest-year rate at or above the benchmark.
+    sql: count of v_measure_reference rows with is_latest_year and gap_to_benchmark_pp <= 0
+    dax: |-
+      VAR b = [Benchmark rate (%)]
+      RETURN
+          IF (
+              NOT ISBLANK ( b ),
+              COUNTROWS (
+                  FILTER ( VALUES ( dim_council[council_code] ), [Recycling rate, latest year (%)] >= b )
+              ) + 0
+          )
+
+  - name: Rank, latest year
+    folder: 3 Benchmark
+    format: "0"
+    description: >-
+      Council's position among all 32 by latest-year recycling rate (1 = highest;
+      ties share a rank, as SQL RANK). Blank unless one council is selected.
+    sql: RANK() OVER (ORDER BY rate_pct DESC) on v_measure_reference latest-year council rows
+    dax: |-
+      IF (
+          HASONEVALUE ( dim_council[council_code] ),
+          RANKX ( ALL ( dim_council ), [Recycling rate, latest year (%)], , DESC )
+      )
+
+  # ---- 4 Forecast -----------------------------------------------------------
+  - name: Selected scenario
+    folder: 4 Forecast
+    format: ""
+    description: >-
+      Scenario code the forecast measures use: the one selected, or current_trend
+      when no scenario filter is set. Blank if several are selected.
+    sql: bi.dim_scenario.scenario_code
+    dax: |-
+      IF (
+          ISFILTERED ( dim_scenario ),
+          SELECTEDVALUE ( dim_scenario[scenario_code] ),
+          "current_trend"
+      )
+
+  - name: Forecast rate (%)
+    folder: 4 Forecast
+    format: "0.0"
+    description: Forecast recycling rate (point estimate) for one council, one year and the selected scenario.
+    sql: bi.fact_forecast.point_pct
+    dax: |-
+      VAR sc = [Selected scenario]
+      RETURN
+          IF (
+              HASONEVALUE ( dim_council[council_code] ) && HASONEVALUE ( dim_year[year] ) && NOT ISBLANK ( sc ),
+              CALCULATE ( MAX ( fact_forecast[point_pct] ), dim_scenario[scenario_code] = sc )
+          )
+
+  - name: Forecast lower 80 (%)
+    folder: 4 Forecast
+    format: "0.0"
+    description: Lower bound of the 80% prediction interval (one council, one year, selected scenario).
+    sql: bi.fact_forecast.lower80_pct
+    dax: |-
+      VAR sc = [Selected scenario]
+      RETURN
+          IF (
+              HASONEVALUE ( dim_council[council_code] ) && HASONEVALUE ( dim_year[year] ) && NOT ISBLANK ( sc ),
+              CALCULATE ( MAX ( fact_forecast[lower80_pct] ), dim_scenario[scenario_code] = sc )
+          )
+
+  - name: Forecast upper 80 (%)
+    folder: 4 Forecast
+    format: "0.0"
+    description: Upper bound of the 80% prediction interval (one council, one year, selected scenario).
+    sql: bi.fact_forecast.upper80_pct
+    dax: |-
+      VAR sc = [Selected scenario]
+      RETURN
+          IF (
+              HASONEVALUE ( dim_council[council_code] ) && HASONEVALUE ( dim_year[year] ) && NOT ISBLANK ( sc ),
+              CALCULATE ( MAX ( fact_forecast[upper80_pct] ), dim_scenario[scenario_code] = sc )
+          )
+
+  - name: Forecast lower 95 (%)
+    folder: 4 Forecast
+    format: "0.0"
+    description: Lower bound of the 95% prediction interval (one council, one year, selected scenario).
+    sql: bi.fact_forecast.lower95_pct
+    dax: |-
+      VAR sc = [Selected scenario]
+      RETURN
+          IF (
+              HASONEVALUE ( dim_council[council_code] ) && HASONEVALUE ( dim_year[year] ) && NOT ISBLANK ( sc ),
+              CALCULATE ( MAX ( fact_forecast[lower95_pct] ), dim_scenario[scenario_code] = sc )
+          )
+
+  - name: Forecast upper 95 (%)
+    folder: 4 Forecast
+    format: "0.0"
+    description: Upper bound of the 95% prediction interval (one council, one year, selected scenario).
+    sql: bi.fact_forecast.upper95_pct
+    dax: |-
+      VAR sc = [Selected scenario]
+      RETURN
+          IF (
+              HASONEVALUE ( dim_council[council_code] ) && HASONEVALUE ( dim_year[year] ) && NOT ISBLANK ( sc ),
+              CALCULATE ( MAX ( fact_forecast[upper95_pct] ), dim_scenario[scenario_code] = sc )
+          )
+
+  - name: Rate, observed or forecast (%)
+    folder: 4 Forecast
+    format: "0.0"
+    description: >-
+      SEPA's rate for observed years and the forecast for forecast years, so one
+      line can run 2011-2030. Forecast years show a value only for one council.
+    sql: v_measure_reference.rate_pct / bi.fact_forecast.point_pct
+    dax: |-
+      IF (
+          SELECTEDVALUE ( dim_year[is_observed] ),
+          [Recycling rate (%)],
+          [Forecast rate (%)]
+      )
+
+  - name: Forecast rate, benchmark year (%)
+    folder: 4 Forecast
+    format: "0.0"
+    description: Forecast rate in the benchmark year (2030) for one council and the selected scenario.
+    sql: v_forecast_reference.point_pct
+    dax: |-
+      VAR by = [Benchmark year]
+      RETURN
+          CALCULATE ( [Forecast rate (%)], REMOVEFILTERS ( dim_year ), dim_year[year] = by )
+
+  - name: Gap to benchmark, benchmark year (pp)
+    folder: 4 Forecast
+    format: "+0.0;-0.0;0.0"
+    description: >-
+      The "2030 gap": benchmark minus the forecast rate in the benchmark year, for
+      one council and the selected scenario. Positive = forecast short of the benchmark.
+    sql: v_forecast_reference.gap_to_benchmark_pp
+    dax: |-
+      VAR f = [Forecast rate, benchmark year (%)]
+      VAR b = [Benchmark rate (%)]
+      RETURN
+          IF ( NOT ISBLANK ( f ) && NOT ISBLANK ( b ), b - f )
+
+  - name: Probability of reaching benchmark
+    folder: 4 Forecast
+    format: "0%"
+    description: >-
+      Forecasting's estimated probability (0-1) that the council reaches the
+      benchmark by the benchmark year, for the selected scenario.
+    sql: v_forecast_reference.prob_reach_benchmark
+    dax: |-
+      VAR sc = [Selected scenario]
+      VAR by = [Benchmark year]
+      RETURN
+          IF (
+              HASONEVALUE ( dim_council[council_code] ) && NOT ISBLANK ( sc ),
+              CALCULATE (
+                  MAX ( fact_forecast[prob_reach_benchmark] ),
+                  REMOVEFILTERS ( dim_year ), dim_year[year] = by,
+                  dim_scenario[scenario_code] = sc
+              )
+          )
+
+  - name: Forecast status
+    folder: 4 Forecast
+    format: ""
+    description: >-
+      Forecasting's classification in the benchmark year: "On track" or "At risk",
+      with "(borderline)" when the 80% interval contains the benchmark.
+    sql: v_forecast_reference.status, v_forecast_reference.borderline
+    dax: |-
+      VAR sc = [Selected scenario]
+      VAR by = [Benchmark year]
+      VAR st =
+          CALCULATE (
+              MAX ( fact_forecast[status] ),
+              REMOVEFILTERS ( dim_year ), dim_year[year] = by,
+              dim_scenario[scenario_code] = sc
+          )
+      VAR bl =
+          CALCULATE (
+              SELECTEDVALUE ( fact_forecast[borderline] ),
+              REMOVEFILTERS ( dim_year ), dim_year[year] = by,
+              dim_scenario[scenario_code] = sc
+          )
+      RETURN
+          IF (
+              HASONEVALUE ( dim_council[council_code] ) && NOT ISBLANK ( st ),
+              SWITCH ( st, "on_track", "On track", "at_risk", "At risk", st )
+                  & IF ( bl, " (borderline)", "" )
+          )
+
+  - name: Forecast table loaded
+    folder: 4 Forecast
+    format: "0"
+    description: 1 once Forecasting's table is in the model, 0 before; for a "forecasts not yet available" banner.
+    sql: SELECT COUNT(*) > 0 FROM bi.fact_forecast
+    dax: IF ( COUNTROWS ( ALL ( fact_forecast ) ) > 0, 1, 0 )
+
+  # ---- 5 Checks (hidden in the report) --------------------------------------
+  - name: Published rate (%)
+    folder: 5 Checks
+    format: "0.0"
+    hidden: true
+    description: >-
+      SEPA's published rate for one council-year, as stored (1 dp for most years).
+      For reconciliation only: totals are never built from it.
+    sql: bi.fact_waste.recycling_rate_pub
+    dax: |-
+      IF (
+          HASONEVALUE ( dim_council[council_code] ) && HASONEVALUE ( dim_year[year] ),
+          MAX ( fact_waste[recycling_rate_pub] )
+      )
+
+  - name: Rate minus published (pp)
+    folder: 5 Checks
+    format: "+0.00;-0.00;0.00"
+    hidden: true
+    description: >-
+      [Recycling rate (%)] minus SEPA's published rate for one council-year. Within
+      0.05 pp wherever SEPA rounds to 1 dp; rule V07/M07 checks all 448.
+    sql: v_measure_reference.rate_pct - bi.fact_waste.recycling_rate_pub
+    dax: |-
+      VAR p = [Published rate (%)]
+      RETURN
+          IF ( NOT ISBLANK ( p ), [Recycling rate (%)] - p )
+
+  - name: Data release, latest year
+    folder: 5 Checks
+    format: ""
+    description: SEPA release the latest observed year comes from, for the data-source footnote.
+    sql: bi.dim_year.release_id (latest observed year)
+    dax: |-
+      VAR ly = [Latest observed year]
+      RETURN
+          CALCULATE ( MAX ( dim_year[release_id] ), REMOVEFILTERS ( dim_year ), dim_year[year] = ly )

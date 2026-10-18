@@ -126,3 +126,37 @@ sources:
     release_id: LGBF_2026
     parser: P13
     sha256: 8b7ee60d43ba405e0b06b52870a8d023ced81fb8e54805a253a1deb156d7e3d5
+
+  sepa_national:
+    path: SEPA/hh-recycle-rate.xlsx
+    release_id: SEPA_2025
+    parser: P14
+    expected_rows: 14             # Scotland rate 2011-2024 as charted in the 2024 release
+    sha256: d7c27b8b22269757a56e63e9bd06c126faa502efa1baa2bb91ff96905873c297
+
+  # Scotland tonnes from the same 2024-release charts, for the method-invariant
+  # part of M06 (recycled + other diversion, which the 2022 metals change only
+  # moves between). SEPA's national series uses the new method for every year.
+  sepa_national_generated:
+    path: SEPA/hh-waste-generated.xlsx
+    release_id: SEPA_2025
+    parser: P14
+    sha256: bb77875ca87a6a91fd04a8d836c364ffbdd6036642e9ad5babce5620a813ac87
+
+  sepa_national_recycled:
+    path: SEPA/hh-recycle-breakdown.xlsx
+    release_id: SEPA_2025
+    parser: P14
+    sha256: fc261e5b7a2e88f2c3dff5d1e318b42c5bdb50de397c77789d61b52a4e4b3faa
+
+  sepa_national_od:
+    path: SEPA/hh-od.xlsx
+    release_id: SEPA_2025
+    parser: P14
+    sha256: d73baf7c73e0235d3d9ece9cc5324bb6f70c14413b21f1638cdc5be67948382a
+
+# Forecast table delivered by the Forecasting member. Not a raw published file,
+# so it lives in the repo (data/inputs/) and has no fixed checksum. Optional:
+# until it exists, dw.fact_forecast is empty and rule M04 logs "not delivered".
+forecast:
+  path: data/inputs/forecast_table.csv

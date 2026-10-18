@@ -146,3 +146,166 @@ dw.v_o5_summary:
   councils_rank_changed: {definition: Councils whose rank changed}
   max_abs_rank_change: {definition: Largest change in rank (places)}
   spearman_rho: {definition: "Spearman rank correlation between before and after rates (average ranks for ties); 1 = order unchanged"}
+
+# ---- Reporting model (Drivers & Data Model role), added 18 Oct 2026 ----
+
+dw.ref_scenario:
+  scenario_code: {definition: "Forecast scenario key: current_trend, policy_change", source: reference/scenarios.csv}
+  scenario_label: {definition: Label shown on the dashboard, source: reference/scenarios.csv}
+  description: {definition: What the scenario assumes, source: Forecasting specification}
+  sort_order: {definition: Display order, source: reference/scenarios.csv}
+
+dw.ref_benchmark:
+  benchmark_id: {definition: "Benchmark key; ZWP60_2030 is the only one", source: reference/benchmarks.csv}
+  rate_pct: {unit: "%", definition: Benchmark household recycling rate, source: "Scottish Government (2010) Zero Waste Plan"}
+  target_year: {definition: Year the benchmark is applied to, source: group specifications}
+  applies_to: {definition: "Which councils the benchmark applies to (all_councils)"}
+  label: {definition: Label shown on the dashboard}
+  basis: {definition: "Where the figure comes from and why it is a benchmark, not a statutory council target"}
+  status: {definition: "proposed until the Governance lead confirms it; then confirmed", source: Governance lead}
+  confirmed_by: {definition: Who confirmed the benchmark (required when status = confirmed)}
+  confirmed_on: {definition: Date of confirmation}
+  citation: {definition: Reference in Cite Them Right Harvard short form}
+
+dw.fact_forecast:
+  council_code: {unit: GSS code, definition: Council, source: data/inputs/forecast_table.csv (Forecasting)}
+  year: {definition: "Forecast year (2025-2030 only; rule M05)"}
+  scenario_code: {definition: Scenario, source: dw.ref_scenario}
+  point_pct: {unit: "%", definition: Point forecast of the household recycling rate}
+  lower80_pct: {unit: "%", definition: Lower bound of the 80% prediction interval}
+  upper80_pct: {unit: "%", definition: Upper bound of the 80% prediction interval}
+  lower95_pct: {unit: "%", definition: Lower bound of the 95% prediction interval}
+  upper95_pct: {unit: "%", definition: Upper bound of the 95% prediction interval}
+  prob_reach_benchmark: {unit: "probability 0-1", definition: "Probability of reaching the benchmark by the benchmark year; required in the benchmark year"}
+  status: {definition: "on_track if the benchmark-year point forecast is at least the benchmark, else at_risk (Forecasting's rule; M04 checks it)"}
+  borderline: {definition: "true when the 80% interval contains the benchmark"}
+  model: {definition: Model used for the row, source: Forecasting}
+  run_date: {definition: Date the forecasts were produced}
+  input_release: {definition: "SEPA release the model was fitted on", source: dw.dim_release}
+
+bi.dim_council:
+  council_code: {unit: GSS code, definition: "Council key (32 councils; Scotland is the total of all 32, not a row)"}
+  council_name: {definition: Council name}
+  is_island: {definition: "true for Na h-Eileanan Siar, Orkney Islands and Shetland Islands"}
+  island_group: {definition: "Island or Mainland, for slicers and the island sensitivity check"}
+  simd_q1_share: {unit: "share 0-1", definition: "Share of population in Scotland's most deprived 20% of data zones", source: "dw.fact_deprivation (SIMD 2020v2, 2017 populations)"}
+  rural_share: {unit: "share 0-1", definition: "Share of population in the two rural classes (accessible rural + remote rural)", source: "dw.fact_rurality (URC 2022)"}
+  urban_share: {unit: "share 0-1", definition: "Share of population in large urban areas + other urban areas", source: "dw.fact_rurality (URC 2022)"}
+  main_urban_rural_class: {definition: "Urban-rural class holding the largest share of the council's population (6-fold)", source: "dw.fact_rurality (URC 2022)"}
+  population_latest: {unit: people, definition: NRS mid-year population in the latest observed year, source: dw.fact_population}
+  density_per_km2_latest: {unit: people per km², definition: Latest-year population / NRS land area, source: "dw.fact_population, dw.fact_land_area (primary)"}
+  log_density_latest: {definition: "Natural log of density_per_km2_latest (regression predictor)"}
+  area_km2: {unit: km², definition: NRS land area, source: dw.fact_land_area (primary)}
+  context_year: {definition: Latest observed year used for population and density}
+  context_sources: {definition: Editions of the context sources}
+
+bi.dim_year:
+  year: {definition: "Calendar year 2011-2030"}
+  year_label: {definition: Year as text, for axis labels}
+  period_code: {definition: "SEPA definition period: P1 2011-13, P2 2014-21, P3 2022+"}
+  period_description: {definition: What changed in the definition period}
+  compost_modelled: {definition: "true for 2011-13 (compost partly modelled by SEPA)"}
+  is_observed: {definition: Year has SEPA data}
+  is_forecast: {definition: Year is in the forecast horizon}
+  data_type: {definition: "Observed or Forecast, for legends"}
+  iba_metals_recycled: {definition: "true if metals recovered from incinerator bottom ash count as recycled in the council figures: false for 2011-20 (sgov vintage, old method), true from 2021 (SEPA revised tables, new method)", source: "SEPA 2022 data tables, note 2"}
+  break_type: {definition: "definition (2014), method (2021: old-vintage to revised tables, and the metals method) or forecast (2025): the year is not like-for-like with the one before"}
+  break_note: {definition: Why the year is not like-for-like with the year before}
+  yoy_like_for_like: {definition: "false for 2011 (no earlier year) and for every break year; year-on-year change is flagged when false"}
+  release_id: {definition: SEPA release the year's figures come from (observed years), source: dw.fact_household_waste}
+  version_flag: {definition: "sgov_vintage, revised, first_published or current", source: dw.fact_household_waste}
+
+bi.fact_waste:
+  council_code: {unit: GSS code, definition: Council}
+  year: {definition: Observed year}
+  generated_t: {unit: tonnes, definition: Household waste generated, source: dw.fact_household_waste}
+  recycled_t: {unit: tonnes, definition: Household waste recycled (incl. composted), source: dw.fact_household_waste}
+  other_diversion_t: {unit: tonnes, definition: Diverted from landfill other than by recycling, source: dw.fact_household_waste}
+  landfilled_t: {unit: tonnes, definition: Landfilled, source: dw.fact_household_waste}
+  population: {unit: people, definition: NRS mid-year population that year, source: dw.fact_population}
+  recycling_rate_pub: {unit: "%", definition: "SEPA's published rate, for reconciliation only (hidden in the model)", source: dw.fact_household_waste}
+  release_id: {definition: SEPA release of the row}
+  version_flag: {definition: "sgov_vintage, revised, first_published or current"}
+
+bi.fact_forecast:
+  council_code: {unit: GSS code, definition: Council, source: dw.fact_forecast}
+  year: {definition: Forecast year}
+  scenario_code: {definition: Scenario}
+  point_pct: {unit: "%", definition: Point forecast}
+  lower80_pct: {unit: "%", definition: 80% interval lower bound}
+  upper80_pct: {unit: "%", definition: 80% interval upper bound}
+  lower95_pct: {unit: "%", definition: 95% interval lower bound}
+  upper95_pct: {unit: "%", definition: 95% interval upper bound}
+  prob_reach_benchmark: {unit: "probability 0-1", definition: Probability of reaching the benchmark by the benchmark year}
+  status: {definition: "on_track or at_risk in the benchmark year"}
+  borderline: {definition: 80% interval contains the benchmark}
+  model: {definition: Forecast model}
+  run_date: {definition: Date of the forecast run}
+  input_release: {definition: SEPA release the forecasts were fitted on}
+
+bi.dim_scenario:
+  scenario_code: {definition: Scenario key}
+  scenario_label: {definition: Label}
+  description: {definition: Assumption}
+  sort_order: {definition: Display order}
+
+bi.dim_benchmark:
+  benchmark_id: {definition: Benchmark key}
+  rate_pct: {unit: "%", definition: Benchmark rate}
+  target_year: {definition: Year the benchmark applies to}
+  applies_to: {definition: Councils covered}
+  label: {definition: Label}
+  basis: {definition: Source and status of the figure}
+  status: {definition: "proposed or confirmed"}
+  confirmed_by: {definition: Who confirmed it}
+  confirmed_on: {definition: When}
+  citation: {definition: Reference}
+
+bi.v_measure_reference:
+  council_code: {unit: GSS code, definition: "Council, or S92000003 for Scotland (sum of the 32)"}
+  council_name: {definition: Council name or Scotland}
+  year: {definition: Observed year}
+  generated_t: {unit: tonnes, definition: "= [Generated (t)]"}
+  recycled_t: {unit: tonnes, definition: "= [Recycled (t)]"}
+  rate_pct: {unit: "%", definition: "= [Recycling rate (%)]: recycled / generated x 100"}
+  rate_prev_pct: {unit: "%", definition: "= [Recycling rate, previous year (%)]"}
+  yoy_change_pp: {unit: pp, definition: "= [Year-on-year change (pp)]"}
+  yoy_like_for_like: {definition: "= [Year-on-year like-for-like]"}
+  benchmark_pct: {unit: "%", definition: "= [Benchmark rate (%)]"}
+  gap_to_benchmark_pp: {unit: pp, definition: "= [Gap to benchmark (pp)]; in the latest year = [Gap to benchmark, latest year (pp)]"}
+  is_latest_year: {definition: Row is the latest observed year}
+
+bi.v_forecast_reference:
+  council_code: {unit: GSS code, definition: Council}
+  council_name: {definition: Council name}
+  scenario_code: {definition: Scenario}
+  year: {definition: Benchmark year}
+  point_pct: {unit: "%", definition: "= [Forecast rate, benchmark year (%)]"}
+  lower80_pct: {unit: "%", definition: "= [Forecast lower 80 (%)] in the benchmark year"}
+  upper80_pct: {unit: "%", definition: "= [Forecast upper 80 (%)] in the benchmark year"}
+  lower95_pct: {unit: "%", definition: "= [Forecast lower 95 (%)] in the benchmark year"}
+  upper95_pct: {unit: "%", definition: "= [Forecast upper 95 (%)] in the benchmark year"}
+  benchmark_pct: {unit: "%", definition: "= [Benchmark rate (%)]"}
+  gap_to_benchmark_pp: {unit: pp, definition: "= [Gap to benchmark, benchmark year (pp)]"}
+  prob_reach_benchmark: {unit: "probability 0-1", definition: "= [Probability of reaching benchmark]"}
+  status: {definition: "with borderline, = [Forecast status]"}
+  borderline: {definition: 80% interval contains the benchmark}
+  rate_latest_pct: {unit: "%", definition: "= [Recycling rate, latest year (%)]"}
+  gap_latest_pp: {unit: pp, definition: "= [Gap to benchmark, latest year (pp)]"}
+
+bi.v_scotland_check:
+  year: {definition: Observed year}
+  release_id: {definition: Release of the council rows that year}
+  version_flag: {definition: Vintage of the council rows that year}
+  iba_metals_recycled: {definition: "Council rows count incinerator bottom-ash metals as recycled (new method)", source: bi.dim_year}
+  compared_on: {definition: "rate (new-method years) or recycled + other diversion (old-method years): what M06 compares"}
+  rebuilt_rate_pct: {unit: "%", definition: "Scotland's rate rebuilt from the 32 council rows (summed tonnes)"}
+  sepa_published_pct: {unit: "%", definition: "SEPA's national rate as charted in the 2024 release (new method in every year)", source: stg.sepa_national (hh-recycle-rate.xlsx)}
+  rate_diff_pp: {unit: pp, definition: rebuilt minus published rate}
+  rebuilt_generated_t: {unit: tonnes, definition: Sum of the 32 councils' generated tonnes}
+  sepa_generated_t: {unit: tonnes, definition: "SEPA national generated tonnes", source: hh-waste-generated.xlsx}
+  rebuilt_diverted_t: {unit: tonnes, definition: "Sum of the councils' recycled + other diversion tonnes"}
+  sepa_diverted_t: {unit: tonnes, definition: "SEPA national recycled + other diversion tonnes", source: "hh-recycle-breakdown.xlsx, hh-od.xlsx"}
+  diverted_diff_pp: {unit: pp, definition: "(rebuilt minus SEPA diverted tonnes) / SEPA generated x 100"}
+  like_for_like_diff_pp: {unit: pp, definition: "rate_diff_pp in new-method years, diverted_diff_pp in old-method years; rule M06 tolerance 0.1 pp"}
+  method_effect_pp: {unit: pp, definition: "Old-method years only: (SEPA national recycled minus rebuilt recycled) / SEPA generated x 100 = how much the metals method adds to Scotland's rate"}

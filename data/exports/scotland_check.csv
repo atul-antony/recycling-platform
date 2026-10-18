@@ -1,0 +1,15 @@
+year,release_id,version_flag,iba_metals_recycled,compared_on,rebuilt_rate_pct,sepa_published_pct,rate_diff_pp,rebuilt_generated_t,sepa_generated_t,rebuilt_diverted_t,sepa_diverted_t,diverted_diff_pp,like_for_like_diff_pp,method_effect_pp
+2011,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,39.5029,39.6,-0.0971,2606761.3,2606759.0,1152847.0,1152844.0,0.0001,0.0001,0.0924
+2012,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,40.5698,40.6,-0.0302,2500997.0,2500933.0,1114907.0,1114842.0,0.0026,0.0026,0.0149
+2013,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,41.5415,41.6,-0.0585,2412632.3,2412630.0,1122701.7,1122700.0,0.0001,0.0001,0.0251
+2014,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,42.8224,42.9,-0.0776,2459557.7,2459558.0,1246386.6,1246386.0,0.0,0.0,0.0398
+2015,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,44.0876,44.1,-0.0124,2468782.6,2468781.0,1317950.2,1317948.0,0.0001,0.0001,0.0397
+2016,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,45.0154,45.1,-0.0846,2498979.5,2498978.0,1366711.7,1366710.0,0.0001,0.0001,0.0406
+2017,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,45.5364,45.6,-0.0636,2460822.3,2460820.0,1353108.3,1353107.0,0.0001,0.0001,0.0454
+2018,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,44.6805,44.7,-0.0195,2405246.5,2405246.0,1373032.9,1373033.0,0.0,0.0,0.0689
+2019,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,44.8542,45.0,-0.1458,2421791.9,2421790.0,1663069.7,1663068.0,0.0001,0.0001,0.1006
+2020,SEPA_SGOV,sgov_vintage,False,recycled + other diversion,42.0164,42.2,-0.1836,2428253.7,2428253.0,1768081.9,1768080.0,0.0001,0.0001,0.2156
+2021,SEPA_2023,revised,True,rate,43.0032,43.0,0.0032,2482604.4,2482604.0,1818380.04,1818380.0,0.0,0.0032,
+2022,SEPA_2023,first_published,True,rate,43.3487,43.3,0.0487,2334658.55,2331222.0,1748321.76,1744689.0,0.1558,0.0487,
+2023,SEPA_2025,revised,True,rate,43.5274,43.5,0.0274,2304845.0,2304850.0,1895485.0,1895486.0,0.0,0.0274,
+2024,SEPA_2025,current,True,rate,44.2608,44.3,-0.0392,2315145.0,2315147.0,2060365.0,2060367.0,-0.0001,-0.0392,

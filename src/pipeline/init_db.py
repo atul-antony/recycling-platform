@@ -14,7 +14,8 @@ SQL_FILES = [
     "03_curated.sql",
     "04_audit.sql",
     "05_views.sql",
-    "06_grants.sql",
+    "07_model.sql",
+    "08_grants.sql",
 ]
 
 
@@ -90,6 +91,11 @@ def load_reference(eng: Engine) -> dict[str, int]:
             {**{k: _none(v) for k, v in r.items()},
              "year_from": int(r["year_from"]), "year_to": int(r["year_to"])}
             for r in _read("known_exceptions.csv").to_dict("records")],
+        "dw.ref_scenario": [{**r, "sort_order": int(r["sort_order"])}
+                            for r in _read("scenarios.csv").to_dict("records")],
+        "dw.ref_benchmark": [{**{k: _none(v) for k, v in r.items()},
+                              "rate_pct": float(r["rate_pct"]), "target_year": int(r["target_year"])}
+                             for r in _read("benchmarks.csv").to_dict("records")],
     }
     counts = {}
     with eng.begin() as conn:
@@ -120,6 +126,9 @@ def verify(eng: Engine) -> list[tuple[str, bool, str]]:
         ("Six urban-rural classes", "SELECT COUNT(*) = 6 FROM dw.ref_ur6_class"),
         ("Hand-off views compile",
          "SELECT COUNT(*) = 0 FROM dw.v_council_year_panel"),
+        ("Reporting model: 32 councils, 20 years, one benchmark",
+         "SELECT (SELECT COUNT(*) FROM bi.dim_council) = 32 AND (SELECT COUNT(*) FROM bi.dim_year) = 20 "
+         "AND (SELECT COUNT(*) FROM bi.dim_benchmark) = 1 AND (SELECT COUNT(*) FROM bi.fact_waste) = 0"),
     ]
     out = []
     with eng.connect() as conn:

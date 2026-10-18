@@ -13,8 +13,17 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `o5_summary.csv` | 3 | O5: one row per comparison: Scotland change, mean/median/max council change, rank changes, Spearman rho. |
 | `lgbf_waste.csv` | 1664 | LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms. |
 | `councils.csv` | 33 | Council reference table (GSS codes, names, former codes). |
-| `data_dictionary.csv` | 119 | Column definitions for the curated tables. |
-| `validation_results.csv` | 28 | Results of every validation rule in the build these files came from. |
+| `model_dim_council.csv` | 32 | Power BI model: councils with their characteristics (deprivation, rurality, density, island flag). |
+| `model_dim_year.csv` | 20 | Power BI model: years 2011-2030 with definition periods, break markers and like-for-like flags. |
+| `model_fact_waste.csv` | 448 | Power BI model: observed tonnes and population by council and year (448 rows). |
+| `model_fact_forecast.csv` | 0 | Power BI model: forecasts by council, year and scenario (empty until Forecasting delivers). |
+| `model_dim_scenario.csv` | 2 | Power BI model: forecast scenarios. |
+| `model_dim_benchmark.csv` | 1 | Power BI model: the 60% benchmark, its year, source and status. |
+| `measure_reference.csv` | 462 | Expected values of the observed DAX measures for every council-year and Scotland, for checking the model. |
+| `forecast_reference.csv` | 0 | Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded). |
+| `scotland_check.csv` | 14 | Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06). |
+| `data_dictionary.csv` | 256 | Column definitions for the curated tables. |
+| `validation_results.csv` | 36 | Results of every validation rule in the build these files came from. |
 | `exceptions.csv` | 149 | Logged issues (tonnage imbalances, cross-source differences), not corrected in the data. |
 
 ## council_year_panel.csv columns

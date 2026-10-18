@@ -185,3 +185,200 @@ Generated from `docs/dictionary.yaml` by `python -m pipeline build`. Do not edit
 | councils_rank_changed | bigint | yes |  | Councils whose rank changed |  |
 | max_abs_rank_change | bigint | yes |  | Largest change in rank (places) |  |
 | spearman_rho | double precision | yes |  | Spearman rank correlation between before and after rates (average ranks for ties); 1 = order unchanged |  |
+
+## dw.ref_scenario
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| scenario_code | character varying | no |  | Forecast scenario key: current_trend, policy_change | reference/scenarios.csv |
+| scenario_label | character varying | no |  | Label shown on the dashboard | reference/scenarios.csv |
+| description | character varying | no |  | What the scenario assumes | Forecasting specification |
+| sort_order | smallint | no |  | Display order | reference/scenarios.csv |
+
+## dw.ref_benchmark
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| benchmark_id | character varying | no |  | Benchmark key; ZWP60_2030 is the only one | reference/benchmarks.csv |
+| rate_pct | numeric | no | % | Benchmark household recycling rate | Scottish Government (2010) Zero Waste Plan |
+| target_year | smallint | no |  | Year the benchmark is applied to | group specifications |
+| applies_to | character varying | no |  | Which councils the benchmark applies to (all_councils) |  |
+| label | character varying | no |  | Label shown on the dashboard |  |
+| basis | character varying | no |  | Where the figure comes from and why it is a benchmark, not a statutory council target |  |
+| status | character varying | no |  | proposed until the Governance lead confirms it; then confirmed | Governance lead |
+| confirmed_by | character varying | yes |  | Who confirmed the benchmark (required when status = confirmed) |  |
+| confirmed_on | date | yes |  | Date of confirmation |  |
+| citation | character varying | no |  | Reference in Cite Them Right Harvard short form |  |
+
+## dw.fact_forecast
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | no | GSS code | Council | data/inputs/forecast_table.csv (Forecasting) |
+| year | smallint | no |  | Forecast year (2025-2030 only; rule M05) |  |
+| scenario_code | character varying | no |  | Scenario | dw.ref_scenario |
+| point_pct | numeric | no | % | Point forecast of the household recycling rate |  |
+| lower80_pct | numeric | no | % | Lower bound of the 80% prediction interval |  |
+| upper80_pct | numeric | no | % | Upper bound of the 80% prediction interval |  |
+| lower95_pct | numeric | no | % | Lower bound of the 95% prediction interval |  |
+| upper95_pct | numeric | no | % | Upper bound of the 95% prediction interval |  |
+| prob_reach_benchmark | numeric | yes | probability 0-1 | Probability of reaching the benchmark by the benchmark year; required in the benchmark year |  |
+| status | character varying | yes |  | on_track if the benchmark-year point forecast is at least the benchmark, else at_risk (Forecasting's rule; M04 checks it) |  |
+| borderline | boolean | yes |  | true when the 80% interval contains the benchmark |  |
+| model | character varying | no |  | Model used for the row | Forecasting |
+| run_date | date | no |  | Date the forecasts were produced |  |
+| input_release | character varying | no |  | SEPA release the model was fitted on | dw.dim_release |
+
+## bi.dim_council
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council key (32 councils; Scotland is the total of all 32, not a row) |  |
+| council_name | character varying | yes |  | Council name |  |
+| is_island | boolean | yes |  | true for Na h-Eileanan Siar, Orkney Islands and Shetland Islands |  |
+| island_group | text | yes |  | Island or Mainland, for slicers and the island sensitivity check |  |
+| simd_q1_share | numeric | yes | share 0-1 | Share of population in Scotland's most deprived 20% of data zones | dw.fact_deprivation (SIMD 2020v2, 2017 populations) |
+| rural_share | numeric | yes | share 0-1 | Share of population in the two rural classes (accessible rural + remote rural) | dw.fact_rurality (URC 2022) |
+| urban_share | numeric | yes | share 0-1 | Share of population in large urban areas + other urban areas | dw.fact_rurality (URC 2022) |
+| main_urban_rural_class | character varying | yes |  | Urban-rural class holding the largest share of the council's population (6-fold) | dw.fact_rurality (URC 2022) |
+| population_latest | integer | yes | people | NRS mid-year population in the latest observed year | dw.fact_population |
+| density_per_km2_latest | numeric | yes | people per km² | Latest-year population / NRS land area | dw.fact_population, dw.fact_land_area (primary) |
+| log_density_latest | numeric | yes |  | Natural log of density_per_km2_latest (regression predictor) |  |
+| area_km2 | numeric | yes | km² | NRS land area | dw.fact_land_area (primary) |
+| context_year | smallint | yes |  | Latest observed year used for population and density |  |
+| context_sources | text | yes |  | Editions of the context sources |  |
+
+## bi.dim_year
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| year | smallint | yes |  | Calendar year 2011-2030 |  |
+| year_label | text | yes |  | Year as text |  |
+| period_code | character | yes |  | SEPA definition period: P1 2011-13, P2 2014-21, P3 2022+ |  |
+| period_description | character varying | yes |  | What changed in the definition period |  |
+| compost_modelled | boolean | yes |  | true for 2011-13 (compost partly modelled by SEPA) |  |
+| is_observed | boolean | yes |  | Year has SEPA data |  |
+| is_forecast | boolean | yes |  | Year is in the forecast horizon |  |
+| data_type | text | yes |  | Observed or Forecast, for legends |  |
+| iba_metals_recycled | boolean | yes |  | true if metals recovered from incinerator bottom ash count as recycled in the council figures: false for 2011-20 (sgov vintage, old method), true from 2021 (SEPA revised tables, new method) | SEPA 2022 data tables, note 2 |
+| break_type | text | yes |  | definition (2014), method (2021: old-vintage to revised tables, and the metals method) or forecast (2025): the year is not like-for-like with the one before |  |
+| break_note | text | yes |  | Why the year is not like-for-like with the year before |  |
+| yoy_like_for_like | boolean | yes |  | false for 2011 (no earlier year) and for every break year; year-on-year change is flagged when false |  |
+| release_id | text | yes |  | SEPA release the year's figures come from (observed years) | dw.fact_household_waste |
+| version_flag | text | yes |  | sgov_vintage, revised, first_published or current | dw.fact_household_waste |
+
+## bi.fact_waste
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council |  |
+| year | smallint | yes |  | Observed year |  |
+| generated_t | numeric | yes | tonnes | Household waste generated | dw.fact_household_waste |
+| recycled_t | numeric | yes | tonnes | Household waste recycled (incl. composted) | dw.fact_household_waste |
+| other_diversion_t | numeric | yes | tonnes | Diverted from landfill other than by recycling | dw.fact_household_waste |
+| landfilled_t | numeric | yes | tonnes | Landfilled | dw.fact_household_waste |
+| population | integer | yes | people | NRS mid-year population that year | dw.fact_population |
+| recycling_rate_pub | numeric | yes | % | SEPA's published rate, for reconciliation only (hidden in the model) | dw.fact_household_waste |
+| release_id | character varying | yes |  | SEPA release of the row |  |
+| version_flag | character varying | yes |  | sgov_vintage, revised, first_published or current |  |
+
+## bi.fact_forecast
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council | dw.fact_forecast |
+| year | smallint | yes |  | Forecast year |  |
+| scenario_code | character varying | yes |  | Scenario |  |
+| point_pct | numeric | yes | % | Point forecast |  |
+| lower80_pct | numeric | yes | % | 80% interval lower bound |  |
+| upper80_pct | numeric | yes | % | 80% interval upper bound |  |
+| lower95_pct | numeric | yes | % | 95% interval lower bound |  |
+| upper95_pct | numeric | yes | % | 95% interval upper bound |  |
+| prob_reach_benchmark | numeric | yes | probability 0-1 | Probability of reaching the benchmark by the benchmark year |  |
+| status | character varying | yes |  | on_track or at_risk in the benchmark year |  |
+| borderline | boolean | yes |  | 80% interval contains the benchmark |  |
+| model | character varying | yes |  | Forecast model |  |
+| run_date | date | yes |  | Date of the forecast run |  |
+| input_release | character varying | yes |  | SEPA release the forecasts were fitted on |  |
+
+## bi.dim_scenario
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| scenario_code | character varying | yes |  | Scenario key |  |
+| scenario_label | character varying | yes |  | Label |  |
+| description | character varying | yes |  | Assumption |  |
+| sort_order | smallint | yes |  | Display order |  |
+
+## bi.dim_benchmark
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| benchmark_id | character varying | yes |  | Benchmark key |  |
+| rate_pct | numeric | yes | % | Benchmark rate |  |
+| target_year | smallint | yes |  | Year the benchmark applies to |  |
+| applies_to | character varying | yes |  | Councils covered |  |
+| label | character varying | yes |  | Label |  |
+| basis | character varying | yes |  | Source and status of the figure |  |
+| status | character varying | yes |  | proposed or confirmed |  |
+| confirmed_by | character varying | yes |  | Who confirmed it |  |
+| confirmed_on | date | yes |  | When |  |
+| citation | character varying | yes |  | Reference |  |
+
+## bi.v_measure_reference
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council, or S92000003 for Scotland (sum of the 32) |  |
+| council_name | character varying | yes |  | Council name or Scotland |  |
+| year | smallint | yes |  | Observed year |  |
+| generated_t | numeric | yes | tonnes | = [Generated (t)] |  |
+| recycled_t | numeric | yes | tonnes | = [Recycled (t)] |  |
+| rate_pct | numeric | yes | % | = [Recycling rate (%)]: recycled / generated x 100 |  |
+| rate_prev_pct | numeric | yes | % | = [Recycling rate, previous year (%)] |  |
+| yoy_change_pp | numeric | yes | pp | = [Year-on-year change (pp)] |  |
+| yoy_like_for_like | boolean | yes |  | = [Year-on-year like-for-like] |  |
+| benchmark_pct | numeric | yes | % | = [Benchmark rate (%)] |  |
+| gap_to_benchmark_pp | numeric | yes | pp | = [Gap to benchmark (pp)]; in the latest year = [Gap to benchmark, latest year (pp)] |  |
+| is_latest_year | boolean | yes |  | Row is the latest observed year |  |
+
+## bi.v_forecast_reference
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council |  |
+| council_name | character varying | yes |  | Council name |  |
+| scenario_code | character varying | yes |  | Scenario |  |
+| year | smallint | yes |  | Benchmark year |  |
+| point_pct | numeric | yes | % | = [Forecast rate, benchmark year (%)] |  |
+| lower80_pct | numeric | yes | % | = [Forecast lower 80 (%)] in the benchmark year |  |
+| upper80_pct | numeric | yes | % | = [Forecast upper 80 (%)] in the benchmark year |  |
+| lower95_pct | numeric | yes | % | = [Forecast lower 95 (%)] in the benchmark year |  |
+| upper95_pct | numeric | yes | % | = [Forecast upper 95 (%)] in the benchmark year |  |
+| benchmark_pct | numeric | yes | % | = [Benchmark rate (%)] |  |
+| gap_to_benchmark_pp | numeric | yes | pp | = [Gap to benchmark, benchmark year (pp)] |  |
+| prob_reach_benchmark | numeric | yes | probability 0-1 | = [Probability of reaching benchmark] |  |
+| status | character varying | yes |  | with borderline, = [Forecast status] |  |
+| borderline | boolean | yes |  | 80% interval contains the benchmark |  |
+| rate_latest_pct | numeric | yes | % | = [Recycling rate, latest year (%)] |  |
+| gap_latest_pp | numeric | yes | pp | = [Gap to benchmark, latest year (pp)] |  |
+
+## bi.v_scotland_check
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| year | smallint | yes |  | Observed year |  |
+| release_id | text | yes |  | Release of the council rows that year |  |
+| version_flag | text | yes |  | Vintage of the council rows that year |  |
+| iba_metals_recycled | boolean | yes |  | Council rows count incinerator bottom-ash metals as recycled (new method) | bi.dim_year |
+| compared_on | text | yes |  | rate (new-method years) or recycled + other diversion (old-method years): what M06 compares |  |
+| rebuilt_rate_pct | numeric | yes | % | Scotland's rate rebuilt from the 32 council rows (summed tonnes) |  |
+| sepa_published_pct | numeric | yes | % | SEPA's national rate as charted in the 2024 release (new method in every year) | stg.sepa_national (hh-recycle-rate.xlsx) |
+| rate_diff_pp | numeric | yes | pp | rebuilt minus published rate |  |
+| rebuilt_generated_t | numeric | yes | tonnes | Sum of the 32 councils' generated tonnes |  |
+| sepa_generated_t | numeric | yes | tonnes | SEPA national generated tonnes | hh-waste-generated.xlsx |
+| rebuilt_diverted_t | numeric | yes | tonnes | Sum of the councils' recycled + other diversion tonnes |  |
+| sepa_diverted_t | numeric | yes | tonnes | SEPA national recycled + other diversion tonnes | hh-recycle-breakdown.xlsx, hh-od.xlsx |
+| diverted_diff_pp | numeric | yes | pp | (rebuilt minus SEPA diverted tonnes) / SEPA generated x 100 |  |
+| like_for_like_diff_pp | numeric | yes | pp | rate_diff_pp in new-method years, diverted_diff_pp in old-method years; rule M06 tolerance 0.1 pp |  |
+| method_effect_pp | numeric | yes | pp | Old-method years only: (SEPA national recycled minus rebuilt recycled) / SEPA generated x 100 = how much the metals method adds to Scotland's rate |  |

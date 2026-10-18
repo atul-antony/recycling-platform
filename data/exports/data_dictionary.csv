@@ -1,4 +1,113 @@
 table_name,column_name,data_type,unit,definition,source,transformation,nullable
+bi.dim_benchmark,applies_to,character varying,,Councils covered,,,True
+bi.dim_benchmark,basis,character varying,,Source and status of the figure,,,True
+bi.dim_benchmark,benchmark_id,character varying,,Benchmark key,,,True
+bi.dim_benchmark,citation,character varying,,Reference,,,True
+bi.dim_benchmark,confirmed_by,character varying,,Who confirmed it,,,True
+bi.dim_benchmark,confirmed_on,date,,When,,,True
+bi.dim_benchmark,label,character varying,,Label,,,True
+bi.dim_benchmark,rate_pct,numeric,%,Benchmark rate,,,True
+bi.dim_benchmark,status,character varying,,proposed or confirmed,,,True
+bi.dim_benchmark,target_year,smallint,,Year the benchmark applies to,,,True
+bi.dim_council,area_km2,numeric,km²,NRS land area,dw.fact_land_area (primary),,True
+bi.dim_council,context_sources,text,,Editions of the context sources,,,True
+bi.dim_council,context_year,smallint,,Latest observed year used for population and density,,,True
+bi.dim_council,council_code,character,GSS code,"Council key (32 councils; Scotland is the total of all 32, not a row)",,,True
+bi.dim_council,council_name,character varying,,Council name,,,True
+bi.dim_council,density_per_km2_latest,numeric,people per km²,Latest-year population / NRS land area,"dw.fact_population, dw.fact_land_area (primary)",,True
+bi.dim_council,is_island,boolean,,"true for Na h-Eileanan Siar, Orkney Islands and Shetland Islands",,,True
+bi.dim_council,island_group,text,,"Island or Mainland, for slicers and the island sensitivity check",,,True
+bi.dim_council,log_density_latest,numeric,,Natural log of density_per_km2_latest (regression predictor),,,True
+bi.dim_council,main_urban_rural_class,character varying,,Urban-rural class holding the largest share of the council's population (6-fold),dw.fact_rurality (URC 2022),,True
+bi.dim_council,population_latest,integer,people,NRS mid-year population in the latest observed year,dw.fact_population,,True
+bi.dim_council,rural_share,numeric,share 0-1,Share of population in the two rural classes (accessible rural + remote rural),dw.fact_rurality (URC 2022),,True
+bi.dim_council,simd_q1_share,numeric,share 0-1,Share of population in Scotland's most deprived 20% of data zones,"dw.fact_deprivation (SIMD 2020v2, 2017 populations)",,True
+bi.dim_council,urban_share,numeric,share 0-1,Share of population in large urban areas + other urban areas,dw.fact_rurality (URC 2022),,True
+bi.dim_scenario,description,character varying,,Assumption,,,True
+bi.dim_scenario,scenario_code,character varying,,Scenario key,,,True
+bi.dim_scenario,scenario_label,character varying,,Label,,,True
+bi.dim_scenario,sort_order,smallint,,Display order,,,True
+bi.dim_year,break_note,text,,Why the year is not like-for-like with the year before,,,True
+bi.dim_year,break_type,text,,"definition (2014), method (2021: old-vintage to revised tables, and the metals method) or forecast (2025): the year is not like-for-like with the one before",,,True
+bi.dim_year,compost_modelled,boolean,,true for 2011-13 (compost partly modelled by SEPA),,,True
+bi.dim_year,data_type,text,,"Observed or Forecast, for legends",,,True
+bi.dim_year,iba_metals_recycled,boolean,,"true if metals recovered from incinerator bottom ash count as recycled in the council figures: false for 2011-20 (sgov vintage, old method), true from 2021 (SEPA revised tables, new method)","SEPA 2022 data tables, note 2",,True
+bi.dim_year,is_forecast,boolean,,Year is in the forecast horizon,,,True
+bi.dim_year,is_observed,boolean,,Year has SEPA data,,,True
+bi.dim_year,period_code,character,,"SEPA definition period: P1 2011-13, P2 2014-21, P3 2022+",,,True
+bi.dim_year,period_description,character varying,,What changed in the definition period,,,True
+bi.dim_year,release_id,text,,SEPA release the year's figures come from (observed years),dw.fact_household_waste,,True
+bi.dim_year,version_flag,text,,"sgov_vintage, revised, first_published or current",dw.fact_household_waste,,True
+bi.dim_year,year,smallint,,Calendar year 2011-2030,,,True
+bi.dim_year,year_label,text,,Year as text,,,True
+bi.dim_year,yoy_like_for_like,boolean,,false for 2011 (no earlier year) and for every break year; year-on-year change is flagged when false,,,True
+bi.fact_forecast,borderline,boolean,,80% interval contains the benchmark,,,True
+bi.fact_forecast,council_code,character,GSS code,Council,dw.fact_forecast,,True
+bi.fact_forecast,input_release,character varying,,SEPA release the forecasts were fitted on,,,True
+bi.fact_forecast,lower80_pct,numeric,%,80% interval lower bound,,,True
+bi.fact_forecast,lower95_pct,numeric,%,95% interval lower bound,,,True
+bi.fact_forecast,model,character varying,,Forecast model,,,True
+bi.fact_forecast,point_pct,numeric,%,Point forecast,,,True
+bi.fact_forecast,prob_reach_benchmark,numeric,probability 0-1,Probability of reaching the benchmark by the benchmark year,,,True
+bi.fact_forecast,run_date,date,,Date of the forecast run,,,True
+bi.fact_forecast,scenario_code,character varying,,Scenario,,,True
+bi.fact_forecast,status,character varying,,on_track or at_risk in the benchmark year,,,True
+bi.fact_forecast,upper80_pct,numeric,%,80% interval upper bound,,,True
+bi.fact_forecast,upper95_pct,numeric,%,95% interval upper bound,,,True
+bi.fact_forecast,year,smallint,,Forecast year,,,True
+bi.fact_waste,council_code,character,GSS code,Council,,,True
+bi.fact_waste,generated_t,numeric,tonnes,Household waste generated,dw.fact_household_waste,,True
+bi.fact_waste,landfilled_t,numeric,tonnes,Landfilled,dw.fact_household_waste,,True
+bi.fact_waste,other_diversion_t,numeric,tonnes,Diverted from landfill other than by recycling,dw.fact_household_waste,,True
+bi.fact_waste,population,integer,people,NRS mid-year population that year,dw.fact_population,,True
+bi.fact_waste,recycled_t,numeric,tonnes,Household waste recycled (incl. composted),dw.fact_household_waste,,True
+bi.fact_waste,recycling_rate_pub,numeric,%,"SEPA's published rate, for reconciliation only (hidden in the model)",dw.fact_household_waste,,True
+bi.fact_waste,release_id,character varying,,SEPA release of the row,,,True
+bi.fact_waste,version_flag,character varying,,"sgov_vintage, revised, first_published or current",,,True
+bi.fact_waste,year,smallint,,Observed year,,,True
+bi.v_forecast_reference,benchmark_pct,numeric,%,= [Benchmark rate (%)],,,True
+bi.v_forecast_reference,borderline,boolean,,80% interval contains the benchmark,,,True
+bi.v_forecast_reference,council_code,character,GSS code,Council,,,True
+bi.v_forecast_reference,council_name,character varying,,Council name,,,True
+bi.v_forecast_reference,gap_latest_pp,numeric,pp,"= [Gap to benchmark, latest year (pp)]",,,True
+bi.v_forecast_reference,gap_to_benchmark_pp,numeric,pp,"= [Gap to benchmark, benchmark year (pp)]",,,True
+bi.v_forecast_reference,lower80_pct,numeric,%,= [Forecast lower 80 (%)] in the benchmark year,,,True
+bi.v_forecast_reference,lower95_pct,numeric,%,= [Forecast lower 95 (%)] in the benchmark year,,,True
+bi.v_forecast_reference,point_pct,numeric,%,"= [Forecast rate, benchmark year (%)]",,,True
+bi.v_forecast_reference,prob_reach_benchmark,numeric,probability 0-1,= [Probability of reaching benchmark],,,True
+bi.v_forecast_reference,rate_latest_pct,numeric,%,"= [Recycling rate, latest year (%)]",,,True
+bi.v_forecast_reference,scenario_code,character varying,,Scenario,,,True
+bi.v_forecast_reference,status,character varying,,"with borderline, = [Forecast status]",,,True
+bi.v_forecast_reference,upper80_pct,numeric,%,= [Forecast upper 80 (%)] in the benchmark year,,,True
+bi.v_forecast_reference,upper95_pct,numeric,%,= [Forecast upper 95 (%)] in the benchmark year,,,True
+bi.v_forecast_reference,year,smallint,,Benchmark year,,,True
+bi.v_measure_reference,benchmark_pct,numeric,%,= [Benchmark rate (%)],,,True
+bi.v_measure_reference,council_code,character,GSS code,"Council, or S92000003 for Scotland (sum of the 32)",,,True
+bi.v_measure_reference,council_name,character varying,,Council name or Scotland,,,True
+bi.v_measure_reference,gap_to_benchmark_pp,numeric,pp,"= [Gap to benchmark (pp)]; in the latest year = [Gap to benchmark, latest year (pp)]",,,True
+bi.v_measure_reference,generated_t,numeric,tonnes,= [Generated (t)],,,True
+bi.v_measure_reference,is_latest_year,boolean,,Row is the latest observed year,,,True
+bi.v_measure_reference,rate_pct,numeric,%,= [Recycling rate (%)]: recycled / generated x 100,,,True
+bi.v_measure_reference,rate_prev_pct,numeric,%,"= [Recycling rate, previous year (%)]",,,True
+bi.v_measure_reference,recycled_t,numeric,tonnes,= [Recycled (t)],,,True
+bi.v_measure_reference,year,smallint,,Observed year,,,True
+bi.v_measure_reference,yoy_change_pp,numeric,pp,= [Year-on-year change (pp)],,,True
+bi.v_measure_reference,yoy_like_for_like,boolean,,= [Year-on-year like-for-like],,,True
+bi.v_scotland_check,compared_on,text,,rate (new-method years) or recycled + other diversion (old-method years): what M06 compares,,,True
+bi.v_scotland_check,diverted_diff_pp,numeric,pp,(rebuilt minus SEPA diverted tonnes) / SEPA generated x 100,,,True
+bi.v_scotland_check,iba_metals_recycled,boolean,,Council rows count incinerator bottom-ash metals as recycled (new method),bi.dim_year,,True
+bi.v_scotland_check,like_for_like_diff_pp,numeric,pp,"rate_diff_pp in new-method years, diverted_diff_pp in old-method years; rule M06 tolerance 0.1 pp",,,True
+bi.v_scotland_check,method_effect_pp,numeric,pp,Old-method years only: (SEPA national recycled minus rebuilt recycled) / SEPA generated x 100 = how much the metals method adds to Scotland's rate,,,True
+bi.v_scotland_check,rate_diff_pp,numeric,pp,rebuilt minus published rate,,,True
+bi.v_scotland_check,rebuilt_diverted_t,numeric,tonnes,Sum of the councils' recycled + other diversion tonnes,,,True
+bi.v_scotland_check,rebuilt_generated_t,numeric,tonnes,Sum of the 32 councils' generated tonnes,,,True
+bi.v_scotland_check,rebuilt_rate_pct,numeric,%,Scotland's rate rebuilt from the 32 council rows (summed tonnes),,,True
+bi.v_scotland_check,release_id,text,,Release of the council rows that year,,,True
+bi.v_scotland_check,sepa_diverted_t,numeric,tonnes,SEPA national recycled + other diversion tonnes,"hh-recycle-breakdown.xlsx, hh-od.xlsx",,True
+bi.v_scotland_check,sepa_generated_t,numeric,tonnes,SEPA national generated tonnes,hh-waste-generated.xlsx,,True
+bi.v_scotland_check,sepa_published_pct,numeric,%,SEPA's national rate as charted in the 2024 release (new method in every year),stg.sepa_national (hh-recycle-rate.xlsx),,True
+bi.v_scotland_check,version_flag,text,,Vintage of the council rows that year,,,True
+bi.v_scotland_check,year,smallint,,Observed year,,,True
 dw.dim_council,boundary_hectares,numeric,hectares,Area from the council boundary file (loaded later),Spatial Hub boundaries,,True
 dw.dim_council,code_change_ref,character varying,,Statutory instrument that changed the boundary and code,legislation.gov.uk,,True
 dw.dim_council,council_code,character,GSS code,Current 9-character GSS code; S92000003 = Scotland,reference/council_reference.csv,,False
@@ -21,6 +130,20 @@ dw.fact_deprivation,pop_total,integer,persons,Sum of data-zone populations (2017
 dw.fact_deprivation,release_id,character varying,,Release,dw.dim_release,,False
 dw.fact_deprivation,share_q1,numeric,proportion 0-1,Share of the council's population living in quintile-1 data zones,,pop_q1 / pop_total (generated column),True
 dw.fact_deprivation,simd_version,character varying,,SIMD edition: 2020v2 (time-invariant; one value per council),,,False
+dw.fact_forecast,borderline,boolean,,true when the 80% interval contains the benchmark,,,True
+dw.fact_forecast,council_code,character,GSS code,Council,data/inputs/forecast_table.csv (Forecasting),,False
+dw.fact_forecast,input_release,character varying,,SEPA release the model was fitted on,dw.dim_release,,False
+dw.fact_forecast,lower80_pct,numeric,%,Lower bound of the 80% prediction interval,,,False
+dw.fact_forecast,lower95_pct,numeric,%,Lower bound of the 95% prediction interval,,,False
+dw.fact_forecast,model,character varying,,Model used for the row,Forecasting,,False
+dw.fact_forecast,point_pct,numeric,%,Point forecast of the household recycling rate,,,False
+dw.fact_forecast,prob_reach_benchmark,numeric,probability 0-1,Probability of reaching the benchmark by the benchmark year; required in the benchmark year,,,True
+dw.fact_forecast,run_date,date,,Date the forecasts were produced,,,False
+dw.fact_forecast,scenario_code,character varying,,Scenario,dw.ref_scenario,,False
+dw.fact_forecast,status,character varying,,"on_track if the benchmark-year point forecast is at least the benchmark, else at_risk (Forecasting's rule; M04 checks it)",,,True
+dw.fact_forecast,upper80_pct,numeric,%,Upper bound of the 80% prediction interval,,,False
+dw.fact_forecast,upper95_pct,numeric,%,Upper bound of the 95% prediction interval,,,False
+dw.fact_forecast,year,smallint,,Forecast year (2025-2030 only; rule M05),,,False
 dw.fact_household_waste,carbon_tco2e,numeric,tCO2e,Carbon impact as published; NULL for 2011-20 (not in the sgov file),,,True
 dw.fact_household_waste,council_code,character,GSS code,Council,all SEPA files,names matched via dw.council_name_map; sgov file already has codes,False
 dw.fact_household_waste,generated_t,numeric,tonnes,Household waste generated,sgov: sum of 'Waste Generated' over 23 categories; otherwise the published column,,True
@@ -60,11 +183,25 @@ dw.fact_rurality,release_id,character varying,,Release,dw.dim_release,,False
 dw.fact_rurality,share,numeric,proportion 0-1,"Share of the council's Census 2022 population in the class, as published","SG Urban Rural Classification 2022, CA6FOLD sheet",,False
 dw.fact_rurality,ur_class,smallint,,6-fold class 1-6 (Large urban ... Remote rural),dw.ref_ur6_class,,False
 dw.fact_rurality,ur_scheme,character varying,,Classification edition: URC2022,,,False
+dw.ref_benchmark,applies_to,character varying,,Which councils the benchmark applies to (all_councils),,,False
+dw.ref_benchmark,basis,character varying,,"Where the figure comes from and why it is a benchmark, not a statutory council target",,,False
+dw.ref_benchmark,benchmark_id,character varying,,Benchmark key; ZWP60_2030 is the only one,reference/benchmarks.csv,,False
+dw.ref_benchmark,citation,character varying,,Reference in Cite Them Right Harvard short form,,,False
+dw.ref_benchmark,confirmed_by,character varying,,Who confirmed the benchmark (required when status = confirmed),,,True
+dw.ref_benchmark,confirmed_on,date,,Date of confirmation,,,True
+dw.ref_benchmark,label,character varying,,Label shown on the dashboard,,,False
+dw.ref_benchmark,rate_pct,numeric,%,Benchmark household recycling rate,Scottish Government (2010) Zero Waste Plan,,False
+dw.ref_benchmark,status,character varying,,proposed until the Governance lead confirms it; then confirmed,Governance lead,,False
+dw.ref_benchmark,target_year,smallint,,Year the benchmark is applied to,group specifications,,False
 dw.ref_lgbf_indicator,indicator_code,character varying,,"LGBF indicator code (ENV01a, ENV02a, ENV06, ENV07a)",LGBF Indicator_Information.csv,,False
 dw.ref_lgbf_indicator,reporting_period,character varying,,"Annual, or 3 Year Aggregates for satisfaction",,,True
 dw.ref_lgbf_indicator,series_break,character varying,,Published series-break note,,,True
 dw.ref_lgbf_indicator,title,character varying,,Indicator title as published,,,False
 dw.ref_lgbf_indicator,unit,character varying,,Unit as published,,,True
+dw.ref_scenario,description,character varying,,What the scenario assumes,Forecasting specification,,False
+dw.ref_scenario,scenario_code,character varying,,"Forecast scenario key: current_trend, policy_change",reference/scenarios.csv,,False
+dw.ref_scenario,scenario_label,character varying,,Label shown on the dashboard,reference/scenarios.csv,,False
+dw.ref_scenario,sort_order,smallint,,Display order,reference/scenarios.csv,,False
 dw.seam_estimate,council_code,character,GSS code,Council,,,False
 dw.seam_estimate,delta_pp,numeric,percentage points,revised - original: estimated size of the 2020/21 vintage break for the council,,generated column,True
 dw.seam_estimate,rate_2021_original,numeric,%,2021 recycling rate as first published,"SEPA (2023) Table 16, ORIGINAL",,True

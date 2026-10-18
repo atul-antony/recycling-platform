@@ -45,6 +45,33 @@ EXPORTS = {
     "councils.csv": (
         "SELECT * FROM dw.dim_council ORDER BY council_code",
         "Council reference table (GSS codes, names, former codes)."),
+    "model_dim_council.csv": (
+        "SELECT * FROM bi.dim_council ORDER BY council_code",
+        "Power BI model: councils with their characteristics (deprivation, rurality, density, island flag)."),
+    "model_dim_year.csv": (
+        "SELECT * FROM bi.dim_year ORDER BY year",
+        "Power BI model: years 2011-2030 with definition periods, break markers and like-for-like flags."),
+    "model_fact_waste.csv": (
+        "SELECT * FROM bi.fact_waste ORDER BY council_code, year",
+        "Power BI model: observed tonnes and population by council and year (448 rows)."),
+    "model_fact_forecast.csv": (
+        "SELECT * FROM bi.fact_forecast ORDER BY council_code, year, scenario_code",
+        "Power BI model: forecasts by council, year and scenario (empty until Forecasting delivers)."),
+    "model_dim_scenario.csv": (
+        "SELECT * FROM bi.dim_scenario ORDER BY sort_order",
+        "Power BI model: forecast scenarios."),
+    "model_dim_benchmark.csv": (
+        "SELECT * FROM bi.dim_benchmark ORDER BY benchmark_id",
+        "Power BI model: the 60% benchmark, its year, source and status."),
+    "measure_reference.csv": (
+        "SELECT * FROM bi.v_measure_reference ORDER BY council_code, year",
+        "Expected values of the observed DAX measures for every council-year and Scotland, for checking the model."),
+    "forecast_reference.csv": (
+        "SELECT * FROM bi.v_forecast_reference ORDER BY council_code, scenario_code",
+        "Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded)."),
+    "scotland_check.csv": (
+        "SELECT * FROM bi.v_scotland_check ORDER BY year",
+        "Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06)."),
     "data_dictionary.csv": (
         "SELECT * FROM audit.data_dictionary ORDER BY table_name, column_name",
         "Column definitions for the curated tables."),

@@ -14,7 +14,7 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from . import build_context, build_sepa, checksums, config, dictionary, init_db, validate
+from . import build_context, build_model, build_sepa, checksums, config, dictionary, init_db, measures, validate
 
 CHECKSUM_TABLES = {
     "dw.fact_household_waste": ["council_code", "year"],
@@ -26,6 +26,7 @@ CHECKSUM_TABLES = {
     "dw.fact_land_area": ["council_code", "source"],
     "dw.dim_council": ["council_code"],
     "dw.fact_lgbf_waste": ["council_code", "year", "indicator_code"],
+    "dw.fact_forecast": ["council_code", "year", "scenario_code"],
 }
 
 
@@ -137,6 +138,18 @@ def run(eng: Engine) -> int:
                 validate.v17_lgbf_recycling(cur["dw.fact_lgbf_waste"], b.fact),
                 validate.v18_lgbf_coverage(cur["dw.fact_lgbf_waste"], councils)]
 
+    # 5b. reporting model inputs: SEPA national series, forecast table (M04)
+    national = build_model.stage_national(file_ids)
+    with eng.begin() as conn:
+        _insert(conn, "stg.sepa_national", national)
+        scenarios = set(conn.execute(text("SELECT scenario_code FROM dw.ref_scenario")).scalars())
+        releases = set(conn.execute(text("SELECT release_id FROM dw.dim_release")).scalars())
+        forecast_years = set(conn.execute(text("SELECT year FROM dw.dim_year WHERE is_forecast")).scalars())
+        bm = conn.execute(text("SELECT rate_pct, target_year FROM dw.ref_benchmark")).first()
+    fc = build_model.load_forecast(councils, forecast_years, scenarios, releases,
+                                   (float(bm.rate_pct), int(bm.target_year)))
+    results.append(fc.result)
+
     if any(r.severity == "stop" and not r.passed for r in results):
         return _finish(eng, run_id, results, "stopped")
 
@@ -147,6 +160,8 @@ def run(eng: Engine) -> int:
         _insert(conn, "dw.seam_estimate", b.seam)
         for table, df in cur.items():
             _insert(conn, table, df)
+        if fc.frame is not None:
+            _insert(conn, "dw.fact_forecast", fc.frame)
         conn.execute(text("UPDATE dw.dim_council SET boundary_hectares = :h WHERE council_code = :c"),
                      [{"c": k, "h": v} for k, v in c.boundary_hectares.items()])
         sums = [{"run_id": run_id, "table_name": t, **dict(zip(["row_count", "sha256"],
@@ -156,9 +171,14 @@ def run(eng: Engine) -> int:
                           ":row_count, :sha256)"), sums)
     with eng.connect() as conn:
         results.append(validate.v19_o5(conn))
-    if not results[-1].passed:
+        # 7. reporting model test log (O6)
+        results += build_model.model_checks(conn)
+    if any(r.severity == "stop" and not r.passed for r in results):
         return _finish(eng, run_id, results, "stopped")
     dictionary.write_markdown(eng)
+    measures.write_outputs()
+    with eng.connect() as conn:
+        build_model.write_test_log(conn, results, run_id, _git_commit())
     gaps = dictionary.undocumented(eng)
     results.append(validate.Result("D01", "docs/dictionary.yaml", "log", not gaps,
                                    sum(len(v) for v in gaps.values()),

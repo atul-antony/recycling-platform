@@ -1,0 +1,3 @@
+scenario_code,scenario_label,description,sort_order
+current_trend,Current trend,"Extrapolates each council's observed trajectory, with no new policy effect assumed (Forecasting spec, scenario 1)",1
+policy_change,Policy change,"Applies the documented policy-change assumption agreed with the group and supervisor; a scenario, not a prediction (Forecasting spec, scenario 2)",2
