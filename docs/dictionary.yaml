@@ -103,3 +103,46 @@ dw.fact_lgbf_waste:
   numerator_cash: {unit: "GBP thousand (costs)", definition: "Numerator, e.g. net expenditure on waste collection"}
   denominator: {unit: premises, definition: Denominator, e.g. number of premises for refuse collection}
   release_id: {definition: Release, source: dw.dim_release}
+
+dw.v_o5_council:
+  comparison: {definition: "R21 = 2021 original vs revised (Table 16); M22 = 2022 old vs new method (Table 15); R23 = 2023 original vs revised (2024 release)", source: dw.waste_versions}
+  year: {definition: Data year being compared}
+  period_code: {definition: Definition period of that year, source: dw.dim_year}
+  council_code: {unit: GSS code, definition: Council (32; Scotland excluded)}
+  council_name: {definition: Canonical council name, source: dw.dim_council}
+  rate_before: {unit: "%", definition: "Recycling rate as first published (R21, R23) or under the old method (M22)", source: dw.waste_versions (recycled_pct)}
+  rate_after: {unit: "%", definition: "Recycling rate as revised (R21, R23) or under the new method (M22); equals the series value (V19)", source: dw.waste_versions (recycled_pct)}
+  change_pp: {unit: percentage points, definition: rate_after - rate_before}
+  rank_before: {definition: "Rank among the 32 councils by rate_before, 1 = highest; ties share the lowest rank"}
+  rank_after: {definition: "Rank by rate_after, 1 = highest"}
+  rank_change: {definition: "rank_before - rank_after; positive = moved up the table"}
+  recycled_t_before: {unit: tonnes, definition: Household waste recycled, before}
+  recycled_t_after: {unit: tonnes, definition: Household waste recycled, after}
+  recycled_t_change: {unit: tonnes, definition: recycled_t_after - recycled_t_before}
+  generated_t_before: {unit: tonnes, definition: "Household waste generated, before (blank for M22: Table 15 has no generated column)"}
+  generated_t_after: {unit: tonnes, definition: "Household waste generated, after (blank for M22)"}
+  generated_t_change: {unit: tonnes, definition: "generated_t_after - generated_t_before; R21 differences of a few tonnes come from the original being published in whole tonnes"}
+
+dw.v_o5_summary:
+  comparison: {definition: "R21, M22 or R23 (see dw.v_o5_council)"}
+  year: {definition: Data year being compared}
+  period_code: {definition: Definition period of that year}
+  councils: {definition: Councils compared (32)}
+  scotland_rate_before: {unit: "%", definition: "Scotland rate before, as published (2023 file: 1 dp)"}
+  scotland_rate_after: {unit: "%", definition: Scotland rate after, as published}
+  scotland_change_pp: {unit: percentage points, definition: Change in the published Scotland rate}
+  scotland_rate_calc_before: {unit: "%", definition: "Scotland recycled / generated x 100, before (M22 uses the new-method generated, which the method does not change)"}
+  scotland_rate_calc_after: {unit: "%", definition: Scotland recycled / generated x 100, after}
+  scotland_change_calc_pp: {unit: percentage points, definition: "Change from tonnes; shows the 2023 national change hidden by 1 dp rounding"}
+  mean_change_pp: {unit: percentage points, definition: Mean council change (signed)}
+  mean_abs_change_pp: {unit: percentage points, definition: Mean absolute council change}
+  median_abs_change_pp: {unit: percentage points, definition: Median absolute council change}
+  max_abs_change_pp: {unit: percentage points, definition: Largest absolute council change}
+  max_change_council: {definition: Council with the largest absolute change}
+  councils_up: {definition: Councils whose rate rose by more than 0.005 pp}
+  councils_down: {definition: Councils whose rate fell by more than 0.005 pp}
+  councils_over_half_pp: {definition: Councils that moved by more than 0.5 pp}
+  councils_over_1pp: {definition: Councils that moved by more than 1 pp}
+  councils_rank_changed: {definition: Councils whose rank changed}
+  max_abs_rank_change: {definition: Largest change in rank (places)}
+  spearman_rho: {definition: "Spearman rank correlation between before and after rates (average ranks for ties); 1 = order unchanged"}

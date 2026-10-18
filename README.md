@@ -7,11 +7,11 @@ Layers: **raw** files (in the `Raw Data` folder, never edited or committed),
 **stg** (one typed table per source), **dw** (curated dimensions, facts and
 hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
-## Status (15 Oct 2026)
+## Status (18 Oct 2026)
 
 | Done | Next |
 |---|---|
-| All sources (parsers P1-P13): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators; complete 448-row analysis panel; validation V01-V18; audit; data dictionary; CSV exports; 19 tests | O5 comparison metrics, v1.0 tag (19-23 Oct) |
+| All sources (parsers P1-P13): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators; complete 448-row analysis panel; O5 revision and method-change metrics; validation V01-V19; audit; data dictionary; CSV exports; 20 tests | v1.0 tag; SEPA 2025 data when published |
 
 ## One-time setup on Windows
 
@@ -49,10 +49,10 @@ pytest -q -ra                      # tests, run in recycling_test (need TEST_DB_
 
 **What the green CI tick covers.** CI has a PostgreSQL database but not the
 raw files (they are never committed), so it runs only the 4 schema, reference
-and dictionary tests. The 15 data tests (SEPA series, context sources, LGBF,
+and dictionary tests. The 16 data tests (SEPA series, O5, context sources, LGBF,
 exports, rebuild checksums) skip there, and the CI log lists them. They run only
 on a machine with the Raw Data folder, so run `pytest -q -ra` locally after
-every build and before every push: all 19 should pass with 0 skipped.
+every build and before every push: all 20 should pass with 0 skipped.
 
 **No database?** The latest exports are committed in `data/exports/`, starting
 with `council_year_panel.csv` (see `data/exports/README.md` for every column).
@@ -109,5 +109,20 @@ SELECT * FROM audit.validation_result;                 -- one row per rule
 SELECT * FROM audit.exception WHERE NOT known;         -- logged issues not yet documented
 SELECT * FROM audit.table_checksum;                    -- identical on every rebuild
 ```
+
+## O5: revisions and the 2022 method change
+
+`dw.v_o5_council` (96 rows) and `dw.v_o5_summary` (3 rows) compare three pairs
+of values SEPA published for the same council-year:
+
+| Code | Comparison | Source |
+|---|---|---|
+| R21 | 2021 as first published vs revised | 2022 data tables, Table 16 |
+| M22 | 2022 old vs new method (new method counts metals recovered from incinerator bottom ash as recycled) | 2022 data tables, Table 15 |
+| R23 | 2023 as first published vs revised | 2024 release, 2023 revisions file |
+
+Each council gets its rate, rank and tonnes before and after; the summary gives
+the Scotland change, mean/median/max council change, rank changes and
+Spearman's rho. Rule V19 checks every "after" rate equals the series value.
 
 The data dictionary is regenerated on every build: `docs/data_dictionary.md`.

@@ -73,3 +73,17 @@ def test_rebuild_gives_identical_tables(built):
     assert build.run(built) == 0
     second = dict(q(built, "SELECT table_name, sha256 FROM audit.table_checksum"))
     assert first == second and len(first) == 9
+
+
+@needs_data
+def test_o5_known_values(built):
+    """O5 summary checked against SEPA Tables 15/16 and the 2023 revisions file
+    (recomputed independently from the spreadsheets on 18 Oct 2026)."""
+    s = {r[0]: r[1:] for r in q(built, "SELECT comparison, councils, max_change_council, max_abs_change_pp, "
+                                      "councils_rank_changed, spearman_rho FROM dw.v_o5_summary")}
+    assert set(s) == {"R21", "M22", "R23"}
+    assert s["R21"][:2] == (32, "City of Edinburgh") and float(s["R21"][2]) == pytest.approx(1.6746, abs=1e-4)
+    assert s["M22"][:2] == (32, "City of Edinburgh") and float(s["M22"][2]) == pytest.approx(1.1837, abs=1e-4)
+    assert s["R23"][:2] == (32, "East Ayrshire") and float(s["R23"][2]) == pytest.approx(1.3, abs=1e-9)
+    assert [s[k][3] for k in ("R21", "M22", "R23")] == [3, 2, 5]
+    assert all(0.99 < float(v[4]) <= 1 for v in s.values())

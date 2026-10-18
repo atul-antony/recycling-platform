@@ -9,10 +9,12 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `waste_versions.csv` | 4237 | Every value from every SEPA release in long form (original, revised, old/new method). For O5. |
 | `waste_versions_compare.csv` | 66 | Original vs revised recycling rate by council for each revised year, with change in pp. |
 | `seam_estimate.csv` | 32 | Per-council size of the 2020/21 vintage break (2021 original vs revised rate). |
+| `o5_council.csv` | 96 | O5: each council's recycling rate, rank and tonnes before and after the 2021 revision (R21), the 2022 method change (M22) and the 2023 revision (R23). |
+| `o5_summary.csv` | 3 | O5: one row per comparison: Scotland change, mean/median/max council change, rank changes, Spearman rho. |
 | `lgbf_waste.csv` | 1664 | LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms. |
 | `councils.csv` | 33 | Council reference table (GSS codes, names, former codes). |
-| `data_dictionary.csv` | 80 | Column definitions for the curated tables. |
-| `validation_results.csv` | 27 | Results of every validation rule in the build these files came from. |
+| `data_dictionary.csv` | 119 | Column definitions for the curated tables. |
+| `validation_results.csv` | 28 | Results of every validation rule in the build these files came from. |
 | `exceptions.csv` | 149 | Logged issues (tonnage imbalances, cross-source differences), not corrected in the data. |
 
 ## council_year_panel.csv columns

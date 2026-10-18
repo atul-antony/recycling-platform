@@ -321,3 +321,24 @@ def v18_lgbf_coverage(lgbf: pd.DataFrame, councils: set[str]) -> Result:
     spans = {c: f"{g.year.min()}-{g.year.max()}" for c, g in lgbf.groupby("indicator_code")}
     return Result("V18", "dw.fact_lgbf_waste", "stop", not gaps, len(gaps),
                   f"years by indicator {spans}; " + ("; ".join(gaps)[:300] if gaps else "no gaps"))
+
+
+def v19_o5(conn) -> Result:
+    """O5 views: 3 comparisons x 32 councils, both rates present, and each 'after' rate is the
+    value used in the series (2021 revised, 2022 new method, 2023 revised)."""
+    from sqlalchemy import text
+    rows = conn.execute(text("""
+        SELECT o.comparison, COUNT(*) AS n,
+               COUNT(*) FILTER (WHERE o.rate_before IS NULL OR o.rate_after IS NULL) AS missing,
+               COUNT(*) FILTER (WHERE ABS(o.rate_after - f.recycling_rate_pub) > 0.00005  -- fact rate is NUMERIC(9,4)
+                                   OR f.recycling_rate_pub IS NULL) AS not_series
+        FROM dw.v_o5_council o
+        LEFT JOIN dw.fact_household_waste f ON f.council_code = o.council_code AND f.year = o.year
+        GROUP BY o.comparison ORDER BY o.comparison""")).all()
+    got = {r.comparison: r for r in rows}
+    bad = [f"{c}: {r.n} councils, {r.missing} missing, {r.not_series} differ from series"
+           for c, r in got.items() if r.n != 32 or r.missing or r.not_series]
+    if set(got) != {"M22", "R21", "R23"}:
+        bad.append(f"comparisons found: {sorted(got)}")
+    return Result("V19", "dw.v_o5_council", "stop", not bad, len(bad),
+                  "; ".join(bad) if bad else "M22, R21, R23: 32 councils each; after-rates = series values")

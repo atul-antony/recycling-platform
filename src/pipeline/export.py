@@ -32,6 +32,13 @@ EXPORTS = {
     "seam_estimate.csv": (
         "SELECT * FROM dw.seam_estimate ORDER BY council_code",
         "Per-council size of the 2020/21 vintage break (2021 original vs revised rate)."),
+    "o5_council.csv": (
+        "SELECT * FROM dw.v_o5_council ORDER BY comparison, council_code",
+        "O5: each council's recycling rate, rank and tonnes before and after the 2021 revision (R21), "
+        "the 2022 method change (M22) and the 2023 revision (R23)."),
+    "o5_summary.csv": (
+        "SELECT * FROM dw.v_o5_summary ORDER BY comparison",
+        "O5: one row per comparison: Scotland change, mean/median/max council change, rank changes, Spearman rho."),
     "lgbf_waste.csv": (
         "SELECT * FROM dw.fact_lgbf_waste ORDER BY council_code, year, indicator_code",
         "LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms."),

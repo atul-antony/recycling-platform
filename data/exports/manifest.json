@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-10-15",
+  "exported_at": "2026-10-18",
   "load_run_id": 1,
-  "git_commit": "4f9183ad9f9fac12e2886a839b17b90ab5326844",
+  "git_commit": "e60044107ef3b60a3cb11c19e1f5d7b824c7f3f5",
   "files": {
     "council_year_panel.csv": {
       "rows": 448,
@@ -27,6 +27,18 @@
       "sha256": "d687579bd3dbd1b437bfadc3212b6227d8620a677a6008c56592029c47228217",
       "description": "Per-council size of the 2020/21 vintage break (2021 original vs revised rate)."
     },
+    "o5_council.csv": {
+      "rows": 96,
+      "columns": 17,
+      "sha256": "eb8b37de99917a8e9f48adc137c84126eb17e6a5c214876bdc7910eb6a686095",
+      "description": "O5: each council's recycling rate, rank and tonnes before and after the 2021 revision (R21), the 2022 method change (M22) and the 2023 revision (R23)."
+    },
+    "o5_summary.csv": {
+      "rows": 3,
+      "columns": 22,
+      "sha256": "cbd6eb56cc8b9aa243e266a244b2a2784586533f432ee93f6e0cbac315673c15",
+      "description": "O5: one row per comparison: Scotland change, mean/median/max council change, rank changes, Spearman rho."
+    },
     "lgbf_waste.csv": {
       "rows": 1664,
       "columns": 9,
@@ -40,15 +52,15 @@
       "description": "Council reference table (GSS codes, names, former codes)."
     },
     "data_dictionary.csv": {
-      "rows": 80,
+      "rows": 119,
       "columns": 8,
-      "sha256": "64272553749ff8ae7825eedb0059fc48141291ee275e9c02f69a1bf80683426e",
+      "sha256": "bd1ca291a4d9c58c99646aba5947c665c2f8172ab1310454b689a8b2d59a6f0f",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
-      "rows": 27,
+      "rows": 28,
       "columns": 6,
-      "sha256": "956813a599106bde4681cb0affe0502ab9678ff7cfe39ecc84d6440eb614e147",
+      "sha256": "3a2f39d8cca0550d677b88d4b3351fac7fdc2597f1212c869f49d56f3d1a38a2",
       "description": "Results of every validation rule in the build these files came from."
     },
     "exceptions.csv": {

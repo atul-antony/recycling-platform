@@ -26,3 +26,4 @@ V15,SEPA per-person 2024,log,False,1,"32 councils compared, tolerance 1%: 31 wit
 V16,dw.fact_land_area,log,True,0,"NRS vs SG 2014 max 0.34% (tolerance 1%); boundary file vs NRS mean 3.6%, max 15.1% (info only)"
 V17,dw.fact_lgbf_waste ENV06,log,False,53,"448 council-years compared, tolerance 0.1 pp; 395 agree; differences by year {2011: 18, 2012: 17, 2013: 14, 2015: 1, 2020: 1, 2022: 2}"
 V18,dw.fact_lgbf_waste,stop,True,0,"years by indicator {'ENV01a': '2012-2024', 'ENV02a': '2012-2024', 'ENV06': '2011-2024', 'ENV07a': '2013-2024'}; no gaps"
+V19,dw.v_o5_council,stop,True,0,"M22, R21, R23: 32 councils each; after-rates = series values"

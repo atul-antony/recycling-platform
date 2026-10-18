@@ -69,6 +69,45 @@ dw.seam_estimate,council_code,character,GSS code,Council,,,False
 dw.seam_estimate,delta_pp,numeric,percentage points,revised - original: estimated size of the 2020/21 vintage break for the council,,generated column,True
 dw.seam_estimate,rate_2021_original,numeric,%,2021 recycling rate as first published,"SEPA (2023) Table 16, ORIGINAL",,True
 dw.seam_estimate,rate_2021_revised,numeric,%,2021 recycling rate after SEPA's revisions,"SEPA (2023) Table 16, REVISED",,True
+dw.v_o5_council,change_pp,numeric,percentage points,rate_after - rate_before,,,True
+dw.v_o5_council,comparison,text,,R21 = 2021 original vs revised (Table 16); M22 = 2022 old vs new method (Table 15); R23 = 2023 original vs revised (2024 release),dw.waste_versions,,True
+dw.v_o5_council,council_code,character,GSS code,Council (32; Scotland excluded),,,True
+dw.v_o5_council,council_name,character varying,,Canonical council name,dw.dim_council,,True
+dw.v_o5_council,generated_t_after,numeric,tonnes,"Household waste generated, after (blank for M22)",,,True
+dw.v_o5_council,generated_t_before,numeric,tonnes,"Household waste generated, before (blank for M22: Table 15 has no generated column)",,,True
+dw.v_o5_council,generated_t_change,numeric,tonnes,generated_t_after - generated_t_before; R21 differences of a few tonnes come from the original being published in whole tonnes,,,True
+dw.v_o5_council,period_code,character,,Definition period of that year,dw.dim_year,,True
+dw.v_o5_council,rank_after,bigint,,"Rank by rate_after, 1 = highest",,,True
+dw.v_o5_council,rank_before,bigint,,"Rank among the 32 councils by rate_before, 1 = highest; ties share the lowest rank",,,True
+dw.v_o5_council,rank_change,bigint,,rank_before - rank_after; positive = moved up the table,,,True
+dw.v_o5_council,rate_after,numeric,%,"Recycling rate as revised (R21, R23) or under the new method (M22); equals the series value (V19)",dw.waste_versions (recycled_pct),,True
+dw.v_o5_council,rate_before,numeric,%,"Recycling rate as first published (R21, R23) or under the old method (M22)",dw.waste_versions (recycled_pct),,True
+dw.v_o5_council,recycled_t_after,numeric,tonnes,Household waste recycled,,,True
+dw.v_o5_council,recycled_t_before,numeric,tonnes,Household waste recycled,,,True
+dw.v_o5_council,recycled_t_change,numeric,tonnes,recycled_t_after - recycled_t_before,,,True
+dw.v_o5_council,year,integer,,Data year being compared,,,True
+dw.v_o5_summary,comparison,text,,"R21, M22 or R23 (see dw.v_o5_council)",,,True
+dw.v_o5_summary,councils,bigint,,Councils compared (32),,,True
+dw.v_o5_summary,councils_down,bigint,,Councils whose rate fell by more than 0.005 pp,,,True
+dw.v_o5_summary,councils_over_1pp,bigint,,Councils that moved by more than 1 pp,,,True
+dw.v_o5_summary,councils_over_half_pp,bigint,,Councils that moved by more than 0.5 pp,,,True
+dw.v_o5_summary,councils_rank_changed,bigint,,Councils whose rank changed,,,True
+dw.v_o5_summary,councils_up,bigint,,Councils whose rate rose by more than 0.005 pp,,,True
+dw.v_o5_summary,max_abs_change_pp,numeric,percentage points,Largest absolute council change,,,True
+dw.v_o5_summary,max_abs_rank_change,bigint,,Largest change in rank (places),,,True
+dw.v_o5_summary,max_change_council,text,,Council with the largest absolute change,,,True
+dw.v_o5_summary,mean_abs_change_pp,numeric,percentage points,Mean absolute council change,,,True
+dw.v_o5_summary,mean_change_pp,numeric,percentage points,Mean council change (signed),,,True
+dw.v_o5_summary,median_abs_change_pp,double precision,percentage points,Median absolute council change,,,True
+dw.v_o5_summary,period_code,character,,Definition period of that year,,,True
+dw.v_o5_summary,scotland_change_calc_pp,numeric,percentage points,Change from tonnes; shows the 2023 national change hidden by 1 dp rounding,,,True
+dw.v_o5_summary,scotland_change_pp,numeric,percentage points,Change in the published Scotland rate,,,True
+dw.v_o5_summary,scotland_rate_after,numeric,%,Scotland rate after,,,True
+dw.v_o5_summary,scotland_rate_before,numeric,%,"Scotland rate before, as published (2023 file: 1 dp)",,,True
+dw.v_o5_summary,scotland_rate_calc_after,numeric,%,Scotland recycled / generated x 100,,,True
+dw.v_o5_summary,scotland_rate_calc_before,numeric,%,"Scotland recycled / generated x 100, before (M22 uses the new-method generated, which the method does not change)",,,True
+dw.v_o5_summary,spearman_rho,double precision,,Spearman rank correlation between before and after rates (average ranks for ties); 1 = order unchanged,,,True
+dw.v_o5_summary,year,integer,,Data year being compared,,,True
 dw.waste_versions,council_code,character,GSS code,Council or Scotland (S92000003),,,False
 dw.waste_versions,measure,character varying,,"generated_t, recycled_t, recycled_pct, other_diversion_t, other_diversion_pct, landfilled_t, landfilled_pct, carbon_tco2e",,,False
 dw.waste_versions,method,character varying,,2022 only: new (IBA metals counted as recycled) or old method; otherwise n/a,,,False

@@ -154,6 +154,10 @@ def run(eng: Engine) -> int:
                 for t, k in CHECKSUM_TABLES.items()]
         conn.execute(text("INSERT INTO audit.table_checksum VALUES (:run_id, :table_name, "
                           ":row_count, :sha256)"), sums)
+    with eng.connect() as conn:
+        results.append(validate.v19_o5(conn))
+    if not results[-1].passed:
+        return _finish(eng, run_id, results, "stopped")
     dictionary.write_markdown(eng)
     gaps = dictionary.undocumented(eng)
     results.append(validate.Result("D01", "docs/dictionary.yaml", "log", not gaps,

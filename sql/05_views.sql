@@ -78,3 +78,123 @@ SELECT w.year,
 FROM dw.fact_household_waste w
 JOIN dw.dim_council c ON c.council_code = w.council_code AND c.is_council
 GROUP BY w.year;
+
+-- O5: how far revisions and the 2022 method change move council figures.
+-- Three comparisons, each a pair of values SEPA published for the same council-year:
+--   R21  2021 original vs revised      (2022 data tables, Table 16)
+--   M22  2022 old vs new method        (2022 data tables, Table 15; the new method counts
+--                                       metals recovered from incinerator bottom ash as recycled)
+--   R23  2023 original vs revised      (2024 release, 2023 revisions file)
+-- rank 1 = highest recycling rate; rank_change > 0 = council moved up the table.
+CREATE VIEW dw.v_o5_council AS
+WITH cmp (comparison, year, release_id, version_before, method_before, version_after, method_after) AS (
+    VALUES ('R21', 2021, 'SEPA_2023', 'original',        'n/a', 'revised',         'n/a'),
+           ('M22', 2022, 'SEPA_2023', 'first_published', 'old', 'first_published', 'new'),
+           ('R23', 2023, 'SEPA_2025', 'original',        'n/a', 'revised',         'n/a')
+), v AS (
+    SELECT k.comparison, k.year, w.council_code,
+           MAX(w.value) FILTER (WHERE w.version = k.version_before AND w.method = k.method_before
+                                  AND w.measure = 'recycled_pct') AS rate_before,
+           MAX(w.value) FILTER (WHERE w.version = k.version_after  AND w.method = k.method_after
+                                  AND w.measure = 'recycled_pct') AS rate_after,
+           MAX(w.value) FILTER (WHERE w.version = k.version_before AND w.method = k.method_before
+                                  AND w.measure = 'recycled_t')   AS recycled_t_before,
+           MAX(w.value) FILTER (WHERE w.version = k.version_after  AND w.method = k.method_after
+                                  AND w.measure = 'recycled_t')   AS recycled_t_after,
+           MAX(w.value) FILTER (WHERE w.version = k.version_before AND w.method = k.method_before
+                                  AND w.measure = 'generated_t')  AS generated_t_before,
+           MAX(w.value) FILTER (WHERE w.version = k.version_after  AND w.method = k.method_after
+                                  AND w.measure = 'generated_t')  AS generated_t_after
+    FROM cmp k
+    JOIN dw.waste_versions w ON w.year = k.year AND w.release_id = k.release_id
+    JOIN dw.dim_council c    ON c.council_code = w.council_code AND c.is_council
+    GROUP BY k.comparison, k.year, w.council_code
+), r AS (
+    SELECT v.*,
+           RANK() OVER (PARTITION BY comparison ORDER BY rate_before DESC) AS rank_before,
+           RANK() OVER (PARTITION BY comparison ORDER BY rate_after  DESC) AS rank_after
+    FROM v
+)
+SELECT r.comparison,
+       r.year,
+       y.period_code,
+       r.council_code,
+       c.council_name,
+       r.rate_before,
+       r.rate_after,
+       r.rate_after - r.rate_before                AS change_pp,
+       r.rank_before,
+       r.rank_after,
+       r.rank_before - r.rank_after                AS rank_change,
+       r.recycled_t_before,
+       r.recycled_t_after,
+       r.recycled_t_after - r.recycled_t_before    AS recycled_t_change,
+       r.generated_t_before,
+       r.generated_t_after,
+       r.generated_t_after - r.generated_t_before  AS generated_t_change
+FROM r
+JOIN dw.dim_council c ON c.council_code = r.council_code
+JOIN dw.dim_year y    ON y.year = r.year;
+
+-- O5 summary: one row per comparison.
+-- spearman_rho uses average ranks (ties shared), so it is Spearman's rho with tie correction.
+CREATE VIEW dw.v_o5_summary AS
+WITH a AS (
+    SELECT o.*,
+           (RANK() OVER (PARTITION BY comparison ORDER BY rate_before)
+            + COUNT(*) OVER (PARTITION BY comparison) + 1
+            - RANK() OVER (PARTITION BY comparison ORDER BY rate_before DESC)) / 2.0 AS avg_rank_before,
+           (RANK() OVER (PARTITION BY comparison ORDER BY rate_after)
+            + COUNT(*) OVER (PARTITION BY comparison) + 1
+            - RANK() OVER (PARTITION BY comparison ORDER BY rate_after DESC)) / 2.0  AS avg_rank_after,
+           ROW_NUMBER() OVER (PARTITION BY comparison
+                              ORDER BY ABS(change_pp) DESC, council_code)              AS abs_order
+    FROM dw.v_o5_council o
+), nat AS (
+    SELECT k.comparison,
+           MAX(w.value) FILTER (WHERE w.version = k.vb AND w.method = k.mb
+                                  AND w.measure = 'recycled_pct') AS scotland_rate_before,
+           MAX(w.value) FILTER (WHERE w.version = k.va AND w.method = k.ma
+                                  AND w.measure = 'recycled_pct') AS scotland_rate_after,
+           -- from tonnes: the 2023 file gives Scotland's rate to 1 dp only.
+           -- Table 15 has no old-method generated tonnes; the method does not change generated.
+           MAX(w.value) FILTER (WHERE w.version = k.vb AND w.method = k.mb AND w.measure = 'recycled_t')
+             / COALESCE(MAX(w.value) FILTER (WHERE w.version = k.vb AND w.method = k.mb AND w.measure = 'generated_t'),
+                        MAX(w.value) FILTER (WHERE w.version = k.va AND w.method = k.ma AND w.measure = 'generated_t'))
+             * 100 AS scotland_rate_calc_before,
+           MAX(w.value) FILTER (WHERE w.version = k.va AND w.method = k.ma AND w.measure = 'recycled_t')
+             / MAX(w.value) FILTER (WHERE w.version = k.va AND w.method = k.ma AND w.measure = 'generated_t')
+             * 100 AS scotland_rate_calc_after
+    FROM (VALUES ('R21', 2021, 'SEPA_2023', 'original',        'n/a', 'revised',         'n/a'),
+                 ('M22', 2022, 'SEPA_2023', 'first_published', 'old', 'first_published', 'new'),
+                 ('R23', 2023, 'SEPA_2025', 'original',        'n/a', 'revised',         'n/a'))
+         AS k (comparison, year, release_id, vb, mb, va, ma)
+    JOIN dw.waste_versions w ON w.year = k.year AND w.release_id = k.release_id
+                            AND w.council_code = 'S92000003'
+    GROUP BY k.comparison
+)
+SELECT a.comparison,
+       MIN(a.year)                                                    AS year,
+       MIN(a.period_code)                                             AS period_code,
+       COUNT(*)                                                       AS councils,
+       MAX(n.scotland_rate_before)                                    AS scotland_rate_before,
+       MAX(n.scotland_rate_after)                                     AS scotland_rate_after,
+       MAX(n.scotland_rate_after) - MAX(n.scotland_rate_before)       AS scotland_change_pp,
+       MAX(n.scotland_rate_calc_before)                               AS scotland_rate_calc_before,
+       MAX(n.scotland_rate_calc_after)                                AS scotland_rate_calc_after,
+       MAX(n.scotland_rate_calc_after) - MAX(n.scotland_rate_calc_before) AS scotland_change_calc_pp,
+       AVG(a.change_pp)                                               AS mean_change_pp,
+       AVG(ABS(a.change_pp))                                          AS mean_abs_change_pp,
+       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY ABS(a.change_pp))  AS median_abs_change_pp,
+       MAX(ABS(a.change_pp))                                          AS max_abs_change_pp,
+       MAX(a.council_name) FILTER (WHERE a.abs_order = 1)             AS max_change_council,
+       COUNT(*) FILTER (WHERE a.change_pp > 0.005)                    AS councils_up,
+       COUNT(*) FILTER (WHERE a.change_pp < -0.005)                   AS councils_down,
+       COUNT(*) FILTER (WHERE ABS(a.change_pp) > 0.5)                 AS councils_over_half_pp,
+       COUNT(*) FILTER (WHERE ABS(a.change_pp) > 1)                   AS councils_over_1pp,
+       COUNT(*) FILTER (WHERE a.rank_change <> 0)                     AS councils_rank_changed,
+       MAX(ABS(a.rank_change))                                        AS max_abs_rank_change,
+       CORR(a.avg_rank_before, a.avg_rank_after)                      AS spearman_rho
+FROM a
+JOIN nat n ON n.comparison = a.comparison
+GROUP BY a.comparison;

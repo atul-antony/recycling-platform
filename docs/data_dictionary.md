@@ -136,3 +136,52 @@ Generated from `docs/dictionary.yaml` by `python -m pipeline build`. Do not edit
 | numerator_cash | numeric | yes | GBP thousand (costs) | Numerator, e.g. net expenditure on waste collection |  |
 | denominator | numeric | yes | premises | Denominator |  |
 | release_id | character varying | no |  | Release | dw.dim_release |
+
+## dw.v_o5_council
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| comparison | text | yes |  | R21 = 2021 original vs revised (Table 16); M22 = 2022 old vs new method (Table 15); R23 = 2023 original vs revised (2024 release) | dw.waste_versions |
+| year | integer | yes |  | Data year being compared |  |
+| period_code | character | yes |  | Definition period of that year | dw.dim_year |
+| council_code | character | yes | GSS code | Council (32; Scotland excluded) |  |
+| council_name | character varying | yes |  | Canonical council name | dw.dim_council |
+| rate_before | numeric | yes | % | Recycling rate as first published (R21, R23) or under the old method (M22) | dw.waste_versions (recycled_pct) |
+| rate_after | numeric | yes | % | Recycling rate as revised (R21, R23) or under the new method (M22); equals the series value (V19) | dw.waste_versions (recycled_pct) |
+| change_pp | numeric | yes | percentage points | rate_after - rate_before |  |
+| rank_before | bigint | yes |  | Rank among the 32 councils by rate_before, 1 = highest; ties share the lowest rank |  |
+| rank_after | bigint | yes |  | Rank by rate_after, 1 = highest |  |
+| rank_change | bigint | yes |  | rank_before - rank_after; positive = moved up the table |  |
+| recycled_t_before | numeric | yes | tonnes | Household waste recycled |  |
+| recycled_t_after | numeric | yes | tonnes | Household waste recycled |  |
+| recycled_t_change | numeric | yes | tonnes | recycled_t_after - recycled_t_before |  |
+| generated_t_before | numeric | yes | tonnes | Household waste generated, before (blank for M22: Table 15 has no generated column) |  |
+| generated_t_after | numeric | yes | tonnes | Household waste generated, after (blank for M22) |  |
+| generated_t_change | numeric | yes | tonnes | generated_t_after - generated_t_before; R21 differences of a few tonnes come from the original being published in whole tonnes |  |
+
+## dw.v_o5_summary
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| comparison | text | yes |  | R21, M22 or R23 (see dw.v_o5_council) |  |
+| year | integer | yes |  | Data year being compared |  |
+| period_code | character | yes |  | Definition period of that year |  |
+| councils | bigint | yes |  | Councils compared (32) |  |
+| scotland_rate_before | numeric | yes | % | Scotland rate before, as published (2023 file: 1 dp) |  |
+| scotland_rate_after | numeric | yes | % | Scotland rate after |  |
+| scotland_change_pp | numeric | yes | percentage points | Change in the published Scotland rate |  |
+| scotland_rate_calc_before | numeric | yes | % | Scotland recycled / generated x 100, before (M22 uses the new-method generated, which the method does not change) |  |
+| scotland_rate_calc_after | numeric | yes | % | Scotland recycled / generated x 100 |  |
+| scotland_change_calc_pp | numeric | yes | percentage points | Change from tonnes; shows the 2023 national change hidden by 1 dp rounding |  |
+| mean_change_pp | numeric | yes | percentage points | Mean council change (signed) |  |
+| mean_abs_change_pp | numeric | yes | percentage points | Mean absolute council change |  |
+| median_abs_change_pp | double precision | yes | percentage points | Median absolute council change |  |
+| max_abs_change_pp | numeric | yes | percentage points | Largest absolute council change |  |
+| max_change_council | text | yes |  | Council with the largest absolute change |  |
+| councils_up | bigint | yes |  | Councils whose rate rose by more than 0.005 pp |  |
+| councils_down | bigint | yes |  | Councils whose rate fell by more than 0.005 pp |  |
+| councils_over_half_pp | bigint | yes |  | Councils that moved by more than 0.5 pp |  |
+| councils_over_1pp | bigint | yes |  | Councils that moved by more than 1 pp |  |
+| councils_rank_changed | bigint | yes |  | Councils whose rank changed |  |
+| max_abs_rank_change | bigint | yes |  | Largest change in rank (places) |  |
+| spearman_rho | double precision | yes |  | Spearman rank correlation between before and after rates (average ranks for ties); 1 = order unchanged |  |
