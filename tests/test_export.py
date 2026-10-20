@@ -22,6 +22,11 @@ def test_export_is_complete_and_repeatable(tmp_path, monkeypatch):
     assert first["councils.csv"]["rows"] == 33
     assert first["o5_council.csv"]["rows"] == 96
     assert first["o5_summary.csv"]["rows"] == 3
+    assert first["driver_models.csv"]["rows"] == 4
+    assert first["driver_coefficients.csv"]["rows"] == 16
+    assert first["driver_councils.csv"]["rows"] == 32
+    assert first["driver_correlations.csv"]["rows"] == 6
+    assert first["driver_leave_one_out.csv"]["rows"] == 128
     assert first["model_dim_council.csv"]["rows"] == 32
     assert first["model_dim_year.csv"]["rows"] == 20
     assert first["model_fact_waste.csv"]["rows"] == 448

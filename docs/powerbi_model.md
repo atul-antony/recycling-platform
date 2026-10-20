@@ -183,6 +183,22 @@ council-year-scenario may appear twice. Extra columns, such as a definition-peri
 flag, are allowed and ignored; the definition period of each year is already in
 `dim_year`.
 
+## 4b. Drivers page tables
+
+The drivers analysis (`docs/drivers_analysis.md`, objective O5) runs on every
+build. Import these five views alongside the model. They are results tables, not
+part of the star:
+
+| Table | Rows | Use on the Drivers page |
+|---|---|---|
+| `bi.driver_correlation` | 6 | Spearman correlation of each predictor with the 2024 rate (bar chart); `sample` slicer for all / mainland. With a scatter of `dim_council` predictors against the 2024 rate, this is the specification's descriptive step. |
+| `bi.driver_coef` | 16 | Coefficient chart: `estimate` with `ci95_low`/`ci95_high` error bars, `term_label` as the axis, `model_id = "main"`. A `model_id` slicer shows the island and 2022/2023 checks. Leave out `term = "Intercept"`. Caption the rural and density bars "read together" (`docs/drivers_analysis.md` section 3). |
+| `bi.driver_model` | 4 | Model cards: `label`, `n`, `r2`, `note`. Relate to `driver_coef` on `model_id` (one to many). |
+| `bi.driver_council` | 32 | Actual vs expected scatter (`fitted_main` vs `outcome_rate`) and a table sorted by `residual_main`, coloured by `vs_expected`. Relate to `dim_council` on `council_code` (one to one). |
+| `bi.driver_loo` | 128 | Leave-one-out check: each coefficient with each council left out (`dropped_council` to `dim_council`). Optional; good for the report. |
+
+Caption the page: *associations between council areas, not causes*.
+
 ## 5. Known limits
 
 - **Context variables are single snapshots.** SIMD 2020v2, URC 2022 and latest-year

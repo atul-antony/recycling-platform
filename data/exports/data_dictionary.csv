@@ -119,6 +119,55 @@ dw.dim_year,is_forecast,boolean,,Year is in the forecast horizon only,config/sou
 dw.dim_year,is_observed,boolean,,Year has published SEPA data in the series,config/sources.yaml,,False
 dw.dim_year,period_code,character,,"Definition period: P1 2011-13, P2 2014-21, P3 2022+",reference/definition_periods.csv,,False
 dw.dim_year,year,smallint,,"Calendar year, 2011-2030",config/sources.yaml (series),,False
+dw.driver_coef,ci95_high,numeric,percentage points,Upper 95% confidence limit (ordinary OLS),,,False
+dw.driver_coef,ci95_low,numeric,percentage points,Lower 95% confidence limit (ordinary OLS; the specification's main interval),,,False
+dw.driver_coef,estimate,numeric,percentage points,"Change in the recycling rate for the stated change in the predictor with the other two held fixed (association, not cause). Rural share and density move together, so read those two jointly",,OLS (statsmodels 0.14),False
+dw.driver_coef,hc3_ci95_high,numeric,percentage points,Upper 95% limit with HC3 robust errors,,,False
+dw.driver_coef,hc3_ci95_low,numeric,percentage points,Lower 95% limit with HC3 robust errors (diagnostic: robust to unequal variance),,,False
+dw.driver_coef,hc3_p_value,numeric,,p-value with HC3 robust errors,,,False
+dw.driver_coef,model_id,character varying,,Model,dw.driver_model,,False
+dw.driver_coef,p_value,numeric,,Two-sided p-value for estimate = 0 (ordinary OLS t test); rounded to 6 dp,,,False
+dw.driver_coef,sort_order,smallint,,Display order within the model,,,False
+dw.driver_coef,std_beta,numeric,,Standardised coefficient: estimate x SD(predictor) / SD(outcome); blank for the intercept,,,True
+dw.driver_coef,std_error,numeric,percentage points,Ordinary least-squares standard error,,,False
+dw.driver_coef,term,character varying,,Intercept | simd10 | rural10 | log_density,,,False
+dw.driver_coef,term_label,character varying,,Plain-language name with the unit of change,,,False
+dw.driver_coef,vif,numeric,,Variance inflation factor (collinearity); blank for the intercept,,,True
+dw.driver_correlation,n,smallint,,Councils,,,False
+dw.driver_correlation,pearson_r,numeric,,Pearson correlation with the 2024 recycling rate,,,False
+dw.driver_correlation,predictor,character varying,,simd_q1_share | rural_share | log_density,,,False
+dw.driver_correlation,predictor_label,character varying,,Plain-language name,,,False
+dw.driver_correlation,sample,character varying,,all (32) or mainland (29),,,False
+dw.driver_correlation,sort_order,smallint,,Display order,,,False
+dw.driver_correlation,spearman_p,numeric,,Two-sided p-value for spearman_rho,,,False
+dw.driver_correlation,spearman_rho,numeric,,Spearman rank correlation with the 2024 recycling rate (the specification's descriptive measure),,,False
+dw.driver_council,cooks_d_main,numeric,,Cook's distance: how much this council moves the main model; above 4/n (0.125) is influential,,,False
+dw.driver_council,council_code,character,GSS code,Council,dw.dim_council,,False
+dw.driver_council,fitted_main,numeric,%,Rate the main model expects for a council with these characteristics,,,False
+dw.driver_council,outcome_rate,numeric,%,"2024 recycling rate, recycled / generated x 100",dw.fact_household_waste,,False
+dw.driver_council,residual_main,numeric,percentage points,outcome_rate - fitted_main: positive = recycles more than its characteristics predict,,,False
+dw.driver_council,std_resid_main,numeric,,Studentized residual of the main model (residual / its standard error),,,False
+dw.driver_council,vs_expected,character varying,,"Band from std_resid_main: 'Well above expected' >= 2, 'Above expected' >= 1, 'About as expected' between -1 and 1, 'Below expected' > -2, 'Well below expected' <= -2",,,False
+dw.driver_loo,change_vs_full,numeric,percentage points,estimate minus the full-sample estimate,,,False
+dw.driver_loo,dropped_council,character,GSS code,Council left out of this refit of the main model,,,False
+dw.driver_loo,estimate,numeric,percentage points,Coefficient with that council left out,,,False
+dw.driver_loo,sign_flipped,boolean,,true if leaving the council out reverses the sign of the coefficient,,,False
+dw.driver_loo,term,character varying,,Model term,dw.driver_coef,,False
+dw.driver_model,adj_r2,numeric,proportion 0-1,R2 adjusted for the number of predictors,,,False
+dw.driver_model,breusch_pagan_p,numeric,,Breusch-Pagan p-value for constant residual variance (below 0.05 suggests it varies; then prefer the HC3 intervals),,,False
+dw.driver_model,formula,character varying,,rate ~ simd10 + rural10 + log_density (predictors fixed in the specification); terms defined in dw.driver_coef,,,False
+dw.driver_model,is_main,boolean,,true for the main model (2024,,,False
+dw.driver_model,label,character varying,,Model name for the dashboard,,,False
+dw.driver_model,max_vif,numeric,,"Largest variance inflation factor: rural share and density are correlated (r = -0.92), so about 7; above 10 counts as severe",,,False
+dw.driver_model,model_id,character varying,,main | no_islands | year_2023 | year_2022,,,False
+dw.driver_model,n,smallint,,Councils in the model,,,False
+dw.driver_model,note,character varying,,What the model checks,,,True
+dw.driver_model,outcome,character varying,,Outcome in words,,,False
+dw.driver_model,outcome_year,smallint,,Year of the recycling rate modelled (2024 main; 2023 and 2022 repeats),,,False
+dw.driver_model,r2,numeric,proportion 0-1,Share of the variation between councils the model accounts for,,,False
+dw.driver_model,sample,character varying,,all (32 councils) or mainland (29: the three island councils removed),,,False
+dw.driver_model,shapiro_p,numeric,,Shapiro-Wilk p-value for normal residuals (below 0.05 suggests non-normal),,,False
+dw.driver_model,sort_order,smallint,,Display order,,,False
 dw.fact_deprivation,council_code,character,GSS code,Council,,,False
 dw.fact_deprivation,dz_count,smallint,data zones,Number of 2011 data zones in the council,SIMD 2020v2 data zone lookup,,False
 dw.fact_deprivation,pop_q1,integer,persons,Population in data zones in SIMD quintile 1 (most deprived 20% in Scotland),,,False

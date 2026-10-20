@@ -11,6 +11,11 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `seam_estimate.csv` | 32 | Per-council size of the 2020/21 vintage break (2021 original vs revised rate). |
 | `o5_council.csv` | 96 | O5: each council's recycling rate, rank and tonnes before and after the 2021 revision (R21), the 2022 method change (M22) and the 2023 revision (R23). |
 | `o5_summary.csv` | 3 | O5: one row per comparison: Scotland change, mean/median/max council change, rank changes, Spearman rho. |
+| `driver_models.csv` | 4 | Drivers analysis: the four models (main 2024, without islands, 2023 and 2022 repeats) with n, R2 and diagnostics. |
+| `driver_coefficients.csv` | 16 | Drivers analysis: coefficient, 95% CI, p-value, standardised beta and VIF for every term of every model. |
+| `driver_councils.csv` | 32 | Drivers analysis: each council's actual vs expected recycling rate (main model) and how far it is above or below. |
+| `driver_correlations.csv` | 6 | Drivers analysis: Spearman correlation of each predictor with the 2024 rate (all 32; mainland 29). |
+| `driver_leave_one_out.csv` | 128 | Drivers analysis: main-model coefficients refitted with each council left out in turn. |
 | `lgbf_waste.csv` | 1664 | LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms. |
 | `councils.csv` | 33 | Council reference table (GSS codes, names, former codes). |
 | `model_dim_council.csv` | 32 | Power BI model: councils with their characteristics (deprivation, rurality, density, island flag). |
@@ -22,8 +27,8 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `measure_reference.csv` | 462 | Expected values of the observed DAX measures for every council-year and Scotland, for checking the model. |
 | `forecast_reference.csv` | 0 | Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded). |
 | `scotland_check.csv` | 14 | Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06). |
-| `data_dictionary.csv` | 256 | Column definitions for the curated tables. |
-| `validation_results.csv` | 36 | Results of every validation rule in the build these files came from. |
+| `data_dictionary.csv` | 305 | Column definitions for the curated tables. |
+| `validation_results.csv` | 37 | Results of every validation rule in the build these files came from. |
 | `exceptions.csv` | 149 | Logged issues (tonnage imbalances, cross-source differences), not corrected in the data. |
 
 ## council_year_panel.csv columns

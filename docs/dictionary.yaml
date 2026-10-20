@@ -309,3 +309,63 @@ bi.v_scotland_check:
   diverted_diff_pp: {unit: pp, definition: "(rebuilt minus SEPA diverted tonnes) / SEPA generated x 100"}
   like_for_like_diff_pp: {unit: pp, definition: "rate_diff_pp in new-method years, diverted_diff_pp in old-method years; rule M06 tolerance 0.1 pp"}
   method_effect_pp: {unit: pp, definition: "Old-method years only: (SEPA national recycled minus rebuilt recycled) / SEPA generated x 100 = how much the metals method adds to Scotland's rate"}
+
+# ---- Drivers analysis (src/pipeline/drivers.py, objective O5 of Raj Kumar's spec; Power BI reads bi.driver_*, identical columns)
+dw.driver_model:
+  model_id: {definition: "main | no_islands | year_2023 | year_2022"}
+  label: {definition: Model name for the dashboard}
+  formula: {definition: "rate ~ simd10 + rural10 + log_density (predictors fixed in the specification); terms defined in dw.driver_coef"}
+  outcome: {definition: Outcome in words}
+  outcome_year: {definition: "Year of the recycling rate modelled (2024 main; 2023 and 2022 repeats)"}
+  sample: {definition: "all (32 councils) or mainland (29: the three island councils removed)"}
+  n: {definition: Councils in the model}
+  r2: {unit: proportion 0-1, definition: Share of the variation between councils the model accounts for}
+  adj_r2: {unit: proportion 0-1, definition: R2 adjusted for the number of predictors}
+  is_main: {definition: true for the main model (2024, all councils)}
+  max_vif: {definition: "Largest variance inflation factor: rural share and density are correlated (r = -0.92), so about 7; above 10 counts as severe"}
+  shapiro_p: {definition: "Shapiro-Wilk p-value for normal residuals (below 0.05 suggests non-normal)"}
+  breusch_pagan_p: {definition: "Breusch-Pagan p-value for constant residual variance (below 0.05 suggests it varies; then prefer the HC3 intervals)"}
+  sort_order: {definition: Display order}
+  note: {definition: What the model checks}
+
+dw.driver_coef:
+  model_id: {definition: Model, source: dw.driver_model}
+  term: {definition: "Intercept | simd10 | rural10 | log_density"}
+  term_label: {definition: "Plain-language name with the unit of change"}
+  estimate: {unit: percentage points, definition: "Change in the recycling rate for the stated change in the predictor with the other two held fixed (association, not cause). Rural share and density move together, so read those two jointly", transformation: "OLS (statsmodels 0.14)"}
+  std_error: {unit: percentage points, definition: Ordinary least-squares standard error}
+  ci95_low: {unit: percentage points, definition: Lower 95% confidence limit (ordinary OLS; the specification's main interval)}
+  ci95_high: {unit: percentage points, definition: Upper 95% confidence limit (ordinary OLS)}
+  p_value: {definition: "Two-sided p-value for estimate = 0 (ordinary OLS t test); rounded to 6 dp"}
+  hc3_ci95_low: {unit: percentage points, definition: "Lower 95% limit with HC3 robust errors (diagnostic: robust to unequal variance)"}
+  hc3_ci95_high: {unit: percentage points, definition: Upper 95% limit with HC3 robust errors}
+  hc3_p_value: {definition: p-value with HC3 robust errors}
+  std_beta: {definition: "Standardised coefficient: estimate x SD(predictor) / SD(outcome); blank for the intercept"}
+  vif: {definition: "Variance inflation factor (collinearity); blank for the intercept"}
+  sort_order: {definition: Display order within the model}
+
+dw.driver_council:
+  council_code: {unit: GSS code, definition: Council, source: dw.dim_council}
+  outcome_rate: {unit: "%", definition: "2024 recycling rate, recycled / generated x 100", source: dw.fact_household_waste}
+  fitted_main: {unit: "%", definition: "Rate the main model expects for a council with these characteristics"}
+  residual_main: {unit: percentage points, definition: "outcome_rate - fitted_main: positive = recycles more than its characteristics predict"}
+  std_resid_main: {definition: "Studentized residual of the main model (residual / its standard error)"}
+  vs_expected: {definition: "Band from std_resid_main: 'Well above expected' >= 2, 'Above expected' >= 1, 'About as expected' between -1 and 1, 'Below expected' > -2, 'Well below expected' <= -2"}
+  cooks_d_main: {definition: "Cook's distance: how much this council moves the main model; above 4/n (0.125) is influential"}
+
+dw.driver_loo:
+  dropped_council: {unit: GSS code, definition: Council left out of this refit of the main model}
+  term: {definition: Model term, source: dw.driver_coef}
+  estimate: {unit: percentage points, definition: Coefficient with that council left out}
+  change_vs_full: {unit: percentage points, definition: estimate minus the full-sample estimate}
+  sign_flipped: {definition: true if leaving the council out reverses the sign of the coefficient}
+
+dw.driver_correlation:
+  sample: {definition: "all (32) or mainland (29)"}
+  predictor: {definition: "simd_q1_share | rural_share | log_density"}
+  predictor_label: {definition: Plain-language name}
+  n: {definition: Councils}
+  pearson_r: {definition: Pearson correlation with the 2024 recycling rate}
+  spearman_rho: {definition: "Spearman rank correlation with the 2024 recycling rate (the specification's descriptive measure)"}
+  spearman_p: {definition: Two-sided p-value for spearman_rho}
+  sort_order: {definition: Display order}

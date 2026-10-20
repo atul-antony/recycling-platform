@@ -14,7 +14,8 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from . import build_context, build_model, build_sepa, checksums, config, dictionary, init_db, measures, validate
+from . import (build_context, build_model, build_sepa, checksums, config, dictionary, drivers, init_db, measures,
+               validate)
 
 CHECKSUM_TABLES = {
     "dw.fact_household_waste": ["council_code", "year"],
@@ -27,6 +28,11 @@ CHECKSUM_TABLES = {
     "dw.dim_council": ["council_code"],
     "dw.fact_lgbf_waste": ["council_code", "year", "indicator_code"],
     "dw.fact_forecast": ["council_code", "year", "scenario_code"],
+    "dw.driver_model": ["model_id"],
+    "dw.driver_coef": ["model_id", "term"],
+    "dw.driver_council": ["council_code"],
+    "dw.driver_loo": ["dropped_council", "term"],
+    "dw.driver_correlation": ["sample", "predictor"],
 }
 
 
@@ -164,6 +170,11 @@ def run(eng: Engine) -> int:
             _insert(conn, "dw.fact_forecast", fc.frame)
         conn.execute(text("UPDATE dw.dim_council SET boundary_hectares = :h WHERE council_code = :c"),
                      [{"c": k, "h": v} for k, v in c.boundary_hectares.items()])
+        # drivers analysis: fitted on the curated tables loaded above (V20)
+        drv = drivers.run(conn)
+        for table, df in drv.tables.items():
+            _insert(conn, table, df)
+        results.append(drv.result)
         sums = [{"run_id": run_id, "table_name": t, **dict(zip(["row_count", "sha256"],
                                                               table_checksum(conn, t, k)))}
                 for t, k in CHECKSUM_TABLES.items()]

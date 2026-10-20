@@ -39,6 +39,23 @@ EXPORTS = {
     "o5_summary.csv": (
         "SELECT * FROM dw.v_o5_summary ORDER BY comparison",
         "O5: one row per comparison: Scotland change, mean/median/max council change, rank changes, Spearman rho."),
+    "driver_models.csv": (
+        "SELECT * FROM bi.driver_model ORDER BY sort_order",
+        "Drivers analysis: the four models (main 2024, without islands, 2023 and 2022 repeats) with n, R2 and diagnostics."),
+    "driver_coefficients.csv": (
+        "SELECT * FROM bi.driver_coef ORDER BY model_id, sort_order",
+        "Drivers analysis: coefficient, 95% CI, p-value, standardised beta and VIF for every term of every model."),
+    "driver_councils.csv": (
+        "SELECT c.council_name, d.* FROM bi.driver_council d JOIN dw.dim_council c USING (council_code) "
+        "ORDER BY d.council_code",
+        "Drivers analysis: each council's actual vs expected recycling rate (main model) and how far it is above or below."),
+    "driver_correlations.csv": (
+        "SELECT * FROM bi.driver_correlation ORDER BY sample, sort_order",
+        "Drivers analysis: Spearman correlation of each predictor with the 2024 rate (all 32; mainland 29)."),
+    "driver_leave_one_out.csv": (
+        "SELECT c.council_name, l.* FROM bi.driver_loo l JOIN dw.dim_council c ON c.council_code = l.dropped_council "
+        "ORDER BY l.dropped_council, l.term",
+        "Drivers analysis: main-model coefficients refitted with each council left out in turn."),
     "lgbf_waste.csv": (
         "SELECT * FROM dw.fact_lgbf_waste ORDER BY council_code, year, indicator_code",
         "LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms."),

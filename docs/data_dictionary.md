@@ -384,3 +384,77 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | diverted_diff_pp | numeric | yes | pp | (rebuilt minus SEPA diverted tonnes) / SEPA generated x 100 |  |
 | like_for_like_diff_pp | numeric | yes | pp | rate_diff_pp in new-method years, diverted_diff_pp in old-method years; rule M06 tolerance 0.1 pp |  |
 | method_effect_pp | numeric | yes | pp | Old-method years only: (SEPA national recycled minus rebuilt recycled) / SEPA generated x 100 = how much the metals method adds to Scotland's rate |  |
+
+## dw.driver_model
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| model_id | character varying | no |  | main | no_islands | year_2023 | year_2022 |  |
+| label | character varying | no |  | Model name for the dashboard |  |
+| formula | character varying | no |  | rate ~ simd10 + rural10 + log_density (predictors fixed in the specification); terms defined in dw.driver_coef |  |
+| outcome | character varying | no |  | Outcome in words |  |
+| outcome_year | smallint | no |  | Year of the recycling rate modelled (2024 main; 2023 and 2022 repeats) |  |
+| sample | character varying | no |  | all (32 councils) or mainland (29: the three island councils removed) |  |
+| n | smallint | no |  | Councils in the model |  |
+| r2 | numeric | no | proportion 0-1 | Share of the variation between councils the model accounts for |  |
+| adj_r2 | numeric | no | proportion 0-1 | R2 adjusted for the number of predictors |  |
+| is_main | boolean | no |  | true for the main model (2024 |  |
+| max_vif | numeric | no |  | Largest variance inflation factor: rural share and density are correlated (r = -0.92), so about 7; above 10 counts as severe |  |
+| shapiro_p | numeric | no |  | Shapiro-Wilk p-value for normal residuals (below 0.05 suggests non-normal) |  |
+| breusch_pagan_p | numeric | no |  | Breusch-Pagan p-value for constant residual variance (below 0.05 suggests it varies; then prefer the HC3 intervals) |  |
+| sort_order | smallint | no |  | Display order |  |
+| note | character varying | yes |  | What the model checks |  |
+
+## dw.driver_coef
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| model_id | character varying | no |  | Model | dw.driver_model |
+| term | character varying | no |  | Intercept | simd10 | rural10 | log_density |  |
+| term_label | character varying | no |  | Plain-language name with the unit of change |  |
+| estimate | numeric | no | percentage points | Change in the recycling rate for the stated change in the predictor with the other two held fixed (association, not cause). Rural share and density move together, so read those two jointly | OLS (statsmodels 0.14) |
+| std_error | numeric | no | percentage points | Ordinary least-squares standard error |  |
+| ci95_low | numeric | no | percentage points | Lower 95% confidence limit (ordinary OLS; the specification's main interval) |  |
+| ci95_high | numeric | no | percentage points | Upper 95% confidence limit (ordinary OLS) |  |
+| p_value | numeric | no |  | Two-sided p-value for estimate = 0 (ordinary OLS t test); rounded to 6 dp |  |
+| hc3_ci95_low | numeric | no | percentage points | Lower 95% limit with HC3 robust errors (diagnostic: robust to unequal variance) |  |
+| hc3_ci95_high | numeric | no | percentage points | Upper 95% limit with HC3 robust errors |  |
+| hc3_p_value | numeric | no |  | p-value with HC3 robust errors |  |
+| std_beta | numeric | yes |  | Standardised coefficient: estimate x SD(predictor) / SD(outcome); blank for the intercept |  |
+| vif | numeric | yes |  | Variance inflation factor (collinearity); blank for the intercept |  |
+| sort_order | smallint | no |  | Display order within the model |  |
+
+## dw.driver_council
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | no | GSS code | Council | dw.dim_council |
+| outcome_rate | numeric | no | % | 2024 recycling rate, recycled / generated x 100 | dw.fact_household_waste |
+| fitted_main | numeric | no | % | Rate the main model expects for a council with these characteristics |  |
+| residual_main | numeric | no | percentage points | outcome_rate - fitted_main: positive = recycles more than its characteristics predict |  |
+| std_resid_main | numeric | no |  | Studentized residual of the main model (residual / its standard error) |  |
+| vs_expected | character varying | no |  | Band from std_resid_main: 'Well above expected' >= 2, 'Above expected' >= 1, 'About as expected' between -1 and 1, 'Below expected' > -2, 'Well below expected' <= -2 |  |
+| cooks_d_main | numeric | no |  | Cook's distance: how much this council moves the main model; above 4/n (0.125) is influential |  |
+
+## dw.driver_loo
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| dropped_council | character | no | GSS code | Council left out of this refit of the main model |  |
+| term | character varying | no |  | Model term | dw.driver_coef |
+| estimate | numeric | no | percentage points | Coefficient with that council left out |  |
+| change_vs_full | numeric | no | percentage points | estimate minus the full-sample estimate |  |
+| sign_flipped | boolean | no |  | true if leaving the council out reverses the sign of the coefficient |  |
+
+## dw.driver_correlation
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| sample | character varying | no |  | all (32) or mainland (29) |  |
+| predictor | character varying | no |  | simd_q1_share | rural_share | log_density |  |
+| predictor_label | character varying | no |  | Plain-language name |  |
+| n | smallint | no |  | Councils |  |
+| pearson_r | numeric | no |  | Pearson correlation with the 2024 recycling rate |  |
+| spearman_rho | numeric | no |  | Spearman rank correlation with the 2024 recycling rate (the specification's descriptive measure) |  |
+| spearman_p | numeric | no |  | Two-sided p-value for spearman_rho |  |
+| sort_order | smallint | no |  | Display order |  |

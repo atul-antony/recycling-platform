@@ -1,0 +1,7 @@
+sample,predictor,predictor_label,n,pearson_r,spearman_rho,spearman_p,sort_order
+all,simd_q1_share,Deprivation (share in most deprived 20%),32,0.000586,-0.080675,0.660716,1
+all,rural_share,Rural share,32,-0.284364,0.056452,0.758936,2
+all,log_density,Log population density,32,0.027701,-0.038856,0.832779,3
+mainland,simd_q1_share,Deprivation (share in most deprived 20%),29,-0.375358,-0.402956,0.030207,1
+mainland,rural_share,Rural share,29,0.258173,0.360099,0.055007,2
+mainland,log_density,Log population density,29,-0.383435,-0.323153,0.087284,3

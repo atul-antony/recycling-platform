@@ -1,0 +1,17 @@
+model_id,term,term_label,estimate,std_error,ci95_low,ci95_high,p_value,hc3_ci95_low,hc3_ci95_high,hc3_p_value,std_beta,vif,sort_order
+main,Intercept,Intercept,111.050559,12.863515,84.700843,137.400274,0.0,80.871184,141.229933,0.0,,,0
+main,simd10,Deprivation (+10 pp of people in the most deprived 20%),-2.088697,1.154309,-4.453191,0.275797,0.081125,-3.897555,-0.279839,0.025177,-0.311743,1.7031,1
+main,rural10,Rural share (+10 pp of people in rural areas),-8.019345,1.481148,-11.053338,-4.985352,9e-06,-12.001588,-4.037102,0.0003,-1.95654,7.4931,2
+main,log_density,Log population density (+1 = density x 2.7),-8.537995,1.841395,-12.309921,-4.766068,7.5e-05,-12.768694,-4.307295,0.000293,-1.594075,6.7821,3
+no_islands,Intercept,Intercept,86.218414,14.375123,56.612294,115.824534,3e-06,54.24133,118.195498,9e-06,,,0
+no_islands,simd10,Deprivation (+10 pp of people in the most deprived 20%),-1.876054,1.013853,-3.964124,0.212016,0.076106,-3.965539,0.213432,0.076293,-0.369326,1.4755,1
+no_islands,rural10,Rural share (+10 pp of people in rural areas),-4.264964,1.909836,-8.198346,-0.331582,0.034727,-8.283012,-0.246916,0.038384,-1.103536,9.0448,2
+no_islands,log_density,Log population density (+1 = density x 2.7),-5.180961,2.000695,-9.30147,-1.060452,0.015796,-9.795444,-0.566479,0.029277,-1.229202,8.3455,3
+year_2022,Intercept,Intercept,115.548677,12.676002,89.583065,141.514289,0.0,87.269061,143.828294,0.0,,,0
+year_2022,simd10,Deprivation (+10 pp of people in the most deprived 20%),-2.534774,1.137482,-4.8648,-0.204747,0.03406,-4.413224,-0.656324,0.00998,-0.360516,1.7031,1
+year_2022,rural10,Rural share (+10 pp of people in rural areas),-8.829557,1.459557,-11.819324,-5.839791,2e-06,-11.933501,-5.725614,3e-06,-2.052826,7.4931,2
+year_2022,log_density,Log population density (+1 = density x 2.7),-9.053242,1.814553,-12.770185,-5.3363,2.9e-05,-13.176005,-4.930479,0.000109,-1.610722,6.7821,3
+year_2023,Intercept,Intercept,112.241292,13.793984,83.985597,140.496987,0.0,79.892631,144.589953,0.0,,,0
+year_2023,simd10,Deprivation (+10 pp of people in the most deprived 20%),-2.235404,1.237805,-4.770932,0.300124,0.081689,-4.583434,0.112626,0.061234,-0.315284,1.7031,1
+year_2023,rural10,Rural share (+10 pp of people in rural areas),-8.354308,1.588285,-11.607762,-5.100854,1.4e-05,-12.065189,-4.643428,8e-05,-1.926124,7.4931,2
+year_2023,log_density,Log population density (+1 = density x 2.7),-8.703925,1.97459,-12.74869,-4.65916,0.00014,-13.376471,-4.031379,0.000687,-1.535649,6.7821,3

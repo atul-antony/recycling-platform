@@ -7,11 +7,11 @@ Layers: **raw** files (in the `Raw Data` folder, never edited or committed),
 **stg** (one typed table per source), **dw** (curated dimensions, facts and
 hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
-## Status (18 Oct 2026)
+## Status (20 Oct 2026)
 
 | Done | Next |
 |---|---|
-| All sources (parsers P1-P14): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 448-row analysis panel; O5 revision and method-change metrics; validation V01-V19; **reporting model (`bi` schema, 33 DAX measures, model test log M01-M08)**; audit; data dictionary; CSV exports; 37 tests | Build the model in Power BI (`docs/powerbi_model.md`); load the forecast table when delivered (due 9 Nov); v1.0 tag; SEPA 2025 data when published |
+| All sources (parsers P1-P14): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 448-row analysis panel; O5 revision and method-change metrics; validation V01-V19; **reporting model (`bi` schema, 33 DAX measures, model test log M01-M08)**; drivers analysis O5 (4 models + leave-one-out, V20); audit; data dictionary; CSV exports; 42 tests | Build the model in Power BI (`docs/powerbi_model.md`); load the forecast table when delivered (due 9 Nov); v1.0 tag; SEPA 2025 data when published |
 
 ## One-time setup on Windows
 
@@ -50,10 +50,10 @@ pytest -q -ra                      # tests, run in recycling_test (need TEST_DB_
 
 **What the green CI tick covers.** CI has a PostgreSQL database but not the
 raw files (they are never committed), so it runs only the schema, reference,
-dictionary, forecast-contract and measure-file tests (16). The 21 data tests (SEPA series, O5, context sources, LGBF,
+dictionary, forecast-contract, measure-file and drivers-method tests (19). The 23 data tests (SEPA series, O5, context sources, LGBF, drivers,
 exports, rebuild checksums) skip there, and the CI log lists them. They run only
 on a machine with the Raw Data folder, so run `pytest -q -ra` locally after
-every build and before every push: all 37 should pass with 0 skipped.
+every build and before every push: all 42 should pass with 0 skipped.
 
 **No database?** The latest exports are committed in `data/exports/`, starting
 with `council_year_panel.csv` (see `data/exports/README.md` for every column).
@@ -105,6 +105,7 @@ data/inputs/          files from teammates (forecast_table.csv from Forecasting)
 tests/                pytest; CI runs the schema/reference tests against PostgreSQL 17 on every push (data tests run locally)
 docs/decisions.md     dated design decisions
 docs/governance_approvals.md  Governance lead's approvals (hand-maintained; never generated)
+docs/drivers_analysis.md drivers analysis: method, results, choices to confirm (V20)
 docs/powerbi_model.md building the Power BI model; measure_dictionary.md, model_test_log.md (generated)
 ```
 

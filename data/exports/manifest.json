@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-10-18",
+  "exported_at": "2026-10-20",
   "load_run_id": 1,
-  "git_commit": "23e3273fd769e76e4fde5a00133889262a0febdf",
+  "git_commit": "ddf9d7d7dedfb256e738aaa814bb22144741f274",
   "files": {
     "council_year_panel.csv": {
       "rows": 448,
@@ -38,6 +38,36 @@
       "columns": 22,
       "sha256": "cbd6eb56cc8b9aa243e266a244b2a2784586533f432ee93f6e0cbac315673c15",
       "description": "O5: one row per comparison: Scotland change, mean/median/max council change, rank changes, Spearman rho."
+    },
+    "driver_models.csv": {
+      "rows": 4,
+      "columns": 15,
+      "sha256": "a013328561b775462806b2117b4e28810a73a0ef3248e48d582cd7c210f0436c",
+      "description": "Drivers analysis: the four models (main 2024, without islands, 2023 and 2022 repeats) with n, R2 and diagnostics."
+    },
+    "driver_coefficients.csv": {
+      "rows": 16,
+      "columns": 14,
+      "sha256": "7665c46acad37c6598cf3adbd140bcc139e41a9216a3f234c71300c85606879a",
+      "description": "Drivers analysis: coefficient, 95% CI, p-value, standardised beta and VIF for every term of every model."
+    },
+    "driver_councils.csv": {
+      "rows": 32,
+      "columns": 8,
+      "sha256": "c83930d6e16c0e6add74c4e1ec5c9b88cdbb608cb58d30a4fbb275b4fa8a96f7",
+      "description": "Drivers analysis: each council's actual vs expected recycling rate (main model) and how far it is above or below."
+    },
+    "driver_correlations.csv": {
+      "rows": 6,
+      "columns": 8,
+      "sha256": "3bb94b9ef9e4b74f03368ba0313cc99e4b3e8095c6783ba1d7da352fd59ca25f",
+      "description": "Drivers analysis: Spearman correlation of each predictor with the 2024 rate (all 32; mainland 29)."
+    },
+    "driver_leave_one_out.csv": {
+      "rows": 128,
+      "columns": 6,
+      "sha256": "8b32fcc118e23df8def1d8b2c1fc7b341709dd6afacc736ddcaddbe5fc81d1bf",
+      "description": "Drivers analysis: main-model coefficients refitted with each council left out in turn."
     },
     "lgbf_waste.csv": {
       "rows": 1664,
@@ -106,15 +136,15 @@
       "description": "Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06)."
     },
     "data_dictionary.csv": {
-      "rows": 256,
+      "rows": 305,
       "columns": 8,
-      "sha256": "adf1dab083c80fdcf02d3c6dba9b610a07cc577de5d537e76c49e937b1c0f598",
+      "sha256": "4afe7e25fd74371f41f171778c23f9f2a44e0436b49724c96f2b9b4adc2924e6",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
-      "rows": 36,
+      "rows": 37,
       "columns": 6,
-      "sha256": "d602cb80283c1427dc87bac0990b78039c5919a32c363effb048cba5bc7d237a",
+      "sha256": "9e98ab7a8c41abe794972f126ee3ce23efe95c76427d9819a283aec8aebb0606",
       "description": "Results of every validation rule in the build these files came from."
     },
     "exceptions.csv": {
