@@ -239,6 +239,17 @@ Probability of reaching benchmark =
         )
 
 // 4 Forecast | format: (text)
+// [Probability of reaching benchmark] as 10 dots for the Scenarios page: one filled dot per 10
+// percentage points, rounded to the nearest 10 (halves round up), so 0.73 shows 7 filled and 3
+// empty. Blank when the probability is blank. Show the percentage next to it: at 0.04 or 0.96
+// the dots read 0 or 10, but the event is not impossible or certain.
+Probability dots =
+    VAR p = [Probability of reaching benchmark]
+    VAR n = MAX ( 0, MIN ( 10, ROUND ( p * 10, 0 ) ) )
+    RETURN
+        IF ( NOT ISBLANK ( p ), REPT ( UNICHAR ( 9679 ), n ) & REPT ( UNICHAR ( 9675 ), 10 - n ) )
+
+// 4 Forecast | format: (text)
 // Forecasting's classification in the benchmark year: "On track" or "At risk", with
 // "(borderline)" when the 80% interval contains the benchmark.
 Forecast status =

@@ -230,6 +230,14 @@ RETURN
 m.FormatString = @"0%";
 m.Description = @"Forecasting's estimated probability (0-1) that the council reaches the benchmark by the benchmark year, for the selected scenario.";
 m.IsHidden = false;
+if (t.Measures.Contains(@"Probability dots")) t.Measures[@"Probability dots"].Delete();
+m = t.AddMeasure(@"Probability dots", @"VAR p = [Probability of reaching benchmark]
+VAR n = MAX ( 0, MIN ( 10, ROUND ( p * 10, 0 ) ) )
+RETURN
+    IF ( NOT ISBLANK ( p ), REPT ( UNICHAR ( 9679 ), n ) & REPT ( UNICHAR ( 9675 ), 10 - n ) )", @"4 Forecast");
+m.FormatString = @"";
+m.Description = @"[Probability of reaching benchmark] as 10 dots for the Scenarios page: one filled dot per 10 percentage points, rounded to the nearest 10 (halves round up), so 0.73 shows 7 filled and 3 empty. Blank when the probability is blank. Show the percentage next to it: at 0.04 or 0.96 the dots read 0 or 10, but the event is not impossible or certain.";
+m.IsHidden = false;
 if (t.Measures.Contains(@"Forecast status")) t.Measures[@"Forecast status"].Delete();
 m = t.AddMeasure(@"Forecast status", @"VAR sc = [Selected scenario]
 VAR by = [Benchmark year]
@@ -281,4 +289,4 @@ RETURN
 m.FormatString = @"";
 m.Description = @"SEPA release the latest observed year comes from, for the data-source footnote.";
 m.IsHidden = false;
-Info("33 measures created in _Measures.");
+Info("34 measures created in _Measures.");

@@ -51,6 +51,7 @@ Every number on the dashboard comes from one of these measures. Rates are percen
 | Forecast rate, benchmark year (%) | `0.0` | Forecast rate in the benchmark year (2030) for one council and the selected scenario. | `v_forecast_reference.point_pct` |
 | Gap to benchmark, benchmark year (pp) | `+0.0;-0.0;0.0` | The "2030 gap": benchmark minus the forecast rate in the benchmark year, for one council and the selected scenario. Positive = forecast short of the benchmark. | `v_forecast_reference.gap_to_benchmark_pp` |
 | Probability of reaching benchmark | `0%` | Forecasting's estimated probability (0-1) that the council reaches the benchmark by the benchmark year, for the selected scenario. | `v_forecast_reference.prob_reach_benchmark` |
+| Probability dots | `text` | [Probability of reaching benchmark] as 10 dots for the Scenarios page: one filled dot per 10 percentage points, rounded to the nearest 10 (halves round up), so 0.73 shows 7 filled and 3 empty. Blank when the probability is blank. Show the percentage next to it: at 0.04 or 0.96 the dots read 0 or 10, but the event is not impossible or certain. | `repeat('●', round(prob_reach_benchmark * 10)::int) || repeat('○', 10 - round(prob_reach_benchmark * 10)::int) on v_forecast_reference` |
 | Forecast status | `text` | Forecasting's classification in the benchmark year: "On track" or "At risk", with "(borderline)" when the 80% interval contains the benchmark. | `v_forecast_reference.status, v_forecast_reference.borderline` |
 | Forecast table loaded | `0` | 1 once Forecasting's table is in the model, 0 before; for a "forecasts not yet available" banner. | `SELECT COUNT(*) > 0 FROM bi.fact_forecast` |
 
@@ -316,6 +317,15 @@ RETURN
             dim_scenario[scenario_code] = sc
         )
     )
+```
+
+**Probability dots**
+
+```dax
+VAR p = [Probability of reaching benchmark]
+VAR n = MAX ( 0, MIN ( 10, ROUND ( p * 10, 0 ) ) )
+RETURN
+    IF ( NOT ISBLANK ( p ), REPT ( UNICHAR ( 9679 ), n ) & REPT ( UNICHAR ( 9675 ), 10 - n ) )
 ```
 
 **Forecast status**
