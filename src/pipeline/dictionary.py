@@ -40,7 +40,8 @@ def undocumented(eng: Engine) -> dict[str, list[str]]:
 def write_markdown(eng: Engine) -> None:
     d = load()
     out = ["# Data dictionary", "",
-           "Generated from `docs/dictionary.yaml` by `python -m pipeline build`. Do not edit by hand.", ""]
+           "Generated from `docs/dictionary.yaml` by `python -m pipeline build`. Do not edit by hand.", "",
+           "Governance approvals and variance decisions are in `docs/governance_approvals.md` (hand-maintained, not generated).", ""]
     rows = []
     for table, cols in d.items():
         types = {c: (t, n) for c, t, n in schema_columns(eng, table)}

@@ -104,6 +104,7 @@ powerbi/              measures.yaml (source of every DAX measure) → measures.d
 data/inputs/          files from teammates (forecast_table.csv from Forecasting)
 tests/                pytest; CI runs the schema/reference tests against PostgreSQL 17 on every push (data tests run locally)
 docs/decisions.md     dated design decisions
+docs/governance_approvals.md  Governance lead's approvals (hand-maintained; never generated)
 docs/powerbi_model.md building the Power BI model; measure_dictionary.md, model_test_log.md (generated)
 ```
 

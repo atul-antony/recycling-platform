@@ -1,0 +1,60 @@
+# Governance approvals
+
+Kept by the Governance lead. This file is written by hand and is not generated,
+so a rebuild never overwrites it (unlike `docs/data_dictionary.md`). Newest first.
+Each entry gives the decision, the evidence behind it and who approved it.
+
+## 20 October 2026
+
+### 1. Target benchmark
+
+**Decision:** the platform's forecasts are assessed against a **60% household
+recycling benchmark for 2030**, as recorded in `reference/benchmarks.csv`
+(`ZWP60_2030`).
+
+- **Basis:** the 60% household recycling target in Scotland's Zero Waste Plan
+  (Scottish Government, 2010). It was set for 2020 and not met: the household
+  rate was 42% in 2020 (Scottish Government, 2024) and 44.3% in 2024 (SEPA, 2025).
+- **Status of the figure:** a project benchmark, **not** a current Scottish
+  Government target. The Circular Economy and Waste Route Map to 2030 (Scottish
+  Government, 2024) calls the earlier targets "previous targets", says new
+  circular economy targets will be set by 2027, and plans statutory local
+  recycling targets for councils from 2030 (no figure set yet). The Circular
+  Economy Strategy (March 2026) sets no numeric recycling target.
+- **Scope:** household waste, matching the SEPA data in the platform. Not to be
+  confused with the EU target of 60% of *municipal* waste by 2030
+  (Directive (EU) 2018/851), which covers a wider waste stream.
+- **Still to do:** set `status` to `confirmed` and fill in `confirmed_by` and
+  `confirmed_on` in `reference/benchmarks.csv`; the dashboard caption shows
+  "(proposed)" until then.
+
+### 2. Historical data variance (2011-2020)
+
+**Decision:** variance approved. The published figures are kept as they are,
+with no adjustment (as in `docs/decisions.md`). Forecasting models treat
+2020/21 as a structural break.
+
+- **What was flagged:** for 2011-2020, Scotland rebuilt from the 32 councils
+  differs from SEPA's current national series. The difference attributable to
+  SEPA's metals method is 0.01-0.22 percentage points of the recycling rate
+  (rule M06, `docs/model_test_log.md`); per-council break sizes are in
+  `dw.seam_estimate`.
+- **Root cause:** with the 2022 statistics, SEPA began counting metals
+  recovered from incinerator bottom ash (IBA) as recycled and applied this to
+  its national historic series (SEPA, 2023, notes to Tables 6-9). The council
+  figures used for 2021 onwards follow the new method (2021 via SEPA's revised
+  figures, checked by rule V10); the council figures for 2011-2020
+  (statistics.gov.scot) were published earlier and use the old method.
+
+**Approved by:** Governance lead (GitHub: Manisky09), 20 October 2026.
+
+**Record of changes.** First written in `docs/data_dictionary.md` (commit
+`c7e60cc`). Moved here on 20 October 2026 by the Data Engineer because that file
+is regenerated on every build, with two corrections for accuracy:
+- Point 1 originally read "a 60% municipal recycling rate by 2030, in alignment
+  with the official Scottish Government Circular Economy and Waste Route Map".
+  The Route Map sets no such target and the benchmark covers household waste,
+  so the basis now matches `reference/benchmarks.csv`.
+- Point 2 originally gave the variance in % and dated the method change to
+  2021. It is now in percentage points (pp), and the change is dated to the
+  2022 statistics, which is when SEPA introduced it.
