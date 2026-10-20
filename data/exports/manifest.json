@@ -1,7 +1,7 @@
 {
   "exported_at": "2026-10-20",
   "load_run_id": 1,
-  "git_commit": "ddf9d7d7dedfb256e738aaa814bb22144741f274",
+  "git_commit": "5f088a31ccdf75d8cd772540a660043f9c609df2",
   "files": {
     "council_year_panel.csv": {
       "rows": 448,
@@ -114,7 +114,7 @@
     "model_dim_benchmark.csv": {
       "rows": 1,
       "columns": 10,
-      "sha256": "dc31301dde38ce79211960fa45f3f5b0d5b3edc88ee923c4e33c04de223a69f9",
+      "sha256": "23646556663038c4ff6b2ca075a48e31eef75ebee80c62ffaccd92ec1214c1f1",
       "description": "Power BI model: the 60% benchmark, its year, source and status."
     },
     "measure_reference.csv": {
