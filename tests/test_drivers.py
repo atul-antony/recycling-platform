@@ -57,7 +57,8 @@ def test_check_flags_wrong_sample():
 
 def test_bands():
     assert [drivers._band(s) for s in (2.5, 1.2, 0, -1.5, -2)] == [
-        "Well above expected", "Above expected", "About as expected", "Below expected", "Well below expected"]
+        "Much higher than predicted", "Higher than predicted", "About as predicted", "Lower than predicted",
+        "Much lower than predicted"]
 
 
 @needs_data

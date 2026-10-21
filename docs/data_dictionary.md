@@ -433,7 +433,7 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | fitted_main | numeric | no | % | Rate the main model expects for a council with these characteristics |  |
 | residual_main | numeric | no | percentage points | outcome_rate - fitted_main: positive = recycles more than its characteristics predict |  |
 | std_resid_main | numeric | no |  | Studentized residual of the main model (residual / its standard error) |  |
-| vs_expected | character varying | no |  | Band from std_resid_main: 'Well above expected' >= 2, 'Above expected' >= 1, 'About as expected' between -1 and 1, 'Below expected' > -2, 'Well below expected' <= -2 |  |
+| vs_expected | character varying | no |  | Band from std_resid_main: 'Much higher than predicted' >= 2, 'Higher than predicted' >= 1, 'About as predicted' between -1 and 1, 'Lower than predicted' > -2, 'Much lower than predicted' <= -2. About a third of councils fall outside +/-1 by chance; no council is a statistical outlier |  |
 | cooks_d_main | numeric | no |  | Cook's distance: how much this council moves the main model; above 4/n (0.125) is influential |  |
 
 ## dw.driver_loo

@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-10-20",
+  "exported_at": "2026-10-21",
   "load_run_id": 1,
-  "git_commit": "5f088a31ccdf75d8cd772540a660043f9c609df2",
+  "git_commit": "f7abb337a74278dd8f49f69348e9d4c4f90dd55b",
   "files": {
     "council_year_panel.csv": {
       "rows": 448,
@@ -54,7 +54,7 @@
     "driver_councils.csv": {
       "rows": 32,
       "columns": 8,
-      "sha256": "c83930d6e16c0e6add74c4e1ec5c9b88cdbb608cb58d30a4fbb275b4fa8a96f7",
+      "sha256": "a8dae8618f1679960f274fba05adbfd1a48e39a6ed6d16b90b885b9f835de75a",
       "description": "Drivers analysis: each council's actual vs expected recycling rate (main model) and how far it is above or below."
     },
     "driver_correlations.csv": {
@@ -138,7 +138,7 @@
     "data_dictionary.csv": {
       "rows": 305,
       "columns": 8,
-      "sha256": "4afe7e25fd74371f41f171778c23f9f2a44e0436b49724c96f2b9b4adc2924e6",
+      "sha256": "585cf6fa3f3b5a6a861ba687b5cde458021f4c37331659872e1b1658f03722be",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {

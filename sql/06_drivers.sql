@@ -45,7 +45,7 @@ CREATE TABLE dw.driver_council (
     fitted_main     NUMERIC(10,6) NOT NULL,
     residual_main   NUMERIC(10,6) NOT NULL,
     std_resid_main  NUMERIC(10,6) NOT NULL,
-    vs_expected     VARCHAR(20)   NOT NULL,
+    vs_expected     VARCHAR(30)   NOT NULL,
     cooks_d_main    NUMERIC(10,6) NOT NULL
 );
 

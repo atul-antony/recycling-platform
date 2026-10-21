@@ -153,16 +153,18 @@ def fit_all(d: pd.DataFrame) -> dict[str, pd.DataFrame]:
 
 
 def _band(s: float) -> str:
-    """Studentized residual of the main model -> plain-language band."""
+    """Studentized residual of the main model -> neutral plain-language band.
+    About a third of councils fall outside +/-1 by chance alone, so the labels
+    describe the gap from the prediction, not performance."""
     if s >= 2:
-        return "Well above expected"
+        return "Much higher than predicted"
     if s >= 1:
-        return "Above expected"
+        return "Higher than predicted"
     if s > -1:
-        return "About as expected"
+        return "About as predicted"
     if s > -2:
-        return "Below expected"
-    return "Well below expected"
+        return "Lower than predicted"
+    return "Much lower than predicted"
 
 
 def _round(df: pd.DataFrame) -> pd.DataFrame:

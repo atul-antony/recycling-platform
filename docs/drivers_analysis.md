@@ -88,10 +88,12 @@ No coefficient changes sign when any one council is left out. Without the
 islands, the rural and density terms roughly halve but keep their direction, so
 the pattern is not just the islands.
 
-**Diagnostics.** Residuals are consistent with normality (Shapiro-Wilk p = 0.84),
-and there is no evidence of unequal variance (Breusch-Pagan p = 0.36), so the
-ordinary intervals are appropriate. HC3 intervals are reported alongside them
-(`hc3_*` columns). The largest VIF is 7.5 (rural share), below the usual severe
+**Diagnostics.** Residuals are consistent with normality (Shapiro-Wilk p = 0.84).
+The Breusch-Pagan test does not detect unequal variance (p = 0.36), but with 32
+councils it has little power, and the residual spread is uneven: about 7 pp for
+councils with low or high deprivation, about 4 pp in the middle. The ordinary
+intervals are the main ones; HC3 intervals are reported alongside them (`hc3_*`
+columns), and for deprivation the two disagree (section 6). The largest VIF is 7.5 (rural share), below the usual severe
 level of 10 but high: this is the collinearity described above. The most
 influential councils are Shetland (Cook's distance 0.25) and Orkney (0.22).
 
@@ -124,16 +126,41 @@ table is a 2026 snapshot that has not been loaded (RQ1 decision pending).
 ## 6. Choices the specification left open (for Raj to confirm)
 
 1. **Interval type.** The specification does not name one. The main figures use
-   ordinary OLS intervals, which the diagnostics support; HC3 robust intervals
-   are reported too. They differ most for deprivation in 2024 (OLS p = 0.08,
-   HC3 p = 0.03), so the report should not quote whichever is smaller.
+   ordinary OLS intervals (the statsmodels default); HC3
+   robust intervals are reported too. For deprivation in 2024 OLS is the only
+   method whose interval includes zero:
+
+   | Method | 95% CI, deprivation (2024) |
+   |---|---|
+   | OLS (main) | -4.45 to 0.28 (p = 0.08) |
+   | HC1 / HC2 | -3.79 to -0.39 (p = 0.02) |
+   | HC3 | -3.90 to -0.28 (p = 0.03) |
+   | Pairs bootstrap (5,000) | -4.06 to -0.32 |
+   | Wild bootstrap (5,000) | -3.56 to -0.60 |
+
+   The residual spread is uneven (see Diagnostics), and robust intervals can
+   also be too narrow with 32 councils and high-leverage points (Glasgow, the
+   three islands), so neither method is clearly right. The direction is negative
+   in every model; whether the interval excludes zero depends on the method, so
+   the evidence for deprivation is suggestive, not firm. The report should say
+   this and should not quote whichever p-value is smaller.
 2. **Land area.** The specification cites the Scottish Government land area. The
    group database uses NRS land area as primary, because it matches the NRS
-   population. The two agree within 0.34% for every council (rule V16), so
-   density is effectively unchanged.
+   population. The two agree within 0.34% for every council (rule V16). Refitting
+   with the Scottish Government land area moves log density by at most 0.003
+   and changes the results only in the third decimal place (log density -8.538
+   vs -8.534; R² 0.5120 vs 0.5118), so the choice does not matter.
 3. **Above or below expected.** Councils are banded by studentized residual at
    ±1 and ±2 for the dashboard. The specification does not ask for this band; it
-   is a display aid.
+   is a display aid. The bands are the same with internal or external
+   studentized residuals: 4 councils above, 4 below, 1 well below (South
+   Lanarkshire). That is about what chance alone gives: with normal residuals,
+   about 10 of 32 councils fall outside ±1 and about 1.5 outside ±2. No council
+   is a statistical outlier (Bonferroni outlier test, smallest adjusted p = 1.0).
+   The bands therefore have neutral labels ("Much higher", "Higher", "About as",
+   "Lower" and "Much lower than predicted"), and the dashboard should add a caption such as "About a third of councils fall
+   outside ±1 by chance alone; no council is a statistical outlier", so a band is
+   not read as a judgement of performance.
 
 Before reading the specification, an exploratory look at the data suggested a
 curved density relationship. It is not used anywhere, because the specification

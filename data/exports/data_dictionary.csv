@@ -147,7 +147,7 @@ dw.driver_council,fitted_main,numeric,%,Rate the main model expects for a counci
 dw.driver_council,outcome_rate,numeric,%,"2024 recycling rate, recycled / generated x 100",dw.fact_household_waste,,False
 dw.driver_council,residual_main,numeric,percentage points,outcome_rate - fitted_main: positive = recycles more than its characteristics predict,,,False
 dw.driver_council,std_resid_main,numeric,,Studentized residual of the main model (residual / its standard error),,,False
-dw.driver_council,vs_expected,character varying,,"Band from std_resid_main: 'Well above expected' >= 2, 'Above expected' >= 1, 'About as expected' between -1 and 1, 'Below expected' > -2, 'Well below expected' <= -2",,,False
+dw.driver_council,vs_expected,character varying,,"Band from std_resid_main: 'Much higher than predicted' >= 2, 'Higher than predicted' >= 1, 'About as predicted' between -1 and 1, 'Lower than predicted' > -2, 'Much lower than predicted' <= -2. About a third of councils fall outside +/-1 by chance; no council is a statistical outlier",,,False
 dw.driver_loo,change_vs_full,numeric,percentage points,estimate minus the full-sample estimate,,,False
 dw.driver_loo,dropped_council,character,GSS code,Council left out of this refit of the main model,,,False
 dw.driver_loo,estimate,numeric,percentage points,Coefficient with that council left out,,,False
