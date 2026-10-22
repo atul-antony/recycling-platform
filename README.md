@@ -35,7 +35,8 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
    pip install -r requirements.txt -e .
    ```
 4. **Settings.** Copy `.env.example` to `.env` and put your password and the
-   path to the `Raw Data` folder in it. `.env` is git-ignored.
+   path to the `Raw Data` folder in it. Keep `TEST_DB_URL` pointing at
+   `recycling_test`: the tests wipe their database. `.env` is git-ignored.
 
 ## Build
 
@@ -72,8 +73,9 @@ accident.
 
 - **Build into it:** set `DB_URL` in `.env` to the hosted connection string
   (keep `?sslmode=require`), then `python -m pipeline build`.
-- **Tests:** always run in the local `recycling_test` database (`TEST_DB_URL`);
-  they refuse to run against anything else.
+- **Tests:** always run in the local `recycling_test` database (`TEST_DB_URL`).
+  Database tests skip unless `TEST_DB_URL` points at localhost and the database
+  name ends in `_test`; `DB_URL` is never used by the tests.
 - **Read access:** run once on the hosted database as its owner:
   ```sql
   CREATE ROLE recycling_readers NOLOGIN;
