@@ -64,6 +64,22 @@ They are regenerated from a successful build with `python -m pipeline export`.
 again. That is deliberate: the database can always be rebuilt from the raw
 files, so nothing in it is edited by hand.
 
+## Working in VS Code
+
+The repo includes VS Code settings (`.vscode/`). Open the `recycling-platform`
+folder (File > Open Folder) and accept the recommended extensions (Python,
+Python Debugger, PostgreSQL). Then:
+
+- **Interpreter:** Ctrl+Shift+P > *Python: Select Interpreter* > `.venv`. The
+  terminal (Command Prompt) then activates it automatically.
+- **Run a step:** Run and Debug (Ctrl+Shift+D) > pick *Pipeline: build*, *export*,
+  *check raw-file checksums* or *regenerate Power BI measures* > F5. Click in the
+  margin of any line to set a breakpoint and step through it.
+- **Tests:** the Testing panel (flask icon) lists every test; run one with ▶. They
+  use `TEST_DB_URL` from `.env`, never your working database.
+- **Database:** the PostgreSQL extension connects to `localhost` / `recycling`
+  with your own login, so you can query `dw` and `bi` without pgAdmin.
+
 ## Shared database (optional, not in use)
 
 The group currently builds separate local copies (see `docs/decisions.md`).

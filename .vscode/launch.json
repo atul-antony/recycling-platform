@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Pipeline: build (full rebuild + checks)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pipeline",
+      "args": [
+        "build"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Pipeline: export CSVs",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pipeline",
+      "args": [
+        "export"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Pipeline: check raw-file checksums",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pipeline",
+      "args": [
+        "check-sources"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Pipeline: regenerate Power BI measures",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pipeline",
+      "args": [
+        "measures"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
