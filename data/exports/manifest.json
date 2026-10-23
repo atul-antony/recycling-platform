@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-10-21",
+  "exported_at": "2026-10-23",
   "load_run_id": 1,
-  "git_commit": "f7abb337a74278dd8f49f69348e9d4c4f90dd55b",
+  "git_commit": "7104c48b028f4a55b8b69485c9185ebf4d2f9864",
   "files": {
     "council_year_panel.csv": {
       "rows": 448,
@@ -100,9 +100,9 @@
       "description": "Power BI model: observed tonnes and population by council and year (448 rows)."
     },
     "model_fact_forecast.csv": {
-      "rows": 0,
+      "rows": 384,
       "columns": 14,
-      "sha256": "2ec0bcf05d7cfc662efd439bc73789cd381bfba11aae86ba84af16c758b8e58f",
+      "sha256": "9e6298e95e1fa5f4dce818c53f2e1896c6866e7386525d9732c4fb30fb045222",
       "description": "Power BI model: forecasts by council, year and scenario (empty until Forecasting delivers)."
     },
     "model_dim_scenario.csv": {
@@ -124,9 +124,9 @@
       "description": "Expected values of the observed DAX measures for every council-year and Scotland, for checking the model."
     },
     "forecast_reference.csv": {
-      "rows": 0,
+      "rows": 64,
       "columns": 16,
-      "sha256": "fc12b2e1544b0ab0ad9d4407288112f2a95f7b0e8ed057f8cc93ba01fad7840d",
+      "sha256": "10edb19e8a022cdb9a6a2cd22a306e41fffce118ca9a73433b9bac50cc211a27",
       "description": "Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded)."
     },
     "scotland_check.csv": {
@@ -144,7 +144,7 @@
     "validation_results.csv": {
       "rows": 37,
       "columns": 6,
-      "sha256": "9e98ab7a8c41abe794972f126ee3ce23efe95c76427d9819a283aec8aebb0606",
+      "sha256": "00bc030103cbbb65818433d9170b533daf07c22fcdf776638910ee213a6dbd62",
       "description": "Results of every validation rule in the build these files came from."
     },
     "exceptions.csv": {

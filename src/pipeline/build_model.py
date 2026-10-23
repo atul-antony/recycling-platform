@@ -164,8 +164,11 @@ def load_forecast(councils, forecast_years, scenarios, releases, benchmark) -> F
         return Forecast(None, Result("M04", "dw.fact_forecast", "log", True, 0,
                                      f"not delivered yet ({path.relative_to(config.REPO_ROOT).as_posix()}); "
                                      "forecast table empty, forecast measures blank"))
-    df = pd.read_csv(path, dtype={"council_code": str, "scenario_code": str, "status": str,
-                                  "model": str, "input_release": str})
+    # Read every column as text, then match headers ignoring case and stray
+    # spaces ("Council_code " -> council_code): the names, not their spelling
+    # style, are the contract. check_forecast converts the numeric columns.
+    df = pd.read_csv(path, dtype=str)
+    df.columns = df.columns.str.strip().str.lower()
     result = check_forecast(df, councils, forecast_years, scenarios, releases, benchmark)
     if not result.passed:
         return Forecast(None, result)

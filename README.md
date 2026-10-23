@@ -11,7 +11,7 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
 | Done | Next |
 |---|---|
-| All sources (parsers P1-P14): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 448-row analysis panel; O5 revision and method-change metrics; validation V01-V19; **reporting model (`bi` schema, 33 DAX measures, model test log M01-M08)**; drivers analysis O5 (4 models + leave-one-out, V20); audit; data dictionary; CSV exports; 42 tests | Build the model in Power BI (`docs/powerbi_model.md`); load the forecast table when delivered (due 9 Nov); v1.0 tag; SEPA 2025 data when published |
+| All sources (parsers P1-P14): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 448-row analysis panel; O5 revision and method-change metrics; validation V01-V19; **reporting model (`bi` schema, 33 DAX measures, model test log M01-M08)**; drivers analysis O5 (4 models + leave-one-out, V20); audit; data dictionary; CSV exports; 43 tests | Build the model in Power BI (`docs/powerbi_model.md`); load the forecast table when delivered (due 9 Nov); v1.0 tag; SEPA 2025 data when published |
 
 ## One-time setup on Windows
 
@@ -51,10 +51,10 @@ pytest -q -ra                      # tests, run in recycling_test (need TEST_DB_
 
 **What the green CI tick covers.** CI has a PostgreSQL database but not the
 raw files (they are never committed), so it runs only the schema, reference,
-dictionary, forecast-contract, measure-file and drivers-method tests (19). The 23 data tests (SEPA series, O5, context sources, LGBF, drivers,
+dictionary, forecast-contract, measure-file and drivers-method tests (20). The 23 data tests (SEPA series, O5, context sources, LGBF, drivers,
 exports, rebuild checksums) skip there, and the CI log lists them. They run only
 on a machine with the Raw Data folder, so run `pytest -q -ra` locally after
-every build and before every push: all 42 should pass with 0 skipped.
+every build and before every push: all 43 should pass with 0 skipped.
 
 **No database?** The latest exports are committed in `data/exports/`, starting
 with `council_year_panel.csv` (see `data/exports/README.md` for every column).

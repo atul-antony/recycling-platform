@@ -201,5 +201,21 @@ def test_forecast_loads_end_to_end(built, tmp_path, monkeypatch):
                         "AND run_id = (SELECT MAX(run_id) FROM audit.load_run)")[0][0]
     finally:
         monkeypatch.undo()
-        assert build.run(built) == 0          # leave the database without the test forecast
-    assert q(built, "SELECT COUNT(*) FROM bi.fact_forecast")[0][0] == 0
+        assert build.run(built) == 0          # back to the delivered forecast file, or none
+    real = build_model.forecast_path()
+    expected = len(pd.read_csv(real)) if real.exists() else 0
+    assert q(built, "SELECT COUNT(*) FROM bi.fact_forecast")[0][0] == expected
+
+
+def test_forecast_headers_ignore_case_and_spaces(tmp_path, monkeypatch):
+    """A file saved with capitalised or padded headers (as delivered on
+    23 Oct 2026: "Council_code", "Point_pct", ...) still meets the contract."""
+    df = synthetic_forecast()
+    df.columns = [c.capitalize() + (" " if i % 2 else "") for i, c in enumerate(df.columns)]
+    path = tmp_path / "forecast_table.csv"
+    df.to_csv(path, index=False)
+    monkeypatch.setattr(build_model, "forecast_path", lambda: path)
+    fc = build_model.load_forecast(COUNCILS, YEARS, SCENARIOS, RELEASES, BENCHMARK)
+    assert fc.result.passed, fc.result.detail
+    assert len(fc.frame) == 32 * 6 * 2
+    assert list(fc.frame.columns) == build_model.FORECAST_COLUMNS
