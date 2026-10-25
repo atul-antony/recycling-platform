@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-10-23",
+  "exported_at": "2026-10-25",
   "load_run_id": 1,
-  "git_commit": "7104c48b028f4a55b8b69485c9185ebf4d2f9864",
+  "git_commit": "d85a15213d4afd91940332d5327c19d6993b4bd7",
   "files": {
     "council_year_panel.csv": {
       "rows": 448,
@@ -68,6 +68,24 @@
       "columns": 6,
       "sha256": "8b32fcc118e23df8def1d8b2c1fc7b341709dd6afacc736ddcaddbe5fc81d1bf",
       "description": "Drivers analysis: main-model coefficients refitted with each council left out in turn."
+    },
+    "collection_services.csv": {
+      "rows": 32,
+      "columns": 23,
+      "sha256": "04af12c8f481b1be720c541962db58cc2e540fc7967904e0890541b12c917f21",
+      "description": "RQ1 context: how each council collects waste (general-waste frequency, containers, glass, food), a hand-compiled October 2026 snapshot with a confidence rating per council, plus its 2024 recycling rate. Descriptive only; not a regression predictor."
+    },
+    "rq1_groups.csv": {
+      "rows": 6,
+      "columns": 7,
+      "sha256": "cd4e3d2afdfc5079453a65db80716e2639787a8697cc59725f7dffee56293bf8",
+      "description": "RQ1: 2024 recycling rate by general-waste collection frequency (every 2, 3 or 4 weeks): number of councils, median, mean, range. Main sample leaves out councils that changed frequency in or after 2024."
+    },
+    "rq1_correlation.csv": {
+      "rows": 2,
+      "columns": 6,
+      "sha256": "238989615c7f49f07cba12b851f353e249b7c22676ec9bbf43ea06494216b9c3",
+      "description": "RQ1: Spearman correlation between weeks between collections and the 2024 recycling rate (main sample and all 32)."
     },
     "lgbf_waste.csv": {
       "rows": 1664,
@@ -136,15 +154,15 @@
       "description": "Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06)."
     },
     "data_dictionary.csv": {
-      "rows": 305,
+      "rows": 339,
       "columns": 8,
-      "sha256": "585cf6fa3f3b5a6a861ba687b5cde458021f4c37331659872e1b1658f03722be",
+      "sha256": "7c5432556cc7542af72d16a6d043a38fa8973b3664679063235d5f4e57187a2a",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
-      "rows": 37,
+      "rows": 38,
       "columns": 6,
-      "sha256": "00bc030103cbbb65818433d9170b533daf07c22fcdf776638910ee213a6dbd62",
+      "sha256": "0462d4f90cc1893a81b1d5c0b264adb57031ede12ceeddcb2fed73183956d1b6",
       "description": "Results of every validation rule in the build these files came from."
     },
     "exceptions.csv": {

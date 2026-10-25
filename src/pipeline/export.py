@@ -56,6 +56,19 @@ EXPORTS = {
         "SELECT c.council_name, l.* FROM bi.driver_loo l JOIN dw.dim_council c ON c.council_code = l.dropped_council "
         "ORDER BY l.dropped_council, l.term",
         "Drivers analysis: main-model coefficients refitted with each council left out in turn."),
+    "collection_services.csv": (
+        "SELECT c.council_name, s.* FROM bi.collection_service s JOIN dw.dim_council c USING (council_code) "
+        "ORDER BY s.council_code",
+        "RQ1 context: how each council collects waste (general-waste frequency, containers, glass, food), a "
+        "hand-compiled October 2026 snapshot with a confidence rating per council, plus its 2024 recycling rate. "
+        "Descriptive only; not a regression predictor."),
+    "rq1_groups.csv": (
+        "SELECT * FROM bi.rq1_group ORDER BY sample DESC, residual_weeks",
+        "RQ1: 2024 recycling rate by general-waste collection frequency (every 2, 3 or 4 weeks): number of councils, "
+        "median, mean, range. Main sample leaves out councils that changed frequency in or after 2024."),
+    "rq1_correlation.csv": (
+        "SELECT * FROM bi.rq1_correlation ORDER BY sample DESC",
+        "RQ1: Spearman correlation between weeks between collections and the 2024 recycling rate (main sample and all 32)."),
     "lgbf_waste.csv": (
         "SELECT * FROM dw.fact_lgbf_waste ORDER BY council_code, year, indicator_code",
         "LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms."),

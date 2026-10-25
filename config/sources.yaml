@@ -155,6 +155,17 @@ sources:
     parser: P14
     sha256: d73baf7c73e0235d3d9ece9cc5324bb6f70c14413b21f1638cdc5be67948382a
 
+  # RQ1 context: a hand-compiled snapshot of how each council collects waste
+  # (residual frequency, containers, glass, food). Not official data; the
+  # `confidence` column records how well each row is sourced. Descriptive use
+  # only (docs/collection_services_rq1.md); never a regression predictor.
+  collection_services:
+    path: Collection services (hand-compiled 2026-10)/collection_services_2026-10.csv
+    release_id: COLLSERV_2026
+    parser: P15
+    expected_rows: 32
+    sha256: 868d6aca416d4be26914f6d8fda6c72b1120c0255520497b8cb11503471cb5bb
+
 # Forecast table delivered by the Forecasting member. Not a raw published file,
 # so it lives in the repo (data/inputs/) and has no fixed checksum. Optional:
 # until it exists, dw.fact_forecast is empty and rule M04 logs "not delivered".

@@ -15,7 +15,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
 from . import (build_context, build_model, build_sepa, checksums, config, dictionary, drivers, init_db, measures,
-               validate)
+               services, validate)
 
 CHECKSUM_TABLES = {
     "dw.fact_household_waste": ["council_code", "year"],
@@ -33,6 +33,9 @@ CHECKSUM_TABLES = {
     "dw.driver_council": ["council_code"],
     "dw.driver_loo": ["dropped_council", "term"],
     "dw.driver_correlation": ["sample", "predictor"],
+    "dw.fact_collection_service": ["council_code"],
+    "dw.rq1_group": ["sample", "residual_weeks"],
+    "dw.rq1_correlation": ["sample"],
 }
 
 
@@ -131,6 +134,13 @@ def run(eng: Engine) -> int:
             _insert(conn, table, df)
     build_context.curate(c, councils, code_map, dim_years)
     cur = c.curated
+    # collection services (RQ1 context): staged here, curated and described in step 6
+    sv = services.stage(file_ids, councils)
+    c.unknown_codes += sv.unknown_codes
+    if not sv.unknown_codes:                 # otherwise V04 stops the build below
+        with eng.begin() as conn:
+            _insert(conn, "stg.collection_service", sv.staging["stg.collection_service"])
+    services.curate(sv, src["sources"]["collection_services"]["release_id"])
     results += [validate.v04_codes(c.unknown_codes),
                 *validate.v08_population(c.staging["stg.nrs_population"], cur["dw.fact_population"],
                                          c.staging["stg.nrs_area"], councils, list(years)),
@@ -170,11 +180,17 @@ def run(eng: Engine) -> int:
             _insert(conn, "dw.fact_forecast", fc.frame)
         conn.execute(text("UPDATE dw.dim_council SET boundary_hectares = :h WHERE council_code = :c"),
                      [{"c": k, "h": v} for k, v in c.boundary_hectares.items()])
+        _insert(conn, "dw.fact_collection_service", sv.curated)
         # drivers analysis: fitted on the curated tables loaded above (V20)
         drv = drivers.run(conn)
         for table, df in drv.tables.items():
             _insert(conn, table, df)
         results.append(drv.result)
+        # RQ1: collection frequency against the 2024 rate, descriptive only (V21)
+        rq1_tables, rq1_result = services.run(conn)
+        for table, df in rq1_tables.items():
+            _insert(conn, table, df)
+        results.append(rq1_result)
         sums = [{"run_id": run_id, "table_name": t, **dict(zip(["row_count", "sha256"],
                                                               table_checksum(conn, t, k)))}
                 for t, k in CHECKSUM_TABLES.items()]

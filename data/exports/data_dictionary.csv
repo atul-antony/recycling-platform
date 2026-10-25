@@ -168,6 +168,27 @@ dw.driver_model,r2,numeric,proportion 0-1,Share of the variation between council
 dw.driver_model,sample,character varying,,all (32 councils) or mainland (29: the three island councils removed),,,False
 dw.driver_model,shapiro_p,numeric,,Shapiro-Wilk p-value for normal residuals (below 0.05 suggests non-normal),,,False
 dw.driver_model,sort_order,smallint,,Display order,,,False
+dw.fact_collection_service,changed_since_2024,boolean,,true if residual_since_year is 2024 or later: the 2024 rate was earned under another schedule or a change was under way,,,False
+dw.fact_collection_service,confidence,character varying,,"Compiler's rating of the row: high (council page), medium (inferred or partly sourced), low (independent site only; confirm)",,,False
+dw.fact_collection_service,containers,text,,Free-text description of the bins and what goes in each,,,True
+dw.fact_collection_service,containers_source,text,,Web page the container details were taken from,,,True
+dw.fact_collection_service,council_code,character,GSS code,Council (32),collection_services_2026-10.csv,,False
+dw.fact_collection_service,dry_recycling_containers,smallint,containers,"Number of containers for dry recycling (paper, plastics, cans, glass where mixed); NULL where not found",,,True
+dw.fact_collection_service,food_waste,character varying,,"Separate food-waste collection: Y, N or partial (some areas); NULL where not found",,,True
+dw.fact_collection_service,food_with_garden,character varying,,"Y if food waste is collected with garden waste, N if not",,,True
+dw.fact_collection_service,glass_kerbside,character varying,,"Kerbside glass collection: Y, N or partial (some areas); NULL where not found",,,True
+dw.fact_collection_service,has_start_date,boolean,,true if the date the current frequency began is known,,,False
+dw.fact_collection_service,in_rq1_comparison,boolean,,true if the council is in the main RQ1 comparison (not changed in or after 2024); 26 of 32,,not changed_since_2024,False
+dw.fact_collection_service,notes,text,,"Compiler's notes, e.g. how the frequency was inferred",,,True
+dw.fact_collection_service,release_id,character varying,,Release,dw.dim_release,,False
+dw.fact_collection_service,residual_planned,character varying,,"Planned future frequency, if announced (East Ayrshire: 4-weekly from May 2026 to spring 2027)",,,True
+dw.fact_collection_service,residual_since,character varying,,"When the current frequency began, as compiled (year, year-month or date); blank = no start date found (23 of 32)",,,True
+dw.fact_collection_service,residual_since_year,smallint,,Year part of residual_since; NULL when no start date,,,True
+dw.fact_collection_service,residual_source,text,,Web page the frequency was taken from,,,True
+dw.fact_collection_service,residual_source_date,character varying,,Date the frequency source was read or published (as compiled),,,True
+dw.fact_collection_service,residual_weeks,smallint,weeks,"Weeks between general-waste (residual) bin collections: 2, 3 or 4; the council's schedule in October 2026",council web pages,,False
+dw.fact_collection_service,src_file_id,integer,,Source file,stg.source_file,,False
+dw.fact_collection_service,src_row,integer,,Row in the CSV (header = row 1),,,False
 dw.fact_deprivation,council_code,character,GSS code,Council,,,False
 dw.fact_deprivation,dz_count,smallint,data zones,Number of 2011 data zones in the council,SIMD 2020v2 data zone lookup,,False
 dw.fact_deprivation,pop_q1,integer,persons,Population in data zones in SIMD quintile 1 (most deprived 20% in Scotland),,,False
@@ -251,6 +272,19 @@ dw.ref_scenario,description,character varying,,What the scenario assumes,Forecas
 dw.ref_scenario,scenario_code,character varying,,"Forecast scenario key: current_trend, policy_change",reference/scenarios.csv,,False
 dw.ref_scenario,scenario_label,character varying,,Label shown on the dashboard,reference/scenarios.csv,,False
 dw.ref_scenario,sort_order,smallint,,Display order,reference/scenarios.csv,,False
+dw.rq1_correlation,label,character varying,,Plain-language name of the sample,,,False
+dw.rq1_correlation,n,smallint,,Councils in the sample,,,False
+dw.rq1_correlation,note,character varying,,What the sample includes and why,,,True
+dw.rq1_correlation,sample,character varying,,unchanged (main) or all,,,False
+dw.rq1_correlation,spearman_p,numeric,,"Two-sided p-value for rho (about 0.05 in the main sample, so borderline). Association only: councils with low recycling often cut frequency to raise it",,,False
+dw.rq1_correlation,spearman_rho,numeric,,Spearman rank correlation between weeks between collections and the 2024 recycling rate; positive = less frequent collection goes with higher recycling,,,False
+dw.rq1_group,max_rate,numeric,%,Highest 2024 recycling rate in the group,,,False
+dw.rq1_group,mean_rate,numeric,%,Mean 2024 recycling rate in the group,,,False
+dw.rq1_group,median_rate,numeric,%,Median 2024 household recycling rate of the councils in the group,dw.fact_household_waste,recycled_t / generated_t x 100,False
+dw.rq1_group,min_rate,numeric,%,Lowest 2024 recycling rate in the group,,,False
+dw.rq1_group,n,smallint,,Councils in the group,,,False
+dw.rq1_group,residual_weeks,smallint,weeks,Weeks between general-waste collections,,,False
+dw.rq1_group,sample,character varying,,unchanged = main comparison (councils whose frequency did not change in or after 2024); all = all 32 councils (sensitivity),,,False
 dw.seam_estimate,council_code,character,GSS code,Council,,,False
 dw.seam_estimate,delta_pp,numeric,percentage points,revised - original: estimated size of the 2020/21 vintage break for the council,,generated column,True
 dw.seam_estimate,rate_2021_original,numeric,%,2021 recycling rate as first published,"SEPA (2023) Table 16, ORIGINAL",,True

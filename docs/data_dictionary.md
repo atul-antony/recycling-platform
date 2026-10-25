@@ -458,3 +458,52 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | spearman_rho | numeric | no |  | Spearman rank correlation with the 2024 recycling rate (the specification's descriptive measure) |  |
 | spearman_p | numeric | no |  | Two-sided p-value for spearman_rho |  |
 | sort_order | smallint | no |  | Display order |  |
+
+## dw.fact_collection_service
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | no | GSS code | Council (32) | collection_services_2026-10.csv |
+| residual_weeks | smallint | no | weeks | Weeks between general-waste (residual) bin collections: 2, 3 or 4; the council's schedule in October 2026 | council web pages |
+| residual_since | character varying | yes |  | When the current frequency began, as compiled (year, year-month or date); blank = no start date found (23 of 32) |  |
+| residual_since_year | smallint | yes |  | Year part of residual_since; NULL when no start date |  |
+| residual_planned | character varying | yes |  | Planned future frequency, if announced (East Ayrshire: 4-weekly from May 2026 to spring 2027) |  |
+| changed_since_2024 | boolean | no |  | true if residual_since_year is 2024 or later: the 2024 rate was earned under another schedule or a change was under way |  |
+| has_start_date | boolean | no |  | true if the date the current frequency began is known |  |
+| in_rq1_comparison | boolean | no |  | true if the council is in the main RQ1 comparison (not changed in or after 2024); 26 of 32 | not changed_since_2024 |
+| dry_recycling_containers | smallint | yes | containers | Number of containers for dry recycling (paper, plastics, cans, glass where mixed); NULL where not found |  |
+| glass_kerbside | character varying | yes |  | Kerbside glass collection: Y, N or partial (some areas); NULL where not found |  |
+| food_waste | character varying | yes |  | Separate food-waste collection: Y, N or partial (some areas); NULL where not found |  |
+| food_with_garden | character varying | yes |  | Y if food waste is collected with garden waste, N if not |  |
+| containers | text | yes |  | Free-text description of the bins and what goes in each |  |
+| residual_source | text | yes |  | Web page the frequency was taken from |  |
+| residual_source_date | character varying | yes |  | Date the frequency source was read or published (as compiled) |  |
+| containers_source | text | yes |  | Web page the container details were taken from |  |
+| confidence | character varying | no |  | Compiler's rating of the row: high (council page), medium (inferred or partly sourced), low (independent site only; confirm) |  |
+| notes | text | yes |  | Compiler's notes, e.g. how the frequency was inferred |  |
+| release_id | character varying | no |  | Release | dw.dim_release |
+| src_file_id | integer | no |  | Source file | stg.source_file |
+| src_row | integer | no |  | Row in the CSV (header = row 1) |  |
+
+## dw.rq1_group
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| sample | character varying | no |  | unchanged = main comparison (councils whose frequency did not change in or after 2024); all = all 32 councils (sensitivity) |  |
+| residual_weeks | smallint | no | weeks | Weeks between general-waste collections |  |
+| n | smallint | no |  | Councils in the group |  |
+| median_rate | numeric | no | % | Median 2024 household recycling rate of the councils in the group | dw.fact_household_waste; recycled_t / generated_t x 100 |
+| mean_rate | numeric | no | % | Mean 2024 recycling rate in the group |  |
+| min_rate | numeric | no | % | Lowest 2024 recycling rate in the group |  |
+| max_rate | numeric | no | % | Highest 2024 recycling rate in the group |  |
+
+## dw.rq1_correlation
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| sample | character varying | no |  | unchanged (main) or all |  |
+| label | character varying | no |  | Plain-language name of the sample |  |
+| n | smallint | no |  | Councils in the sample |  |
+| spearman_rho | numeric | no |  | Spearman rank correlation between weeks between collections and the 2024 recycling rate; positive = less frequent collection goes with higher recycling |  |
+| spearman_p | numeric | no |  | Two-sided p-value for rho (about 0.05 in the main sample, so borderline). Association only: councils with low recycling often cut frequency to raise it |  |
+| note | character varying | yes |  | What the sample includes and why |  |

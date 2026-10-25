@@ -182,3 +182,25 @@ CREATE TABLE stg.lgbf (
     scotland_value_cash NUMERIC,
     PRIMARY KEY (src_file_id, src_row)
 );
+
+-- P15 collection services (hand-compiled snapshot, October 2026; RQ1 context)
+CREATE TABLE stg.collection_service (
+    src_file_id              INT          NOT NULL REFERENCES stg.source_file,
+    src_row                  INT          NOT NULL,
+    council_code             CHAR(9)      NOT NULL REFERENCES dw.dim_council,
+    council_name             VARCHAR(80)  NOT NULL,
+    residual_weeks           SMALLINT     NOT NULL,
+    residual_since           VARCHAR(10),
+    residual_planned         VARCHAR(80),
+    dry_recycling_containers SMALLINT,
+    glass_kerbside           VARCHAR(10),
+    food_waste               VARCHAR(10),
+    food_with_garden         VARCHAR(10),
+    containers               TEXT,
+    residual_source          TEXT,
+    residual_source_date     VARCHAR(10),
+    containers_source        TEXT,
+    confidence               VARCHAR(10)  NOT NULL,
+    notes                    TEXT,
+    PRIMARY KEY (src_file_id, src_row)
+);

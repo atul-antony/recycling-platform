@@ -109,7 +109,9 @@ about individual households (Robinson, 1950). Deprivation (SIMD 2020v2, 2017
 populations) and rurality (Census 2022) are snapshots, set against 2022-24
 rates. Collection services, which Abbott, Nandeibam and O'Shea (2011) link to
 recycling rates, are the main omitted variable. The group's collection-services
-table is a 2026 snapshot that has not been loaded (RQ1 decision pending).
+table is a 2026 snapshot. The proposal is to load it and report it separately as
+descriptive evidence, not in this regression (`docs/collection_services_rq1.md`;
+proposed 25 Oct 2026, final once the group has had until 30 Oct to object).
 
 ## 5. Checks
 
