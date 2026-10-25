@@ -4,6 +4,22 @@ Kept by the Governance lead. This file is written by hand and is not generated,
 so a rebuild never overwrites it (unlike `docs/data_dictionary.md`). Newest first.
 Each entry gives the decision, the evidence behind it and who approved it.
 
+## 25 October 2026
+
+### RQ1: collection services (recorded by Atul Antony, Data Engineer)
+
+**Decision:** the collection-services table (hand-compiled, October 2026) is
+loaded into the database and reported as descriptive evidence beside the drivers
+regression, **not** as a regression predictor.
+
+- **Approval:** Raj Kumar (owner of the Drivers specification) agreed on the group
+  WhatsApp. The deadline for objections was Friday 23 Oct 2026; none had been
+  reported when this was recorded (25 Oct). Governance sign-off on this entry is
+  still to be added by the Governance lead.
+- **Evidence and limits:** `docs/collection_services_rq1.md` (main comparison of
+  26 councils, rho = 0.38, p = 0.054; table is a 2026 snapshot compiled from web
+  pages, 16 high / 15 medium / 1 low confidence).
+
 ## 20 October 2026
 
 ### 1. Target benchmark

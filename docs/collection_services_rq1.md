@@ -2,10 +2,10 @@
 
 **Question (RQ1):** do councils that collect general waste less often recycle more?
 
-**Status: proposed, not merged.** Proposed to the group on 25 Oct 2026; Raj Kumar
-(owner of the Drivers specification) agreed the same day. The group's other
-members have until Friday 30 Oct to object. Until then this work lives on the
-branch `rq1-collection-services`.
+**Status: agreed.** Proposed to the group by WhatsApp with a deadline of Friday
+23 Oct 2026 for objections. Raj Kumar (owner of the Drivers specification) agreed;
+no objection was reported by the deadline (Atul Antony, 25 Oct 2026). The work was
+merged on 25 Oct 2026.
 
 ## What is loaded
 
