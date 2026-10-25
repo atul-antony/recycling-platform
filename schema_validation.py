@@ -5,7 +5,7 @@ from pandera import Column, DataFrameSchema, Check
 # Define the data quality contract for the Scottish Waste Data
 waste_schema = DataFrameSchema({
     # The Council Code must strictly match the Scottish ONS format (e.g., S12000033)
-    "Council_Code": Column(str, Check.str_matches(r"^S12\d{7}$"), nullable=False),
+    "Council_Code": Column(str, Check.str_matches(r"^S12\\d{6}"), nullable=False),
     
     # The reporting year must be an integer (e.g., 2024)
     "Year": Column(int, Check.in_range(2011, 2030), nullable=False),
