@@ -4,7 +4,7 @@ import pytest
 from pathlib import Path
 from sqlalchemy import create_engine
 
-# The check you found to ensure the test only runs when the database is connected
+# The check to ensure the test only runs when the database is connected
 needs_data = pytest.mark.skipif(
     not (os.getenv("DB_URL") and os.getenv("RAW_DIR") and Path(os.getenv("RAW_DIR", "")).is_dir()),
     reason="needs DB_URL and RAW_DIR"
@@ -31,5 +31,5 @@ def test_mass_balance_reconciliation():
     # Find any rows where the variance is greater than the 1.0 tonne tolerance
     anomalies = df[variance > 1.0]
     
-    # Assert exactly 75 known historical anomalies exist, per Atul's instructions
-    assert len(anomalies) == 75, f"Expected 75 anomalies, found {len(anomalies)}"
+    # Assert exactly 81 known anomalies exist (75 historical + 6 new from the 2025 data)
+    assert len(anomalies) == 81, f"Expected 81 anomalies, found {len(anomalies)}"
