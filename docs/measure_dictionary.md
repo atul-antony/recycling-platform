@@ -60,7 +60,7 @@ Every number on the dashboard comes from one of these measures. Rates are percen
 | Measure | Format | Definition | Same number in SQL |
 |---|---|---|---|
 | Published rate (%) | `0.0` | SEPA's published rate for one council-year, as stored (1 dp for most years). For reconciliation only: totals are never built from it. *(hidden)* | `bi.fact_waste.recycling_rate_pub` |
-| Rate minus published (pp) | `+0.00;-0.00;0.00` | [Recycling rate (%)] minus SEPA's published rate for one council-year. Within 0.05 pp wherever SEPA rounds to 1 dp; rule V07/M07 checks all 448. *(hidden)* | `v_measure_reference.rate_pct - bi.fact_waste.recycling_rate_pub` |
+| Rate minus published (pp) | `+0.00;-0.00;0.00` | [Recycling rate (%)] minus SEPA's published rate for one council-year. Within 0.05 pp wherever SEPA rounds to 1 dp; rule V07/M07 checks all 480. *(hidden)* | `v_measure_reference.rate_pct - bi.fact_waste.recycling_rate_pub` |
 | Data release, latest year | `text` | SEPA release the latest observed year comes from, for the data-source footnote. | `bi.dim_year.release_id (latest observed year)` |
 
 ## DAX

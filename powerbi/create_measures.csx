@@ -87,7 +87,7 @@ m.IsHidden = false;
 if (t.Measures.Contains(@"Latest observed year")) t.Measures[@"Latest observed year"].Delete();
 m = t.AddMeasure(@"Latest observed year", @"CALCULATE ( MAX ( dim_year[year] ), REMOVEFILTERS ( dim_year ), dim_year[is_observed] = TRUE () )", @"3 Benchmark");
 m.FormatString = @"0";
-m.Description = @"Last year with SEPA data (2024), whatever years are filtered.";
+m.Description = @"Last year with SEPA data (2025), whatever years are filtered.";
 m.IsHidden = false;
 if (t.Measures.Contains(@"Recycling rate, latest year (%)")) t.Measures[@"Recycling rate, latest year (%)"].Delete();
 m = t.AddMeasure(@"Recycling rate, latest year (%)", @"VAR ly = [Latest observed year]
@@ -110,7 +110,7 @@ VAR b = [Benchmark rate (%)]
 RETURN
     IF ( NOT ISBLANK ( r ) && NOT ISBLANK ( b ), b - r )", @"3 Benchmark");
 m.FormatString = @"+0.0;-0.0;0.0";
-m.Description = @"The ""current gap"": benchmark minus the latest observed rate (2024), whatever years are filtered. Positive = short of the benchmark.";
+m.Description = @"The ""current gap"": benchmark minus the latest observed rate (2025), whatever years are filtered. Positive = short of the benchmark.";
 m.IsHidden = false;
 if (t.Measures.Contains(@"Councils at or above benchmark, latest year")) t.Measures[@"Councils at or above benchmark, latest year"].Delete();
 m = t.AddMeasure(@"Councils at or above benchmark, latest year", @"VAR b = [Benchmark rate (%)]
@@ -280,7 +280,7 @@ m = t.AddMeasure(@"Rate minus published (pp)", @"VAR p = [Published rate (%)]
 RETURN
     IF ( NOT ISBLANK ( p ), [Recycling rate (%)] - p )", @"5 Checks");
 m.FormatString = @"+0.00;-0.00;0.00";
-m.Description = @"[Recycling rate (%)] minus SEPA's published rate for one council-year. Within 0.05 pp wherever SEPA rounds to 1 dp; rule V07/M07 checks all 448.";
+m.Description = @"[Recycling rate (%)] minus SEPA's published rate for one council-year. Within 0.05 pp wherever SEPA rounds to 1 dp; rule V07/M07 checks all 480.";
 m.IsHidden = true;
 if (t.Measures.Contains(@"Data release, latest year")) t.Measures[@"Data release, latest year"].Delete();
 m = t.AddMeasure(@"Data release, latest year", @"VAR ly = [Latest observed year]

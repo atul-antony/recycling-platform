@@ -214,7 +214,7 @@ dw.fact_forecast,status,character varying,,"on_track if the benchmark-year point
 dw.fact_forecast,upper80_pct,numeric,%,Upper bound of the 80% prediction interval,,,False
 dw.fact_forecast,upper95_pct,numeric,%,Upper bound of the 95% prediction interval,,,False
 dw.fact_forecast,year,smallint,,Forecast year (2025-2030 only; rule M05),,,False
-dw.fact_household_waste,carbon_tco2e,numeric,tCO2e,Carbon impact as published; NULL for 2011-20 (not in the sgov file),,,True
+dw.fact_household_waste,carbon_tco2e,numeric,tCO2e,Carbon impact as published; NULL for 2011-20 (not in the sgov file) and for 2025 (not in the 2025 data tables),,,True
 dw.fact_household_waste,council_code,character,GSS code,Council,all SEPA files,names matched via dw.council_name_map; sgov file already has codes,False
 dw.fact_household_waste,generated_t,numeric,tonnes,Household waste generated,sgov: sum of 'Waste Generated' over 23 categories; otherwise the published column,,True
 dw.fact_household_waste,landfilled_t,numeric,tonnes,Household waste landfilled,as generated_t,,True
@@ -223,12 +223,12 @@ dw.fact_household_waste,other_diversion_t,numeric,tonnes,Household waste diverte
 dw.fact_household_waste,period_code,character,,Definition period in force that year,dw.dim_year,,False
 dw.fact_household_waste,recycled_t,numeric,tonnes,Household waste recycled (incl. composted),as generated_t,,True
 dw.fact_household_waste,recycling_rate_calc,numeric,%,"recycled_t / generated_t x 100, computed in the database",,generated column,True
-dw.fact_household_waste,recycling_rate_pub,numeric,%,"Recycling rate as published by SEPA (1 dp in sgov, 2023 and 2024 files; full precision in 2022 tables)",,,True
+dw.fact_household_waste,recycling_rate_pub,numeric,%,"Recycling rate as published by SEPA (1 dp in sgov, 2023, 2024 and 2025 files; full precision in 2022 tables)",,,True
 dw.fact_household_waste,release_id,character varying,,SEPA release the row comes from (latest release holding that year),dw.dim_release,,False
 dw.fact_household_waste,src_file_id,integer,,Source file of the row,stg.source_file,,False
 dw.fact_household_waste,src_row,integer,,"Row number as Excel shows it; NULL for sgov rows, which are sums over many CSV rows",,,True
 dw.fact_household_waste,src_sheet,character varying,,Worksheet in the source file; NULL for the sgov CSV,,,True
-dw.fact_household_waste,version_flag,character varying,,"sgov_vintage (2011-20, older vintage), revised (2021, 2023), first_published (2022), current (2024)",,,False
+dw.fact_household_waste,version_flag,character varying,,"sgov_vintage (2011-20, older vintage), revised (2021, 2023), first_published (2022), current (2024, 2025; each from the latest release for that year)",,,False
 dw.fact_household_waste,year,smallint,,Calendar year of the waste data,,,False
 dw.fact_land_area,area_km2,numeric,km2,Land area; hectares / 100 for the SG and boundary sources,,,False
 dw.fact_land_area,council_code,character,GSS code,Council,,,False

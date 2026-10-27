@@ -1,7 +1,7 @@
 {
   "exported_at": "2026-10-27",
   "load_run_id": 1,
-  "git_commit": "f4ed4740fa262439df4594b61664a09e78bf81b2",
+  "git_commit": "b48c0cb9734d2710ce237d91cb9f8bd623d03dcf",
   "files": {
     "council_year_panel.csv": {
       "rows": 480,
@@ -156,19 +156,19 @@
     "data_dictionary.csv": {
       "rows": 339,
       "columns": 8,
-      "sha256": "7c5432556cc7542af72d16a6d043a38fa8973b3664679063235d5f4e57187a2a",
+      "sha256": "2acf098093b048817d7a35d39aba53a154252c13b2fe6c221c0f9eddea6615ba",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
       "rows": 41,
       "columns": 6,
-      "sha256": "f0b7127967834139836b7ed2b611564227139e5619012ca934065097997a6557",
+      "sha256": "93f59d907f50c95fa250912c3548cc34c6e23ea997708f94487bfd43a9e78144",
       "description": "Results of every validation rule in the build these files came from."
     },
     "exceptions.csv": {
       "rows": 205,
       "columns": 9,
-      "sha256": "3150e5b1fca32ab4fea1290a165b9a5017a411799ff9d72d53b6348f43304942",
+      "sha256": "ca4b193b438e0ed960ac3cd7e67cdba6900cf75b485570eb72ee182a4d722e71",
       "description": "Logged issues (tonnage imbalances, cross-source differences), not corrected in the data."
     }
   }

@@ -87,7 +87,7 @@ Benchmark caption =
         )
 
 // 3 Benchmark | format: 0
-// Last year with SEPA data (2024), whatever years are filtered.
+// Last year with SEPA data (2025), whatever years are filtered.
 Latest observed year = CALCULATE ( MAX ( dim_year[year] ), REMOVEFILTERS ( dim_year ), dim_year[is_observed] = TRUE () )
 
 // 3 Benchmark | format: 0.0
@@ -106,7 +106,7 @@ Gap to benchmark (pp) =
         IF ( NOT ISBLANK ( r ) && NOT ISBLANK ( b ), b - r )
 
 // 3 Benchmark | format: +0.0;-0.0;0.0
-// The "current gap": benchmark minus the latest observed rate (2024), whatever years are
+// The "current gap": benchmark minus the latest observed rate (2025), whatever years are
 // filtered. Positive = short of the benchmark.
 Gap to benchmark, latest year (pp) =
     VAR r = [Recycling rate, latest year (%)]
@@ -290,7 +290,7 @@ Published rate (%) =
 
 // 5 Checks | format: +0.00;-0.00;0.00 | hidden
 // [Recycling rate (%)] minus SEPA's published rate for one council-year. Within 0.05 pp
-// wherever SEPA rounds to 1 dp; rule V07/M07 checks all 448.
+// wherever SEPA rounds to 1 dp; rule V07/M07 checks all 480.
 Rate minus published (pp) =
     VAR p = [Published rate (%)]
     RETURN

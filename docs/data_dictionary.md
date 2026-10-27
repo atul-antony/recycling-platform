@@ -32,15 +32,15 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | council_code | character | no | GSS code | Council | all SEPA files; names matched via dw.council_name_map; sgov file already has codes |
 | year | smallint | no |  | Calendar year of the waste data |  |
 | release_id | character varying | no |  | SEPA release the row comes from (latest release holding that year) | dw.dim_release |
-| version_flag | character varying | no |  | sgov_vintage (2011-20, older vintage), revised (2021, 2023), first_published (2022), current (2024) |  |
+| version_flag | character varying | no |  | sgov_vintage (2011-20, older vintage), revised (2021, 2023), first_published (2022), current (2024, 2025; each from the latest release for that year) |  |
 | period_code | character | no |  | Definition period in force that year | dw.dim_year |
 | generated_t | numeric | yes | tonnes | Household waste generated | sgov: sum of 'Waste Generated' over 23 categories; otherwise the published column |
 | recycled_t | numeric | yes | tonnes | Household waste recycled (incl. composted) | as generated_t |
 | other_diversion_t | numeric | yes | tonnes | Household waste diverted from landfill other than by recycling | as generated_t |
 | landfilled_t | numeric | yes | tonnes | Household waste landfilled | as generated_t |
-| recycling_rate_pub | numeric | yes | % | Recycling rate as published by SEPA (1 dp in sgov, 2023 and 2024 files; full precision in 2022 tables) |  |
+| recycling_rate_pub | numeric | yes | % | Recycling rate as published by SEPA (1 dp in sgov, 2023, 2024 and 2025 files; full precision in 2022 tables) |  |
 | recycling_rate_calc | numeric | yes | % | recycled_t / generated_t x 100, computed in the database | generated column |
-| carbon_tco2e | numeric | yes | tCO2e | Carbon impact as published; NULL for 2011-20 (not in the sgov file) |  |
+| carbon_tco2e | numeric | yes | tCO2e | Carbon impact as published; NULL for 2011-20 (not in the sgov file) and for 2025 (not in the 2025 data tables) |  |
 | null_reason | character varying | yes |  | Reason code when a value is missing | dw.ref_reason_code |
 | src_file_id | integer | no |  | Source file of the row | stg.source_file |
 | src_sheet | character varying | yes |  | Worksheet in the source file; NULL for the sgov CSV |  |

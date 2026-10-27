@@ -15,7 +15,7 @@ V03,dw.waste_versions,stop,True,0,council_code x year x release_id x version x m
 V04,context sources,stop,True,0,every code / name resolves to dim_council; 
 V04,stg.sepa_*,stop,True,0,
 V05,dw.fact_household_waste,stop,True,0,"tonnages >= 0, rate 0-100, no missing values"
-V06,dw.fact_household_waste,log,False,81,|imbalance| > 1.0 t in 81 council-years (24 documented)
+V06,dw.fact_household_waste,log,False,81,|imbalance| > 1.0 t in 81 council-years (30 documented)
 V07,dw.fact_household_waste,log,True,0,tolerance 0.1 pp; largest difference 0.050 pp
 V08,dw.fact_population,stop,True,0,480 council-years required for the waste series; missing []
 V08,stg.nrs_population,stop,True,0,45 years (1981-2025): council sum = Scotland
