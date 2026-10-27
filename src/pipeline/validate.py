@@ -255,20 +255,21 @@ def v14_deprivation(dep: pd.DataFrame, simd: pd.DataFrame, councils: set[str]) -
                   f"{share.min():.3f}-{share.max():.3f}")
 
 
-def v15_per_person(fact: pd.DataFrame, pop: pd.DataFrame, pp: pd.DataFrame, rel_tol: float = 0.01) -> Result:
-    """Our tonnes per person (SEPA tonnes / NRS population) vs SEPA's 2024 per-person table."""
-    f = fact[fact.year == 2024][["council_code", "generated_t"]].merge(
-        pop[pop.year == 2024][["council_code", "population"]], on="council_code")
+def v15_per_person(fact: pd.DataFrame, pop: pd.DataFrame, pp: pd.DataFrame, rel_tol: float = 0.01,
+                   year: int = 2024, release: str = "SEPA_2025") -> Result:
+    """Our tonnes per person (SEPA tonnes / NRS population) vs SEPA's per-person table for `year`."""
+    f = fact[fact.year == year][["council_code", "generated_t"]].merge(
+        pop[pop.year == year][["council_code", "population"]], on="council_code")
     f["ours"] = f.generated_t.astype(float) / f.population.astype(float)
     j = f.merge(pp[["council_code", "generated_tpp"]], on="council_code")
     j["rel"] = (j.ours - j.generated_tpp) / j.generated_tpp
     bad = j[j.rel.abs() > rel_tol]
-    exc = [{"rule_id": "V15", "council_code": r.council_code, "year": 2024, "release_id": "SEPA_2025",
+    exc = [{"rule_id": "V15", "council_code": r.council_code, "year": year, "release_id": release,
             "expected": float(r.generated_tpp), "observed": float(round(r.ours, 4)),
             "diff": float(round(r.ours - r.generated_tpp, 4)),
-            "note": "generated tonnes per person: SEPA table vs SEPA tonnes / NRS mid-2024"}
+            "note": f"generated tonnes per person: SEPA table vs SEPA tonnes / NRS mid-{year}"}
            for r in bad.itertuples()]
-    return Result("V15", "SEPA per-person 2024", "log", bad.empty and len(j) == 32, len(bad),
+    return Result("V15", f"SEPA per-person {year}", "log", bad.empty and len(j) == 32, len(bad),
                   f"{len(j)} councils compared, tolerance {rel_tol:.0%}: {len(j) - len(bad)} within; "
                   f"largest {j.rel.abs().max():.2%}", exc)
 
@@ -342,3 +343,37 @@ def v19_o5(conn) -> Result:
         bad.append(f"comparisons found: {sorted(got)}")
     return Result("V19", "dw.v_o5_council", "stop", not bad, len(bad),
                   "; ".join(bad) if bad else "M22, R21, R23: 32 councils each; after-rates = series values")
+
+
+def v22_no_2024_revision(versions: pd.DataFrame, tol: float = 0.1) -> Result:
+    """The 2025 release says the 2024 council data were not revised. It restates each
+    council's 2024 recycling rate, which must equal the 2024 release's (3 dp vs 1 dp)."""
+    def rate(release, version):
+        w = versions[(versions.year == 2024) & (versions.release_id == release) &
+                     (versions.version == version) & (versions.measure == "recycled_pct") &
+                     (versions.council_code != SCOTLAND)]
+        return w.set_index("council_code").value.astype(float)
+    j = pd.concat([rate("SEPA_2025", "current").rename("published"),
+                   rate("SEPA_2026", "restated").rename("restated")], axis=1)
+    bad = j[(j.published - j.restated).abs().gt(tol) | j.isna().any(axis=1)]
+    exc = [{"rule_id": "V22", "council_code": c, "year": 2024, "release_id": "SEPA_2026",
+            "expected": None if pd.isna(r.published) else float(r.published),
+            "observed": None if pd.isna(r.restated) else float(r.restated),
+            "diff": None if r.isna().any() else float(r.restated - r.published),
+            "note": "2024 rate: 2025 release vs 2024 release (pp)"} for c, r in bad.iterrows()]
+    return Result("V22", "waste_versions 2024", "log", bad.empty and len(j) == 32, len(bad),
+                  f"{len(j)} councils compared, tolerance {tol} pp; 2024 not revised" if bad.empty
+                  else f"{len(bad)} councils differ between the 2024 and 2025 releases", exc)
+
+
+def v23_national(series: pd.DataFrame, charts: pd.DataFrame, rate_tol: float = 0.05, t_tol: float = 1.0) -> Result:
+    """Scotland 2011-2024 in the 2025 workbook equals the 2024 release's chart files
+    (rate within 0.05 pp, tonnes within 1 t): no earlier year was restated nationally."""
+    j = series.merge(charts, on="year", suffixes=("_new", "_old"))
+    bad = j[((j.recycling_rate_pct_new - j.recycling_rate_pct_old).abs() > rate_tol)
+            | ((j.generated_t_new - j.generated_t_old).abs() > t_tol)
+            | ((j.recycled_t_new - j.recycled_t_old).abs() > t_tol)
+            | ((j.other_diversion_t_new - j.other_diversion_t_old).abs() > t_tol)]
+    return Result("V23", "stg.sepa_national", "log", bad.empty and len(j) == len(charts), len(bad),
+                  f"{len(j)} years compared (2025 workbook vs 2024 charts)" if bad.empty
+                  else f"years differing: {sorted(bad.year)}")

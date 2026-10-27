@@ -32,7 +32,7 @@ erDiagram
 
 | Table | Grain (one row is) | Rows | Notes |
 |---|---|---|---|
-| `fact_waste` | one council in one observed year | 448 | Tonnes and population only. No rates: a rate cannot be summed, so the measure divides summed tonnes. |
+| `fact_waste` | one council in one observed year | 480 | Tonnes and population only. No rates: a rate cannot be summed, so the measure divides summed tonnes. |
 | `fact_forecast` | one council, one forecast year, one scenario | 0 until Forecasting delivers (then 32 x 6 x 2 = 384) | Rates and intervals as delivered. Kept apart from SEPA tonnes, because forecast rates cannot be added across councils. |
 | `dim_council` | one council | 32 | Includes the council characteristics for the drivers analysis: deprivation (SIMD 2020v2), rural share (URC 2022), density and population (latest year), island flag. These are dated snapshots, not yearly values. |
 | `dim_year` | one year | 20 (2011-2030) | Observed or forecast, SEPA definition period, the metals method of each year, and a break marker for 2014, 2021 and 2025 with the reason. |
@@ -141,7 +141,7 @@ values:
    cause in the log.
 
 `data/exports/measure_reference.csv` holds the expected value of every observed measure
-for all 448 council-years and Scotland, for wider checks (Governance's audit).
+for all 480 council-years and Scotland, for wider checks (Governance's audit).
 
 ### 2.6 Save and hand over
 
@@ -203,7 +203,7 @@ Caption the page: *associations between council areas, not causes*.
 
 - **Context variables are single snapshots.** SIMD 2020v2, URC 2022 and latest-year
   density sit on `dim_council`, so they describe each council once. They do not change
-  across the 2011-2024 trend.
+  across the 2011-2025 trend.
 - **2011-2020 council figures use SEPA's old recycling method.** In 2022 SEPA began
   counting metals recovered from incinerator bottom ash as recycled (previously other
   diversion) and re-applied this to its national series for every year (2022 data
@@ -211,7 +211,7 @@ Caption the page: *associations between council areas, not causes*.
   from the older statistics.gov.scot vintage on the old method. Scotland rebuilt from
   the councils is therefore 0.01-0.22 pp below SEPA's current national rate in
   2011-2020, most in 2019 and 2020 as incineration grew. M06 compares those years on
-  recycled + other diversion, which the method does not change; all 14 years match
+  recycled + other diversion, which the method does not change; all 15 years match
   within 0.1 pp. The data are not adjusted, because SEPA publishes no new-method
   council figures before 2021. `dim_year[iba_metals_recycled]` marks the method, and
   the per-council size of the change is the seam estimate (largest: Edinburgh, Aberdeen,

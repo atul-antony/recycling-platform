@@ -1,18 +1,18 @@
 {
-  "exported_at": "2026-10-25",
+  "exported_at": "2026-10-27",
   "load_run_id": 1,
-  "git_commit": "d85a15213d4afd91940332d5327c19d6993b4bd7",
+  "git_commit": "f4ed4740fa262439df4594b61664a09e78bf81b2",
   "files": {
     "council_year_panel.csv": {
-      "rows": 448,
+      "rows": 480,
       "columns": 29,
-      "sha256": "5dc110a691151fe47e778c930763a3f8cb8219395d741cca0391e2b31e9efdc9",
-      "description": "One row per council per year (2011-2024): SEPA waste series plus population, deprivation, rurality, density, LGBF costs and satisfaction. The main analysis table."
+      "sha256": "430f6b0fce0f8767879654f7907ec4c808cda05f3c1f66de035017c3af51f8b7",
+      "description": "One row per council per year (2011-2025): SEPA waste series plus population, deprivation, rurality, density, LGBF costs and satisfaction. The main analysis table."
     },
     "waste_versions.csv": {
-      "rows": 4237,
+      "rows": 4500,
       "columns": 10,
-      "sha256": "bf3c2c430744b13064539467c0bcadadcfebc7db66ed8cb4c53ab906b4075e24",
+      "sha256": "cbb9de9b28af92094814115aa4e529d4f0d7261029042845fdbacb8ad2b5d28f",
       "description": "Every value from every SEPA release in long form (original, revised, old/new method). For O5."
     },
     "waste_versions_compare.csv": {
@@ -42,37 +42,37 @@
     "driver_models.csv": {
       "rows": 4,
       "columns": 15,
-      "sha256": "a013328561b775462806b2117b4e28810a73a0ef3248e48d582cd7c210f0436c",
+      "sha256": "294a7e28dfcbe45c06e9a37d82f36072a298a2d38cdb1061d695e77d9972dc3f",
       "description": "Drivers analysis: the four models (main 2024, without islands, 2023 and 2022 repeats) with n, R2 and diagnostics."
     },
     "driver_coefficients.csv": {
       "rows": 16,
       "columns": 14,
-      "sha256": "7665c46acad37c6598cf3adbd140bcc139e41a9216a3f234c71300c85606879a",
+      "sha256": "3aeb81de87c1d6832520feab4969a183d96b90a892f8e1a92c5fba99a03fc2ca",
       "description": "Drivers analysis: coefficient, 95% CI, p-value, standardised beta and VIF for every term of every model."
     },
     "driver_councils.csv": {
       "rows": 32,
       "columns": 8,
-      "sha256": "a8dae8618f1679960f274fba05adbfd1a48e39a6ed6d16b90b885b9f835de75a",
+      "sha256": "97d5b8e003477e1ca1d49043b5418fcd36efd3a8f4217d02a747e96e9b2d0ab9",
       "description": "Drivers analysis: each council's actual vs expected recycling rate (main model) and how far it is above or below."
     },
     "driver_correlations.csv": {
       "rows": 6,
       "columns": 8,
-      "sha256": "3bb94b9ef9e4b74f03368ba0313cc99e4b3e8095c6783ba1d7da352fd59ca25f",
+      "sha256": "7679d7bfbf20c0c407f69f5aff5edc8291d6e688cad5dd85b2719a24d409148f",
       "description": "Drivers analysis: Spearman correlation of each predictor with the 2024 rate (all 32; mainland 29)."
     },
     "driver_leave_one_out.csv": {
       "rows": 128,
       "columns": 6,
-      "sha256": "8b32fcc118e23df8def1d8b2c1fc7b341709dd6afacc736ddcaddbe5fc81d1bf",
+      "sha256": "369d2de18ebdf7370093709594b237d7900c680a296dfc2c62d3b9d120e786af",
       "description": "Drivers analysis: main-model coefficients refitted with each council left out in turn."
     },
     "collection_services.csv": {
       "rows": 32,
       "columns": 23,
-      "sha256": "04af12c8f481b1be720c541962db58cc2e540fc7967904e0890541b12c917f21",
+      "sha256": "d5e651d0502489ca128904cfa09f90863cac7e69463accbdd0be9aa880292c9c",
       "description": "RQ1 context: how each council collects waste (general-waste frequency, containers, glass, food), a hand-compiled October 2026 snapshot with a confidence rating per council, plus its 2024 recycling rate. Descriptive only; not a regression predictor."
     },
     "rq1_groups.csv": {
@@ -102,25 +102,25 @@
     "model_dim_council.csv": {
       "rows": 32,
       "columns": 14,
-      "sha256": "d6cc08674c35073df9c95317c045a669867bb31b7105a43dc39c912f11d3bd60",
+      "sha256": "13e79f4e3fb6399149dc1484c4d4f6750f61bf5fe2f6517070040ec375961968",
       "description": "Power BI model: councils with their characteristics (deprivation, rurality, density, island flag)."
     },
     "model_dim_year.csv": {
       "rows": 20,
       "columns": 14,
-      "sha256": "ad94b211cbf3046d5fb1d3634f6d2fc34ec4ae2b6d10477cef8695d4994c8f01",
+      "sha256": "6f39ed73ae1d05a510c04dbb41bc4134a2fea5bc6b5482345e26b09523c090d9",
       "description": "Power BI model: years 2011-2030 with definition periods, break markers and like-for-like flags."
     },
     "model_fact_waste.csv": {
-      "rows": 448,
+      "rows": 480,
       "columns": 10,
-      "sha256": "3621199bbb4dad51d480fdfb6efe571c7c0baa67e603f5573c29e8fb3beb7c3e",
-      "description": "Power BI model: observed tonnes and population by council and year (448 rows)."
+      "sha256": "5b6b73ea035c8d6d0c0d8da50dbfa7892a43300c0f797c4066edf48afd103084",
+      "description": "Power BI model: observed tonnes and population by council and year (480 rows)."
     },
     "model_fact_forecast.csv": {
-      "rows": 384,
+      "rows": 0,
       "columns": 14,
-      "sha256": "9e6298e95e1fa5f4dce818c53f2e1896c6866e7386525d9732c4fb30fb045222",
+      "sha256": "2ec0bcf05d7cfc662efd439bc73789cd381bfba11aae86ba84af16c758b8e58f",
       "description": "Power BI model: forecasts by council, year and scenario (empty until Forecasting delivers)."
     },
     "model_dim_scenario.csv": {
@@ -136,21 +136,21 @@
       "description": "Power BI model: the 60% benchmark, its year, source and status."
     },
     "measure_reference.csv": {
-      "rows": 462,
+      "rows": 495,
       "columns": 12,
-      "sha256": "6517ff8cc74cefc5311c38ad748e0d884baa788d9de2baeb77a26cc389beca39",
+      "sha256": "2d9bcdc306866449e18a8f158b4f5944d60a5798a6a4a328197f3d869a7ebe57",
       "description": "Expected values of the observed DAX measures for every council-year and Scotland, for checking the model."
     },
     "forecast_reference.csv": {
-      "rows": 64,
+      "rows": 0,
       "columns": 16,
-      "sha256": "10edb19e8a022cdb9a6a2cd22a306e41fffce118ca9a73433b9bac50cc211a27",
+      "sha256": "fc12b2e1544b0ab0ad9d4407288112f2a95f7b0e8ed057f8cc93ba01fad7840d",
       "description": "Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded)."
     },
     "scotland_check.csv": {
-      "rows": 14,
+      "rows": 15,
       "columns": 15,
-      "sha256": "28e1987bd89de6b754ff165e24c2e1ca11f2425e9cc726d3e2540c1ced3c34bb",
+      "sha256": "d34077fd127a523fa4157379211a24e58b8e3a28329f2b7a35d2c0c4a431f4f2",
       "description": "Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06)."
     },
     "data_dictionary.csv": {
@@ -160,15 +160,15 @@
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
-      "rows": 38,
+      "rows": 41,
       "columns": 6,
-      "sha256": "0462d4f90cc1893a81b1d5c0b264adb57031ede12ceeddcb2fed73183956d1b6",
+      "sha256": "f0b7127967834139836b7ed2b611564227139e5619012ca934065097997a6557",
       "description": "Results of every validation rule in the build these files came from."
     },
     "exceptions.csv": {
-      "rows": 149,
+      "rows": 205,
       "columns": 9,
-      "sha256": "6113cdc6e6e2d5521a44d7b5fc47051001070b2fb9adc3484aea189e02ec0b18",
+      "sha256": "3150e5b1fca32ab4fea1290a165b9a5017a411799ff9d72d53b6348f43304942",
       "description": "Logged issues (tonnage imbalances, cross-source differences), not corrected in the data."
     }
   }

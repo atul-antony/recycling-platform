@@ -4,7 +4,7 @@
 
 series:
   first_year: 2011
-  last_observed_year: 2024      # change to 2025 if the group extends the series
+  last_observed_year: 2025      # extended to 2025 with the SEPA release of 27 Oct 2026
   last_forecast_year: 2030
 
 sources:
@@ -46,6 +46,13 @@ sources:
     parser: P5
     expected_rows: 32
     sha256: d82ef7058c25c3a2f5ecad3ae650c9fc6004656599bd0d341bd3153c763a8437
+
+  sepa_2025_tables:
+    path: SEPA/2025-household-data-tables.xlsx
+    release_id: SEPA_2026
+    parser: P16
+    expected_rows: 32
+    sha256: 599c32963ebb169ad9cbc848b40c326eaf849bc4d38d4247899d7795948f9f94
 
   nrs_time_series:
     path: NRS population time series/mid-year-population-estimates-time-series-data.xlsx
@@ -131,7 +138,8 @@ sources:
     path: SEPA/hh-recycle-rate.xlsx
     release_id: SEPA_2025
     parser: P14
-    expected_rows: 14             # Scotland rate 2011-2024 as charted in the 2024 release
+    expected_rows: 14             # Scotland rate 2011-2024 as charted in the 2024 release; since the 2025
+                                  # release these four chart files are only a cross-check (rule V23)
     sha256: d7c27b8b22269757a56e63e9bd06c126faa502efa1baa2bb91ff96905873c297
 
   # Scotland tonnes from the same 2024-release charts, for the method-invariant

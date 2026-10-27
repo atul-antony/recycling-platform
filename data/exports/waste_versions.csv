@@ -130,6 +130,14 @@ S12000005,2024,SEPA_2025,current,n/a,other_diversion_pct,32.3,4,summary-table,8.
 S12000005,2024,SEPA_2025,current,n/a,other_diversion_t,7482.0,4,summary-table,8.0
 S12000005,2024,SEPA_2025,current,n/a,recycled_pct,57.2,4,summary-table,8.0
 S12000005,2024,SEPA_2025,current,n/a,recycled_t,13274.0,4,summary-table,8.0
+S12000005,2024,SEPA_2026,restated,n/a,recycled_pct,57.22990856152,6,Table 1A,9.0
+S12000005,2025,SEPA_2026,current,n/a,generated_t,24859.11,6,Table 1A,9.0
+S12000005,2025,SEPA_2026,current,n/a,landfilled_pct,2.02541442553655,6,Table 1A,9.0
+S12000005,2025,SEPA_2026,current,n/a,landfilled_t,503.5,6,Table 1A,9.0
+S12000005,2025,SEPA_2026,current,n/a,other_diversion_pct,41.4656035553968,6,Table 1A,9.0
+S12000005,2025,SEPA_2026,current,n/a,other_diversion_t,10307.98,6,Table 1A,9.0
+S12000005,2025,SEPA_2026,current,n/a,recycled_pct,56.5089820190667,6,Table 1A,9.0
+S12000005,2025,SEPA_2026,current,n/a,recycled_t,14047.63,6,Table 1A,9.0
 S12000006,2011,SEPA_SGOV,original,n/a,generated_t,81620.1,1,,
 S12000006,2011,SEPA_SGOV,original,n/a,landfilled_pct,42.7,1,,
 S12000006,2011,SEPA_SGOV,original,n/a,landfilled_t,34886.3,1,,
@@ -261,6 +269,14 @@ S12000006,2024,SEPA_2025,current,n/a,other_diversion_pct,49.2,4,summary-table,9.
 S12000006,2024,SEPA_2025,current,n/a,other_diversion_t,32346.0,4,summary-table,9.0
 S12000006,2024,SEPA_2025,current,n/a,recycled_pct,43.2,4,summary-table,9.0
 S12000006,2024,SEPA_2025,current,n/a,recycled_t,28366.0,4,summary-table,9.0
+S12000006,2024,SEPA_2026,restated,n/a,recycled_pct,43.1633462013095,6,Table 1A,10.0
+S12000006,2025,SEPA_2026,current,n/a,generated_t,67015.72,6,Table 1A,10.0
+S12000006,2025,SEPA_2026,current,n/a,landfilled_pct,8.22796502074439,6,Table 1A,10.0
+S12000006,2025,SEPA_2026,current,n/a,landfilled_t,5514.03,6,Table 1A,10.0
+S12000006,2025,SEPA_2026,current,n/a,other_diversion_pct,49.3126687290683,6,Table 1A,10.0
+S12000006,2025,SEPA_2026,current,n/a,other_diversion_t,33047.24,6,Table 1A,10.0
+S12000006,2025,SEPA_2026,current,n/a,recycled_pct,42.4593811720593,6,Table 1A,10.0
+S12000006,2025,SEPA_2026,current,n/a,recycled_t,28454.46,6,Table 1A,10.0
 S12000008,2011,SEPA_SGOV,original,n/a,generated_t,61087.2,1,,
 S12000008,2011,SEPA_SGOV,original,n/a,landfilled_pct,53.2,1,,
 S12000008,2011,SEPA_SGOV,original,n/a,landfilled_t,32510.1,1,,
@@ -392,6 +408,14 @@ S12000008,2024,SEPA_2025,current,n/a,other_diversion_pct,47.4,4,summary-table,11
 S12000008,2024,SEPA_2025,current,n/a,other_diversion_t,25161.0,4,summary-table,11.0
 S12000008,2024,SEPA_2025,current,n/a,recycled_pct,49.2,4,summary-table,11.0
 S12000008,2024,SEPA_2025,current,n/a,recycled_t,26099.0,4,summary-table,11.0
+S12000008,2024,SEPA_2026,restated,n/a,recycled_pct,49.1961697234736,6,Table 1A,12.0
+S12000008,2025,SEPA_2026,current,n/a,generated_t,52295.4,6,Table 1A,12.0
+S12000008,2025,SEPA_2026,current,n/a,landfilled_pct,0.0,6,Table 1A,12.0
+S12000008,2025,SEPA_2026,current,n/a,landfilled_t,0.0,6,Table 1A,12.0
+S12000008,2025,SEPA_2026,current,n/a,other_diversion_pct,51.2631894965905,6,Table 1A,12.0
+S12000008,2025,SEPA_2026,current,n/a,other_diversion_t,26808.29,6,Table 1A,12.0
+S12000008,2025,SEPA_2026,current,n/a,recycled_pct,48.7370017248171,6,Table 1A,12.0
+S12000008,2025,SEPA_2026,current,n/a,recycled_t,25487.21,6,Table 1A,12.0
 S12000010,2011,SEPA_SGOV,original,n/a,generated_t,53163.5,1,,
 S12000010,2011,SEPA_SGOV,original,n/a,landfilled_pct,52.0,1,,
 S12000010,2011,SEPA_SGOV,original,n/a,landfilled_t,27643.7,1,,
@@ -523,6 +547,14 @@ S12000010,2024,SEPA_2025,current,n/a,other_diversion_pct,41.2,4,summary-table,13
 S12000010,2024,SEPA_2025,current,n/a,other_diversion_t,20109.0,4,summary-table,13.0
 S12000010,2024,SEPA_2025,current,n/a,recycled_pct,55.3,4,summary-table,13.0
 S12000010,2024,SEPA_2025,current,n/a,recycled_t,26959.0,4,summary-table,13.0
+S12000010,2024,SEPA_2026,restated,n/a,recycled_pct,55.2647929991765,6,Table 1A,14.0
+S12000010,2025,SEPA_2026,current,n/a,generated_t,48432.23,6,Table 1A,14.0
+S12000010,2025,SEPA_2026,current,n/a,landfilled_pct,2.83375347366826,6,Table 1A,14.0
+S12000010,2025,SEPA_2026,current,n/a,landfilled_t,1372.45,6,Table 1A,14.0
+S12000010,2025,SEPA_2026,current,n/a,other_diversion_pct,42.9136135172797,6,Table 1A,14.0
+S12000010,2025,SEPA_2026,current,n/a,other_diversion_t,20784.02,6,Table 1A,14.0
+S12000010,2025,SEPA_2026,current,n/a,recycled_pct,54.2526536564597,6,Table 1A,14.0
+S12000010,2025,SEPA_2026,current,n/a,recycled_t,26275.77,6,Table 1A,14.0
 S12000011,2011,SEPA_SGOV,original,n/a,generated_t,45191.4,1,,
 S12000011,2011,SEPA_SGOV,original,n/a,landfilled_pct,45.9,1,,
 S12000011,2011,SEPA_SGOV,original,n/a,landfilled_t,20743.7,1,,
@@ -654,6 +686,14 @@ S12000011,2024,SEPA_2025,current,n/a,other_diversion_pct,37.9,4,summary-table,14
 S12000011,2024,SEPA_2025,current,n/a,other_diversion_t,15965.0,4,summary-table,14.0
 S12000011,2024,SEPA_2025,current,n/a,recycled_pct,50.9,4,summary-table,14.0
 S12000011,2024,SEPA_2025,current,n/a,recycled_t,21433.0,4,summary-table,14.0
+S12000011,2024,SEPA_2026,restated,n/a,recycled_pct,50.9291228116866,6,Table 1A,15.0
+S12000011,2025,SEPA_2026,current,n/a,generated_t,41307.9,6,Table 1A,15.0
+S12000011,2025,SEPA_2026,current,n/a,landfilled_pct,1.35860210758717,6,Table 1A,15.0
+S12000011,2025,SEPA_2026,current,n/a,landfilled_t,561.21,6,Table 1A,15.0
+S12000011,2025,SEPA_2026,current,n/a,other_diversion_pct,45.3345001803529,6,Table 1A,15.0
+S12000011,2025,SEPA_2026,current,n/a,other_diversion_t,18726.73,6,Table 1A,15.0
+S12000011,2025,SEPA_2026,current,n/a,recycled_pct,53.3069219205043,6,Table 1A,15.0
+S12000011,2025,SEPA_2026,current,n/a,recycled_t,22019.97,6,Table 1A,15.0
 S12000013,2011,SEPA_SGOV,original,n/a,generated_t,16509.3,1,,
 S12000013,2011,SEPA_SGOV,original,n/a,landfilled_pct,73.4,1,,
 S12000013,2011,SEPA_SGOV,original,n/a,landfilled_t,12117.6,1,,
@@ -785,6 +825,14 @@ S12000013,2024,SEPA_2025,current,n/a,other_diversion_pct,1.4,4,summary-table,22.
 S12000013,2024,SEPA_2025,current,n/a,other_diversion_t,192.0,4,summary-table,22.0
 S12000013,2024,SEPA_2025,current,n/a,recycled_pct,40.3,4,summary-table,22.0
 S12000013,2024,SEPA_2025,current,n/a,recycled_t,5443.0,4,summary-table,22.0
+S12000013,2024,SEPA_2026,restated,n/a,recycled_pct,40.3098398592984,6,Table 1A,23.0
+S12000013,2025,SEPA_2026,current,n/a,generated_t,13573.57,6,Table 1A,23.0
+S12000013,2025,SEPA_2026,current,n/a,landfilled_pct,62.9017274011185,6,Table 1A,23.0
+S12000013,2025,SEPA_2026,current,n/a,landfilled_t,8538.01,6,Table 1A,23.0
+S12000013,2025,SEPA_2026,current,n/a,other_diversion_pct,1.7276221362545,6,Table 1A,23.0
+S12000013,2025,SEPA_2026,current,n/a,other_diversion_t,234.5,6,Table 1A,23.0
+S12000013,2025,SEPA_2026,current,n/a,recycled_pct,35.3707978077985,6,Table 1A,23.0
+S12000013,2025,SEPA_2026,current,n/a,recycled_t,4801.08,6,Table 1A,23.0
 S12000014,2011,SEPA_SGOV,original,n/a,generated_t,78177.1,1,,
 S12000014,2011,SEPA_SGOV,original,n/a,landfilled_pct,47.3,1,,
 S12000014,2011,SEPA_SGOV,original,n/a,landfilled_t,36969.4,1,,
@@ -916,6 +964,14 @@ S12000014,2024,SEPA_2025,current,n/a,other_diversion_pct,41.0,4,summary-table,15
 S12000014,2024,SEPA_2025,current,n/a,other_diversion_t,25588.0,4,summary-table,15.0
 S12000014,2024,SEPA_2025,current,n/a,recycled_pct,51.5,4,summary-table,15.0
 S12000014,2024,SEPA_2025,current,n/a,recycled_t,32185.0,4,summary-table,15.0
+S12000014,2024,SEPA_2026,restated,n/a,recycled_pct,51.525020739488,6,Table 1A,16.0
+S12000014,2025,SEPA_2026,current,n/a,generated_t,64651.07,6,Table 1A,16.0
+S12000014,2025,SEPA_2026,current,n/a,landfilled_pct,0.0204482307872089,6,Table 1A,16.0
+S12000014,2025,SEPA_2026,current,n/a,landfilled_t,13.22,6,Table 1A,16.0
+S12000014,2025,SEPA_2026,current,n/a,other_diversion_pct,49.1080194032365,6,Table 1A,16.0
+S12000014,2025,SEPA_2026,current,n/a,other_diversion_t,31748.86,6,Table 1A,16.0
+S12000014,2025,SEPA_2026,current,n/a,recycled_pct,50.8715323659763,6,Table 1A,16.0
+S12000014,2025,SEPA_2026,current,n/a,recycled_t,32888.99,6,Table 1A,16.0
 S12000017,2011,SEPA_SGOV,original,n/a,generated_t,125454.5,1,,
 S12000017,2011,SEPA_SGOV,original,n/a,landfilled_pct,54.9,1,,
 S12000017,2011,SEPA_SGOV,original,n/a,landfilled_t,68856.5,1,,
@@ -1047,6 +1103,14 @@ S12000017,2024,SEPA_2025,current,n/a,other_diversion_pct,39.6,4,summary-table,18
 S12000017,2024,SEPA_2025,current,n/a,other_diversion_t,44528.0,4,summary-table,18.0
 S12000017,2024,SEPA_2025,current,n/a,recycled_pct,42.5,4,summary-table,18.0
 S12000017,2024,SEPA_2025,current,n/a,recycled_t,47769.0,4,summary-table,18.0
+S12000017,2024,SEPA_2026,restated,n/a,recycled_pct,42.4820563881233,6,Table 1A,19.0
+S12000017,2025,SEPA_2026,current,n/a,generated_t,107248.9,6,Table 1A,19.0
+S12000017,2025,SEPA_2026,current,n/a,landfilled_pct,11.5905524438945,6,Table 1A,19.0
+S12000017,2025,SEPA_2026,current,n/a,landfilled_t,12430.74,6,Table 1A,19.0
+S12000017,2025,SEPA_2026,current,n/a,other_diversion_pct,42.5756348083757,6,Table 1A,19.0
+S12000017,2025,SEPA_2026,current,n/a,other_diversion_t,45661.9,6,Table 1A,19.0
+S12000017,2025,SEPA_2026,current,n/a,recycled_pct,45.8339619334091,6,Table 1A,19.0
+S12000017,2025,SEPA_2026,current,n/a,recycled_t,49156.42,6,Table 1A,19.0
 S12000018,2011,SEPA_SGOV,original,n/a,generated_t,33937.6,1,,
 S12000018,2011,SEPA_SGOV,original,n/a,landfilled_pct,58.8,1,,
 S12000018,2011,SEPA_SGOV,original,n/a,landfilled_t,19946.2,1,,
@@ -1178,6 +1242,14 @@ S12000018,2024,SEPA_2025,current,n/a,other_diversion_pct,38.1,4,summary-table,19
 S12000018,2024,SEPA_2025,current,n/a,other_diversion_t,10026.0,4,summary-table,19.0
 S12000018,2024,SEPA_2025,current,n/a,recycled_pct,50.3,4,summary-table,19.0
 S12000018,2024,SEPA_2025,current,n/a,recycled_t,13220.0,4,summary-table,19.0
+S12000018,2024,SEPA_2026,restated,n/a,recycled_pct,50.2839093680963,6,Table 1A,20.0
+S12000018,2025,SEPA_2026,current,n/a,generated_t,26653.72,6,Table 1A,20.0
+S12000018,2025,SEPA_2026,current,n/a,landfilled_pct,9.30920712005679,6,Table 1A,20.0
+S12000018,2025,SEPA_2026,current,n/a,landfilled_t,2481.25,6,Table 1A,20.0
+S12000018,2025,SEPA_2026,current,n/a,other_diversion_pct,37.5756179625208,6,Table 1A,20.0
+S12000018,2025,SEPA_2026,current,n/a,other_diversion_t,10015.3,6,Table 1A,20.0
+S12000018,2025,SEPA_2026,current,n/a,recycled_pct,53.117426010328,6,Table 1A,20.0
+S12000018,2025,SEPA_2026,current,n/a,recycled_t,14157.77,6,Table 1A,20.0
 S12000019,2011,SEPA_SGOV,original,n/a,generated_t,43849.4,1,,
 S12000019,2011,SEPA_SGOV,original,n/a,landfilled_pct,52.8,1,,
 S12000019,2011,SEPA_SGOV,original,n/a,landfilled_t,23162.6,1,,
@@ -1309,6 +1381,14 @@ S12000019,2024,SEPA_2025,current,n/a,other_diversion_pct,36.3,4,summary-table,20
 S12000019,2024,SEPA_2025,current,n/a,other_diversion_t,15433.0,4,summary-table,20.0
 S12000019,2024,SEPA_2025,current,n/a,recycled_pct,48.1,4,summary-table,20.0
 S12000019,2024,SEPA_2025,current,n/a,recycled_t,20426.0,4,summary-table,20.0
+S12000019,2024,SEPA_2026,restated,n/a,recycled_pct,48.0882185027668,6,Table 1A,21.0
+S12000019,2025,SEPA_2026,current,n/a,generated_t,42398.06,6,Table 1A,21.0
+S12000019,2025,SEPA_2026,current,n/a,landfilled_pct,16.0442482509813,6,Table 1A,21.0
+S12000019,2025,SEPA_2026,current,n/a,landfilled_t,6802.45,6,Table 1A,21.0
+S12000019,2025,SEPA_2026,current,n/a,other_diversion_pct,38.0104419872041,6,Table 1A,21.0
+S12000019,2025,SEPA_2026,current,n/a,other_diversion_t,16115.69,6,Table 1A,21.0
+S12000019,2025,SEPA_2026,current,n/a,recycled_pct,45.9452625898449,6,Table 1A,21.0
+S12000019,2025,SEPA_2026,current,n/a,recycled_t,19479.9,6,Table 1A,21.0
 S12000020,2011,SEPA_SGOV,original,n/a,generated_t,52334.2,1,,
 S12000020,2011,SEPA_SGOV,original,n/a,landfilled_pct,55.4,1,,
 S12000020,2011,SEPA_SGOV,original,n/a,landfilled_t,28996.3,1,,
@@ -1440,6 +1520,14 @@ S12000020,2024,SEPA_2025,current,n/a,other_diversion_pct,31.4,4,summary-table,21
 S12000020,2024,SEPA_2025,current,n/a,other_diversion_t,12890.0,4,summary-table,21.0
 S12000020,2024,SEPA_2025,current,n/a,recycled_pct,56.7,4,summary-table,21.0
 S12000020,2024,SEPA_2025,current,n/a,recycled_t,23294.0,4,summary-table,21.0
+S12000020,2024,SEPA_2026,restated,n/a,recycled_pct,56.7256350974022,6,Table 1A,22.0
+S12000020,2025,SEPA_2026,current,n/a,generated_t,44889.97,6,Table 1A,22.0
+S12000020,2025,SEPA_2026,current,n/a,landfilled_pct,1.17565237847118,6,Table 1A,22.0
+S12000020,2025,SEPA_2026,current,n/a,landfilled_t,527.75,6,Table 1A,22.0
+S12000020,2025,SEPA_2026,current,n/a,other_diversion_pct,48.0149574615443,6,Table 1A,22.0
+S12000020,2025,SEPA_2026,current,n/a,other_diversion_t,21553.9,6,Table 1A,22.0
+S12000020,2025,SEPA_2026,current,n/a,recycled_pct,50.8103257810152,6,Table 1A,22.0
+S12000020,2025,SEPA_2026,current,n/a,recycled_t,22808.74,6,Table 1A,22.0
 S12000021,2011,SEPA_SGOV,original,n/a,generated_t,68311.6,1,,
 S12000021,2011,SEPA_SGOV,original,n/a,landfilled_pct,48.2,1,,
 S12000021,2011,SEPA_SGOV,original,n/a,landfilled_t,32911.5,1,,
@@ -1571,6 +1659,14 @@ S12000021,2024,SEPA_2025,current,n/a,other_diversion_pct,45.8,4,summary-table,23
 S12000021,2024,SEPA_2025,current,n/a,other_diversion_t,27461.0,4,summary-table,23.0
 S12000021,2024,SEPA_2025,current,n/a,recycled_pct,53.0,4,summary-table,23.0
 S12000021,2024,SEPA_2025,current,n/a,recycled_t,31806.0,4,summary-table,23.0
+S12000021,2024,SEPA_2026,restated,n/a,recycled_pct,53.0140035348858,6,Table 1A,24.0
+S12000021,2025,SEPA_2026,current,n/a,generated_t,58606.4,6,Table 1A,24.0
+S12000021,2025,SEPA_2026,current,n/a,landfilled_pct,0.710792677932786,6,Table 1A,24.0
+S12000021,2025,SEPA_2026,current,n/a,landfilled_t,416.57,6,Table 1A,24.0
+S12000021,2025,SEPA_2026,current,n/a,other_diversion_pct,46.506268939911,6,Table 1A,24.0
+S12000021,2025,SEPA_2026,current,n/a,other_diversion_t,27255.65,6,Table 1A,24.0
+S12000021,2025,SEPA_2026,current,n/a,recycled_pct,52.9476302929373,6,Table 1A,24.0
+S12000021,2025,SEPA_2026,current,n/a,recycled_t,31030.7,6,Table 1A,24.0
 S12000023,2011,SEPA_SGOV,original,n/a,generated_t,10254.7,1,,
 S12000023,2011,SEPA_SGOV,original,n/a,landfilled_pct,27.4,1,,
 S12000023,2011,SEPA_SGOV,original,n/a,landfilled_t,2813.1,1,,
@@ -1702,6 +1798,14 @@ S12000023,2024,SEPA_2025,current,n/a,other_diversion_pct,49.6,4,summary-table,25
 S12000023,2024,SEPA_2025,current,n/a,other_diversion_t,4725.0,4,summary-table,25.0
 S12000023,2024,SEPA_2025,current,n/a,recycled_pct,21.1,4,summary-table,25.0
 S12000023,2024,SEPA_2025,current,n/a,recycled_t,2005.0,4,summary-table,25.0
+S12000023,2024,SEPA_2026,restated,n/a,recycled_pct,21.0555333272424,6,Table 1A,26.0
+S12000023,2025,SEPA_2026,current,n/a,generated_t,11655.2,6,Table 1A,26.0
+S12000023,2025,SEPA_2026,current,n/a,landfilled_pct,31.5647093142975,6,Table 1A,26.0
+S12000023,2025,SEPA_2026,current,n/a,landfilled_t,3678.93,6,Table 1A,26.0
+S12000023,2025,SEPA_2026,current,n/a,other_diversion_pct,43.9922952845082,6,Table 1A,26.0
+S12000023,2025,SEPA_2026,current,n/a,other_diversion_t,5127.39,6,Table 1A,26.0
+S12000023,2025,SEPA_2026,current,n/a,recycled_pct,18.1754924840415,6,Table 1A,26.0
+S12000023,2025,SEPA_2026,current,n/a,recycled_t,2118.39,6,Table 1A,26.0
 S12000026,2011,SEPA_SGOV,original,n/a,generated_t,53821.5,1,,
 S12000026,2011,SEPA_SGOV,original,n/a,landfilled_pct,53.3,1,,
 S12000026,2011,SEPA_SGOV,original,n/a,landfilled_t,28688.2,1,,
@@ -1833,6 +1937,14 @@ S12000026,2024,SEPA_2025,current,n/a,other_diversion_pct,44.1,4,summary-table,28
 S12000026,2024,SEPA_2025,current,n/a,other_diversion_t,22586.0,4,summary-table,28.0
 S12000026,2024,SEPA_2025,current,n/a,recycled_pct,53.2,4,summary-table,28.0
 S12000026,2024,SEPA_2025,current,n/a,recycled_t,27211.0,4,summary-table,28.0
+S12000026,2024,SEPA_2026,restated,n/a,recycled_pct,53.1764624495965,6,Table 1A,29.0
+S12000026,2025,SEPA_2026,current,n/a,generated_t,51142.39,6,Table 1A,29.0
+S12000026,2025,SEPA_2026,current,n/a,landfilled_pct,15.3496541714222,6,Table 1A,29.0
+S12000026,2025,SEPA_2026,current,n/a,landfilled_t,7850.18,6,Table 1A,29.0
+S12000026,2025,SEPA_2026,current,n/a,other_diversion_pct,40.0198739245467,6,Table 1A,29.0
+S12000026,2025,SEPA_2026,current,n/a,other_diversion_t,20467.12,6,Table 1A,29.0
+S12000026,2025,SEPA_2026,current,n/a,recycled_pct,44.6305110105335,6,Table 1A,29.0
+S12000026,2025,SEPA_2026,current,n/a,recycled_t,22825.11,6,Table 1A,29.0
 S12000027,2011,SEPA_SGOV,original,n/a,generated_t,11792.0,1,,
 S12000027,2011,SEPA_SGOV,original,n/a,landfilled_pct,3.8,1,,
 S12000027,2011,SEPA_SGOV,original,n/a,landfilled_t,450.4,1,,
@@ -1964,6 +2076,14 @@ S12000027,2024,SEPA_2025,current,n/a,other_diversion_pct,55.9,4,summary-table,29
 S12000027,2024,SEPA_2025,current,n/a,other_diversion_t,5061.0,4,summary-table,29.0
 S12000027,2024,SEPA_2025,current,n/a,recycled_pct,20.5,4,summary-table,29.0
 S12000027,2024,SEPA_2025,current,n/a,recycled_t,1861.0,4,summary-table,29.0
+S12000027,2024,SEPA_2026,restated,n/a,recycled_pct,20.542957852985,6,Table 1A,30.0
+S12000027,2025,SEPA_2026,current,n/a,generated_t,9356.95,6,Table 1A,30.0
+S12000027,2025,SEPA_2026,current,n/a,landfilled_pct,24.2367438107503,6,Table 1A,30.0
+S12000027,2025,SEPA_2026,current,n/a,landfilled_t,2267.82,6,Table 1A,30.0
+S12000027,2025,SEPA_2026,current,n/a,other_diversion_pct,56.1481038158802,6,Table 1A,30.0
+S12000027,2025,SEPA_2026,current,n/a,other_diversion_t,5253.75,6,Table 1A,30.0
+S12000027,2025,SEPA_2026,current,n/a,recycled_pct,19.6151523733695,6,Table 1A,30.0
+S12000027,2025,SEPA_2026,current,n/a,recycled_t,1835.38,6,Table 1A,30.0
 S12000028,2011,SEPA_SGOV,original,n/a,generated_t,58481.2,1,,
 S12000028,2011,SEPA_SGOV,original,n/a,landfilled_pct,51.8,1,,
 S12000028,2011,SEPA_SGOV,original,n/a,landfilled_t,30279.5,1,,
@@ -2095,6 +2215,14 @@ S12000028,2024,SEPA_2025,current,n/a,other_diversion_pct,45.1,4,summary-table,30
 S12000028,2024,SEPA_2025,current,n/a,other_diversion_t,23174.0,4,summary-table,30.0
 S12000028,2024,SEPA_2025,current,n/a,recycled_pct,53.3,4,summary-table,30.0
 S12000028,2024,SEPA_2025,current,n/a,recycled_t,27433.0,4,summary-table,30.0
+S12000028,2024,SEPA_2026,restated,n/a,recycled_pct,53.3323846062024,6,Table 1A,31.0
+S12000028,2025,SEPA_2026,current,n/a,generated_t,51559.4,6,Table 1A,31.0
+S12000028,2025,SEPA_2026,current,n/a,landfilled_pct,0.087219789213994,6,Table 1A,31.0
+S12000028,2025,SEPA_2026,current,n/a,landfilled_t,44.97,6,Table 1A,31.0
+S12000028,2025,SEPA_2026,current,n/a,other_diversion_pct,44.8342882190251,6,Table 1A,31.0
+S12000028,2025,SEPA_2026,current,n/a,other_diversion_t,23116.29,6,Table 1A,31.0
+S12000028,2025,SEPA_2026,current,n/a,recycled_pct,55.0785113868664,6,Table 1A,31.0
+S12000028,2025,SEPA_2026,current,n/a,recycled_t,28398.15,6,Table 1A,31.0
 S12000029,2011,SEPA_SGOV,original,n/a,generated_t,163213.8,1,,
 S12000029,2011,SEPA_SGOV,original,n/a,landfilled_pct,64.7,1,,
 S12000029,2011,SEPA_SGOV,original,n/a,landfilled_t,105640.4,1,,
@@ -2226,6 +2354,14 @@ S12000029,2024,SEPA_2025,current,n/a,other_diversion_pct,45.9,4,summary-table,31
 S12000029,2024,SEPA_2025,current,n/a,other_diversion_t,66844.0,4,summary-table,31.0
 S12000029,2024,SEPA_2025,current,n/a,recycled_pct,40.7,4,summary-table,31.0
 S12000029,2024,SEPA_2025,current,n/a,recycled_t,59338.0,4,summary-table,31.0
+S12000029,2024,SEPA_2026,restated,n/a,recycled_pct,40.7240086383768,6,Table 1A,32.0
+S12000029,2025,SEPA_2026,current,n/a,generated_t,142775.8,6,Table 1A,32.0
+S12000029,2025,SEPA_2026,current,n/a,landfilled_pct,1.52939083514153,6,Table 1A,32.0
+S12000029,2025,SEPA_2026,current,n/a,landfilled_t,2183.6,6,Table 1A,32.0
+S12000029,2025,SEPA_2026,current,n/a,other_diversion_pct,56.3805140647084,6,Table 1A,32.0
+S12000029,2025,SEPA_2026,current,n/a,other_diversion_t,80497.73,6,Table 1A,32.0
+S12000029,2025,SEPA_2026,current,n/a,recycled_pct,42.0904523035416,6,Table 1A,32.0
+S12000029,2025,SEPA_2026,current,n/a,recycled_t,60094.98,6,Table 1A,32.0
 S12000030,2011,SEPA_SGOV,original,n/a,generated_t,44023.8,1,,
 S12000030,2011,SEPA_SGOV,original,n/a,landfilled_pct,46.5,1,,
 S12000030,2011,SEPA_SGOV,original,n/a,landfilled_t,20484.0,1,,
@@ -2357,6 +2493,14 @@ S12000030,2024,SEPA_2025,current,n/a,other_diversion_pct,36.6,4,summary-table,32
 S12000030,2024,SEPA_2025,current,n/a,other_diversion_t,14258.0,4,summary-table,32.0
 S12000030,2024,SEPA_2025,current,n/a,recycled_pct,53.2,4,summary-table,32.0
 S12000030,2024,SEPA_2025,current,n/a,recycled_t,20731.0,4,summary-table,32.0
+S12000030,2024,SEPA_2026,restated,n/a,recycled_pct,53.1677420380712,6,Table 1A,33.0
+S12000030,2025,SEPA_2026,current,n/a,generated_t,38520.87,6,Table 1A,33.0
+S12000030,2025,SEPA_2026,current,n/a,landfilled_pct,7.83162477898345,6,Table 1A,33.0
+S12000030,2025,SEPA_2026,current,n/a,landfilled_t,3016.81,6,Table 1A,33.0
+S12000030,2025,SEPA_2026,current,n/a,other_diversion_pct,39.5895004448238,6,Table 1A,33.0
+S12000030,2025,SEPA_2026,current,n/a,other_diversion_t,15250.22,6,Table 1A,33.0
+S12000030,2025,SEPA_2026,current,n/a,recycled_pct,52.6113247182631,6,Table 1A,33.0
+S12000030,2025,SEPA_2026,current,n/a,recycled_t,20266.34,6,Table 1A,33.0
 S12000033,2011,SEPA_SGOV,original,n/a,generated_t,97183.8,1,,
 S12000033,2011,SEPA_SGOV,original,n/a,landfilled_pct,64.3,1,,
 S12000033,2011,SEPA_SGOV,original,n/a,landfilled_t,62521.9,1,,
@@ -2488,6 +2632,14 @@ S12000033,2024,SEPA_2025,current,n/a,other_diversion_pct,52.1,4,summary-table,3.
 S12000033,2024,SEPA_2025,current,n/a,other_diversion_t,46546.0,4,summary-table,3.0
 S12000033,2024,SEPA_2025,current,n/a,recycled_pct,43.1,4,summary-table,3.0
 S12000033,2024,SEPA_2025,current,n/a,recycled_t,38475.0,4,summary-table,3.0
+S12000033,2024,SEPA_2026,restated,n/a,recycled_pct,43.0691698299495,6,Table 1A,4.0
+S12000033,2025,SEPA_2026,current,n/a,generated_t,88462.43,6,Table 1A,4.0
+S12000033,2025,SEPA_2026,current,n/a,landfilled_pct,9.22744265559967,6,Table 1A,4.0
+S12000033,2025,SEPA_2026,current,n/a,landfilled_t,8162.82,6,Table 1A,4.0
+S12000033,2025,SEPA_2026,current,n/a,other_diversion_pct,50.1628883583686,6,Table 1A,4.0
+S12000033,2025,SEPA_2026,current,n/a,other_diversion_t,44375.31,6,Table 1A,4.0
+S12000033,2025,SEPA_2026,current,n/a,recycled_pct,40.6096689860317,6,Table 1A,4.0
+S12000033,2025,SEPA_2026,current,n/a,recycled_t,35924.3,6,Table 1A,4.0
 S12000034,2011,SEPA_SGOV,original,n/a,generated_t,148052.5,1,,
 S12000034,2011,SEPA_SGOV,original,n/a,landfilled_pct,66.4,1,,
 S12000034,2011,SEPA_SGOV,original,n/a,landfilled_t,98318.0,1,,
@@ -2619,6 +2771,14 @@ S12000034,2024,SEPA_2025,current,n/a,other_diversion_pct,48.9,4,summary-table,4.
 S12000034,2024,SEPA_2025,current,n/a,other_diversion_t,54048.0,4,summary-table,4.0
 S12000034,2024,SEPA_2025,current,n/a,recycled_pct,44.7,4,summary-table,4.0
 S12000034,2024,SEPA_2025,current,n/a,recycled_t,49441.0,4,summary-table,4.0
+S12000034,2024,SEPA_2026,restated,n/a,recycled_pct,44.7462792578046,6,Table 1A,5.0
+S12000034,2025,SEPA_2026,current,n/a,generated_t,109430.27,6,Table 1A,5.0
+S12000034,2025,SEPA_2026,current,n/a,landfilled_pct,10.8823454424448,6,Table 1A,5.0
+S12000034,2025,SEPA_2026,current,n/a,landfilled_t,11908.58,6,Table 1A,5.0
+S12000034,2025,SEPA_2026,current,n/a,other_diversion_pct,44.3742302746763,6,Table 1A,5.0
+S12000034,2025,SEPA_2026,current,n/a,other_diversion_t,48558.84,6,Table 1A,5.0
+S12000034,2025,SEPA_2026,current,n/a,recycled_pct,44.743451697597,6,Table 1A,5.0
+S12000034,2025,SEPA_2026,current,n/a,recycled_t,48962.88,6,Table 1A,5.0
 S12000035,2011,SEPA_SGOV,original,n/a,generated_t,46301.0,1,,
 S12000035,2011,SEPA_SGOV,original,n/a,landfilled_pct,56.4,1,,
 S12000035,2011,SEPA_SGOV,original,n/a,landfilled_t,26126.0,1,,
@@ -2750,6 +2910,14 @@ S12000035,2024,SEPA_2025,current,n/a,other_diversion_pct,24.8,4,summary-table,6.
 S12000035,2024,SEPA_2025,current,n/a,other_diversion_t,12350.0,4,summary-table,6.0
 S12000035,2024,SEPA_2025,current,n/a,recycled_pct,42.5,4,summary-table,6.0
 S12000035,2024,SEPA_2025,current,n/a,recycled_t,21137.0,4,summary-table,6.0
+S12000035,2024,SEPA_2026,restated,n/a,recycled_pct,42.4724309769722,6,Table 1A,7.0
+S12000035,2025,SEPA_2026,current,n/a,generated_t,50108.0,6,Table 1A,7.0
+S12000035,2025,SEPA_2026,current,n/a,landfilled_pct,37.4914384928554,6,Table 1A,7.0
+S12000035,2025,SEPA_2026,current,n/a,landfilled_t,18786.21,6,Table 1A,7.0
+S12000035,2025,SEPA_2026,current,n/a,other_diversion_pct,19.9421649237647,6,Table 1A,7.0
+S12000035,2025,SEPA_2026,current,n/a,other_diversion_t,9992.62,6,Table 1A,7.0
+S12000035,2025,SEPA_2026,current,n/a,recycled_pct,42.566416540273,6,Table 1A,7.0
+S12000035,2025,SEPA_2026,current,n/a,recycled_t,21329.18,6,Table 1A,7.0
 S12000036,2011,SEPA_SGOV,original,n/a,generated_t,189697.2,1,,
 S12000036,2011,SEPA_SGOV,original,n/a,landfilled_pct,68.8,1,,
 S12000036,2011,SEPA_SGOV,original,n/a,landfilled_t,130590.3,1,,
@@ -2881,6 +3049,14 @@ S12000036,2024,SEPA_2025,current,n/a,other_diversion_pct,60.6,4,summary-table,7.
 S12000036,2024,SEPA_2025,current,n/a,other_diversion_t,119926.0,4,summary-table,7.0
 S12000036,2024,SEPA_2025,current,n/a,recycled_pct,37.5,4,summary-table,7.0
 S12000036,2024,SEPA_2025,current,n/a,recycled_t,74217.0,4,summary-table,7.0
+S12000036,2024,SEPA_2026,restated,n/a,recycled_pct,37.472890659401,6,Table 1A,8.0
+S12000036,2025,SEPA_2026,current,n/a,generated_t,200070.34,6,Table 1A,8.0
+S12000036,2025,SEPA_2026,current,n/a,landfilled_pct,3.29600079651986,6,Table 1A,8.0
+S12000036,2025,SEPA_2026,current,n/a,landfilled_t,6594.32,6,Table 1A,8.0
+S12000036,2025,SEPA_2026,current,n/a,other_diversion_pct,60.8858264548358,6,Table 1A,8.0
+S12000036,2025,SEPA_2026,current,n/a,other_diversion_t,121814.48,6,Table 1A,8.0
+S12000036,2025,SEPA_2026,current,n/a,recycled_pct,35.8186775710982,6,Table 1A,8.0
+S12000036,2025,SEPA_2026,current,n/a,recycled_t,71662.55,6,Table 1A,8.0
 S12000038,2011,SEPA_SGOV,original,n/a,generated_t,82571.0,1,,
 S12000038,2011,SEPA_SGOV,original,n/a,landfilled_pct,54.8,1,,
 S12000038,2011,SEPA_SGOV,original,n/a,landfilled_t,45230.0,1,,
@@ -3012,6 +3188,14 @@ S12000038,2024,SEPA_2025,current,n/a,other_diversion_pct,54.6,4,summary-table,27
 S12000038,2024,SEPA_2025,current,n/a,other_diversion_t,40354.0,4,summary-table,27.0
 S12000038,2024,SEPA_2025,current,n/a,recycled_pct,42.8,4,summary-table,27.0
 S12000038,2024,SEPA_2025,current,n/a,recycled_t,31659.0,4,summary-table,27.0
+S12000038,2024,SEPA_2026,restated,n/a,recycled_pct,42.8237596473824,6,Table 1A,28.0
+S12000038,2025,SEPA_2026,current,n/a,generated_t,77039.64,6,Table 1A,28.0
+S12000038,2025,SEPA_2026,current,n/a,landfilled_pct,3.05730919822574,6,Table 1A,28.0
+S12000038,2025,SEPA_2026,current,n/a,landfilled_t,2355.34,6,Table 1A,28.0
+S12000038,2025,SEPA_2026,current,n/a,other_diversion_pct,54.2740075109385,6,Table 1A,28.0
+S12000038,2025,SEPA_2026,current,n/a,other_diversion_t,41812.5,6,Table 1A,28.0
+S12000038,2025,SEPA_2026,current,n/a,recycled_pct,42.6687222318277,6,Table 1A,28.0
+S12000038,2025,SEPA_2026,current,n/a,recycled_t,32871.83,6,Table 1A,28.0
 S12000039,2011,SEPA_SGOV,original,n/a,generated_t,41168.5,1,,
 S12000039,2011,SEPA_SGOV,original,n/a,landfilled_pct,55.0,1,,
 S12000039,2011,SEPA_SGOV,original,n/a,landfilled_t,22633.9,1,,
@@ -3143,6 +3327,14 @@ S12000039,2024,SEPA_2025,current,n/a,other_diversion_pct,17.3,4,summary-table,33
 S12000039,2024,SEPA_2025,current,n/a,other_diversion_t,5650.0,4,summary-table,33.0
 S12000039,2024,SEPA_2025,current,n/a,recycled_pct,38.2,4,summary-table,33.0
 S12000039,2024,SEPA_2025,current,n/a,recycled_t,12457.0,4,summary-table,33.0
+S12000039,2024,SEPA_2026,restated,n/a,recycled_pct,38.1845529661459,6,Table 1A,34.0
+S12000039,2025,SEPA_2026,current,n/a,generated_t,42047.35,6,Table 1A,34.0
+S12000039,2025,SEPA_2026,current,n/a,landfilled_pct,10.587159476162,6,Table 1A,34.0
+S12000039,2025,SEPA_2026,current,n/a,landfilled_t,4451.62,6,Table 1A,34.0
+S12000039,2025,SEPA_2026,current,n/a,other_diversion_pct,49.4584557647509,6,Table 1A,34.0
+S12000039,2025,SEPA_2026,current,n/a,other_diversion_t,20795.97,6,Table 1A,34.0
+S12000039,2025,SEPA_2026,current,n/a,recycled_pct,39.9543609763754,6,Table 1A,34.0
+S12000039,2025,SEPA_2026,current,n/a,recycled_t,16799.75,6,Table 1A,34.0
 S12000040,2011,SEPA_SGOV,original,n/a,generated_t,74975.6,1,,
 S12000040,2011,SEPA_SGOV,original,n/a,landfilled_pct,56.2,1,,
 S12000040,2011,SEPA_SGOV,original,n/a,landfilled_t,42143.2,1,,
@@ -3274,6 +3466,14 @@ S12000040,2024,SEPA_2025,current,n/a,other_diversion_pct,43.0,4,summary-table,34
 S12000040,2024,SEPA_2025,current,n/a,other_diversion_t,30855.0,4,summary-table,34.0
 S12000040,2024,SEPA_2025,current,n/a,recycled_pct,49.3,4,summary-table,34.0
 S12000040,2024,SEPA_2025,current,n/a,recycled_t,35363.0,4,summary-table,34.0
+S12000040,2024,SEPA_2026,restated,n/a,recycled_pct,49.3041607586766,6,Table 1A,35.0
+S12000040,2025,SEPA_2026,current,n/a,generated_t,71749.52,6,Table 1A,35.0
+S12000040,2025,SEPA_2026,current,n/a,landfilled_pct,21.3609652022759,6,Table 1A,35.0
+S12000040,2025,SEPA_2026,current,n/a,landfilled_t,15326.39,6,Table 1A,35.0
+S12000040,2025,SEPA_2026,current,n/a,other_diversion_pct,36.5249272747748,6,Table 1A,35.0
+S12000040,2025,SEPA_2026,current,n/a,other_diversion_t,26206.46,6,Table 1A,35.0
+S12000040,2025,SEPA_2026,current,n/a,recycled_pct,42.1161284423923,6,Table 1A,35.0
+S12000040,2025,SEPA_2026,current,n/a,recycled_t,30218.12,6,Table 1A,35.0
 S12000041,2011,SEPA_SGOV,original,n/a,generated_t,62199.8,1,,
 S12000041,2011,SEPA_SGOV,original,n/a,landfilled_pct,36.5,1,,
 S12000041,2011,SEPA_SGOV,original,n/a,landfilled_t,22724.9,1,,
@@ -3405,6 +3605,14 @@ S12000041,2024,SEPA_2025,current,n/a,other_diversion_pct,45.9,4,summary-table,5.
 S12000041,2024,SEPA_2025,current,n/a,other_diversion_t,22625.0,4,summary-table,5.0
 S12000041,2024,SEPA_2025,current,n/a,recycled_pct,53.3,4,summary-table,5.0
 S12000041,2024,SEPA_2025,current,n/a,recycled_t,26259.0,4,summary-table,5.0
+S12000041,2024,SEPA_2026,restated,n/a,recycled_pct,53.3101773183118,6,Table 1A,6.0
+S12000041,2025,SEPA_2026,current,n/a,generated_t,48307.5,6,Table 1A,6.0
+S12000041,2025,SEPA_2026,current,n/a,landfilled_pct,0.794410805775501,6,Table 1A,6.0
+S12000041,2025,SEPA_2026,current,n/a,landfilled_t,383.76,6,Table 1A,6.0
+S12000041,2025,SEPA_2026,current,n/a,other_diversion_pct,48.7643533612793,6,Table 1A,6.0
+S12000041,2025,SEPA_2026,current,n/a,other_diversion_t,23556.84,6,Table 1A,6.0
+S12000041,2025,SEPA_2026,current,n/a,recycled_pct,50.4411944315065,6,Table 1A,6.0
+S12000041,2025,SEPA_2026,current,n/a,recycled_t,24366.88,6,Table 1A,6.0
 S12000042,2011,SEPA_SGOV,original,n/a,generated_t,68367.6,1,,
 S12000042,2011,SEPA_SGOV,original,n/a,landfilled_pct,11.6,1,,
 S12000042,2011,SEPA_SGOV,original,n/a,landfilled_t,7963.6,1,,
@@ -3536,6 +3744,14 @@ S12000042,2024,SEPA_2025,current,n/a,other_diversion_pct,63.9,4,summary-table,10
 S12000042,2024,SEPA_2025,current,n/a,other_diversion_t,40261.0,4,summary-table,10.0
 S12000042,2024,SEPA_2025,current,n/a,recycled_pct,35.1,4,summary-table,10.0
 S12000042,2024,SEPA_2025,current,n/a,recycled_t,22116.0,4,summary-table,10.0
+S12000042,2024,SEPA_2026,restated,n/a,recycled_pct,35.0959154316056,6,Table 1A,11.0
+S12000042,2025,SEPA_2026,current,n/a,generated_t,63539.77,6,Table 1A,11.0
+S12000042,2025,SEPA_2026,current,n/a,landfilled_pct,1.11001346086081,6,Table 1A,11.0
+S12000042,2025,SEPA_2026,current,n/a,landfilled_t,705.3,6,Table 1A,11.0
+S12000042,2025,SEPA_2026,current,n/a,other_diversion_pct,64.8136120102418,6,Table 1A,11.0
+S12000042,2025,SEPA_2026,current,n/a,other_diversion_t,41182.42,6,Table 1A,11.0
+S12000042,2025,SEPA_2026,current,n/a,recycled_pct,34.0763745288974,6,Table 1A,11.0
+S12000042,2025,SEPA_2026,current,n/a,recycled_t,21652.05,6,Table 1A,11.0
 S12000045,2011,SEPA_SGOV,original,n/a,generated_t,58998.3,1,,
 S12000045,2011,SEPA_SGOV,original,n/a,landfilled_pct,62.3,1,,
 S12000045,2011,SEPA_SGOV,original,n/a,landfilled_t,36731.2,1,,
@@ -3667,6 +3883,14 @@ S12000045,2024,SEPA_2025,current,n/a,other_diversion_pct,45.3,4,summary-table,12
 S12000045,2024,SEPA_2025,current,n/a,other_diversion_t,23452.0,4,summary-table,12.0
 S12000045,2024,SEPA_2025,current,n/a,recycled_pct,54.3,4,summary-table,12.0
 S12000045,2024,SEPA_2025,current,n/a,recycled_t,28097.0,4,summary-table,12.0
+S12000045,2024,SEPA_2026,restated,n/a,recycled_pct,54.2903599791316,6,Table 1A,13.0
+S12000045,2025,SEPA_2026,current,n/a,generated_t,50706.0,6,Table 1A,13.0
+S12000045,2025,SEPA_2026,current,n/a,landfilled_pct,0.297006271447166,6,Table 1A,13.0
+S12000045,2025,SEPA_2026,current,n/a,landfilled_t,150.6,6,Table 1A,13.0
+S12000045,2025,SEPA_2026,current,n/a,other_diversion_pct,47.6918116199266,6,Table 1A,13.0
+S12000045,2025,SEPA_2026,current,n/a,other_diversion_t,24182.61,6,Table 1A,13.0
+S12000045,2025,SEPA_2026,current,n/a,recycled_pct,52.0111821086262,6,Table 1A,13.0
+S12000045,2025,SEPA_2026,current,n/a,recycled_t,26372.79,6,Table 1A,13.0
 S12000047,2011,SEPA_SGOV,original,n/a,generated_t,214552.2,1,,
 S12000047,2011,SEPA_SGOV,original,n/a,landfilled_pct,46.0,1,,
 S12000047,2011,SEPA_SGOV,original,n/a,landfilled_t,98593.2,1,,
@@ -3798,6 +4022,14 @@ S12000047,2024,SEPA_2025,current,n/a,other_diversion_pct,31.9,4,summary-table,16
 S12000047,2024,SEPA_2025,current,n/a,other_diversion_t,54165.0,4,summary-table,16.0
 S12000047,2024,SEPA_2025,current,n/a,recycled_pct,44.5,4,summary-table,16.0
 S12000047,2024,SEPA_2025,current,n/a,recycled_t,75751.0,4,summary-table,16.0
+S12000047,2024,SEPA_2026,restated,n/a,recycled_pct,44.5470332018617,6,Table 1A,17.0
+S12000047,2025,SEPA_2026,current,n/a,generated_t,160585.06,6,Table 1A,17.0
+S12000047,2025,SEPA_2026,current,n/a,landfilled_pct,18.6265148202454,6,Table 1A,17.0
+S12000047,2025,SEPA_2026,current,n/a,landfilled_t,29911.4,6,Table 1A,17.0
+S12000047,2025,SEPA_2026,current,n/a,other_diversion_pct,38.2777326857181,6,Table 1A,17.0
+S12000047,2025,SEPA_2026,current,n/a,other_diversion_t,61468.32,6,Table 1A,17.0
+S12000047,2025,SEPA_2026,current,n/a,recycled_pct,43.0957524940365,6,Table 1A,17.0
+S12000047,2025,SEPA_2026,current,n/a,recycled_t,69205.34,6,Table 1A,17.0
 S12000048,2011,SEPA_SGOV,original,n/a,generated_t,79918.2,1,,
 S12000048,2011,SEPA_SGOV,original,n/a,landfilled_pct,47.6,1,,
 S12000048,2011,SEPA_SGOV,original,n/a,landfilled_t,38034.1,1,,
@@ -3929,6 +4161,14 @@ S12000048,2024,SEPA_2025,current,n/a,other_diversion_pct,43.1,4,summary-table,26
 S12000048,2024,SEPA_2025,current,n/a,other_diversion_t,30924.0,4,summary-table,26.0
 S12000048,2024,SEPA_2025,current,n/a,recycled_pct,50.9,4,summary-table,26.0
 S12000048,2024,SEPA_2025,current,n/a,recycled_t,36569.0,4,summary-table,26.0
+S12000048,2024,SEPA_2026,restated,n/a,recycled_pct,50.929755706112,6,Table 1A,27.0
+S12000048,2025,SEPA_2026,current,n/a,generated_t,73177.72,6,Table 1A,27.0
+S12000048,2025,SEPA_2026,current,n/a,landfilled_pct,16.3579023779369,6,Table 1A,27.0
+S12000048,2025,SEPA_2026,current,n/a,landfilled_t,11970.34,6,Table 1A,27.0
+S12000048,2025,SEPA_2026,current,n/a,other_diversion_pct,34.9121973190747,6,Table 1A,27.0
+S12000048,2025,SEPA_2026,current,n/a,other_diversion_t,25547.95,6,Table 1A,27.0
+S12000048,2025,SEPA_2026,current,n/a,recycled_pct,48.7666327947905,6,Table 1A,27.0
+S12000048,2025,SEPA_2026,current,n/a,recycled_t,35686.31,6,Table 1A,27.0
 S12000049,2011,SEPA_SGOV,original,n/a,generated_t,250708.7,1,,
 S12000049,2011,SEPA_SGOV,original,n/a,landfilled_pct,73.3,1,,
 S12000049,2011,SEPA_SGOV,original,n/a,landfilled_t,183691.2,1,,
@@ -4060,6 +4300,14 @@ S12000049,2024,SEPA_2025,current,n/a,other_diversion_pct,51.4,4,summary-table,17
 S12000049,2024,SEPA_2025,current,n/a,other_diversion_t,120874.0,4,summary-table,17.0
 S12000049,2024,SEPA_2025,current,n/a,recycled_pct,30.6,4,summary-table,17.0
 S12000049,2024,SEPA_2025,current,n/a,recycled_t,71906.0,4,summary-table,17.0
+S12000049,2024,SEPA_2026,restated,n/a,recycled_pct,30.5847917771226,6,Table 1A,18.0
+S12000049,2025,SEPA_2026,current,n/a,generated_t,229215.11,6,Table 1A,18.0
+S12000049,2025,SEPA_2026,current,n/a,landfilled_pct,16.4526108248274,6,Table 1A,18.0
+S12000049,2025,SEPA_2026,current,n/a,landfilled_t,37711.87,6,Table 1A,18.0
+S12000049,2025,SEPA_2026,current,n/a,other_diversion_pct,57.5668549948561,6,Table 1A,18.0
+S12000049,2025,SEPA_2026,current,n/a,other_diversion_t,131951.93,6,Table 1A,18.0
+S12000049,2025,SEPA_2026,current,n/a,recycled_pct,25.9806650617405,6,Table 1A,18.0
+S12000049,2025,SEPA_2026,current,n/a,recycled_t,59551.61,6,Table 1A,18.0
 S12000050,2011,SEPA_SGOV,original,n/a,generated_t,160246.0,1,,
 S12000050,2011,SEPA_SGOV,original,n/a,landfilled_pct,60.6,1,,
 S12000050,2011,SEPA_SGOV,original,n/a,landfilled_t,97069.9,1,,
@@ -4191,6 +4439,14 @@ S12000050,2024,SEPA_2025,current,n/a,other_diversion_pct,39.5,4,summary-table,24
 S12000050,2024,SEPA_2025,current,n/a,other_diversion_t,59805.0,4,summary-table,24.0
 S12000050,2024,SEPA_2025,current,n/a,recycled_pct,47.9,4,summary-table,24.0
 S12000050,2024,SEPA_2025,current,n/a,recycled_t,72401.0,4,summary-table,24.0
+S12000050,2024,SEPA_2026,restated,n/a,recycled_pct,47.858136604725,6,Table 1A,25.0
+S12000050,2025,SEPA_2026,current,n/a,generated_t,152242.8,6,Table 1A,25.0
+S12000050,2025,SEPA_2026,current,n/a,landfilled_pct,14.1576350408689,6,Table 1A,25.0
+S12000050,2025,SEPA_2026,current,n/a,landfilled_t,21553.98,6,Table 1A,25.0
+S12000050,2025,SEPA_2026,current,n/a,other_diversion_pct,39.8388823642235,6,Table 1A,25.0
+S12000050,2025,SEPA_2026,current,n/a,other_diversion_t,60651.83,6,Table 1A,25.0
+S12000050,2025,SEPA_2026,current,n/a,recycled_pct,46.0034825949076,6,Table 1A,25.0
+S12000050,2025,SEPA_2026,current,n/a,recycled_t,70036.99,6,Table 1A,25.0
 S92000003,2021,SEPA_2023,original,n/a,carbon_tco2e,5901520.0,2,Table 16,38.0
 S92000003,2021,SEPA_2023,original,n/a,generated_t,2483304.0,2,Table 16,38.0
 S92000003,2021,SEPA_2023,original,n/a,landfilled_pct,26.7197652804489,2,Table 16,38.0
@@ -4236,3 +4492,10 @@ S92000003,2023,SEPA_2025,revised,n/a,other_diversion_pct,38.7,3,2023-hh-revision
 S92000003,2023,SEPA_2025,revised,n/a,other_diversion_t,892246.0,3,2023-hh-revisions,3.0
 S92000003,2023,SEPA_2025,revised,n/a,recycled_pct,43.5,3,2023-hh-revisions,3.0
 S92000003,2023,SEPA_2025,revised,n/a,recycled_t,1003240.0,3,2023-hh-revisions,3.0
+S92000003,2025,SEPA_2026,current,n/a,generated_t,2313624.17,6,Table 1A,36.0
+S92000003,2025,SEPA_2026,current,n/a,landfilled_pct,9.86227681049857,6,Table 1A,36.0
+S92000003,2025,SEPA_2026,current,n/a,landfilled_t,228176.02,6,Table 1A,36.0
+S92000003,2025,SEPA_2026,current,n/a,other_diversion_pct,47.2881747254568,6,Table 1A,36.0
+S92000003,2025,SEPA_2026,current,n/a,other_diversion_t,1094070.64,6,Table 1A,36.0
+S92000003,2025,SEPA_2026,current,n/a,recycled_pct,42.8240499406609,6,Table 1A,36.0
+S92000003,2025,SEPA_2026,current,n/a,recycled_t,990787.57,6,Table 1A,36.0

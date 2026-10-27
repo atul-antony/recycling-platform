@@ -16,9 +16,9 @@ needs_data = pytest.mark.skipif(
     reason="needs DB_URL and RAW_DIR")
 
 COUNCILS = {f"S12{n:06d}" for n in range(1, 33)}
-YEARS = set(range(2025, 2031))
+YEARS = set(range(2026, 2031))
 SCENARIOS = {"current_trend", "policy_change"}
-RELEASES = {"SEPA_2025"}
+RELEASES = {"SEPA_2026"}
 BENCHMARK = (60.0, 2030)
 
 
@@ -29,14 +29,14 @@ def synthetic_forecast(councils=COUNCILS, scenarios=SCENARIOS) -> pd.DataFrame:
     for c in sorted(councils):
         for s in sorted(scenarios):
             for y in sorted(YEARS):
-                p = 45.0 + (2.0 if s == "policy_change" else 0.0) + (y - 2025) * 0.5
+                p = 45.0 + (2.0 if s == "policy_change" else 0.0) + (y - 2026) * 0.5
                 rows.append({"council_code": c, "year": y, "scenario_code": s, "point_pct": p,
                              "lower80_pct": p - 3, "upper80_pct": p + 3, "lower95_pct": p - 5,
                              "upper95_pct": p + 5,
                              "prob_reach_benchmark": 0.1 if y == 2030 else None,
                              "status": "at_risk" if y == 2030 else None,
                              "borderline": False if y == 2030 else None,
-                             "model": "TEST_ONLY", "run_date": "2026-11-09", "input_release": "SEPA_2025"})
+                             "model": "TEST_ONLY", "run_date": "2026-11-09", "input_release": "SEPA_2026"})
     return pd.DataFrame(rows)
 
 
@@ -53,7 +53,7 @@ def test_valid_forecast_passes():
 
 @pytest.mark.parametrize("breakit, words", [
     (lambda d: d.assign(lower80_pct=d.point_pct + 1), "intervals"),
-    (lambda d: d.assign(year=d.year.replace(2025, 2024)), "outside the forecast years"),
+    (lambda d: d.assign(year=d.year.replace(2026, 2025)), "outside the forecast years"),
     (lambda d: pd.concat([d, d.head(1)]), "duplicating"),
     (lambda d: d.assign(scenario_code=d.scenario_code.replace("policy_change", "optimistic")), "scenario"),
     (lambda d: d.assign(council_code=d.council_code.replace("S12000001", "S12999999")), "unknown council"),
@@ -115,15 +115,19 @@ def test_model_shape(built):
                       "SELECT 'waste', COUNT(*) FROM bi.fact_waste UNION ALL "
                       "SELECT 'scenario', COUNT(*) FROM bi.dim_scenario UNION ALL "
                       "SELECT 'benchmark', COUNT(*) FROM bi.dim_benchmark"))
-    assert n == {"council": 32, "year": 20, "waste": 448, "scenario": 2, "benchmark": 1}
+    assert n == {"council": 32, "year": 20, "waste": 480, "scenario": 2, "benchmark": 1}
 
 
 @needs_data
 def test_model_rules(built):
     r = {rule: (passed, detail) for rule, passed, detail in q(
         built, "SELECT rule_id, passed, detail FROM audit.validation_result WHERE rule_id LIKE 'M%'")}
-    for rule in ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"]:
+    for rule in ["M01", "M02", "M03", "M05", "M06", "M07", "M08"]:
         assert r[rule][0], (rule, r[rule][1])
+    # M04: the delivered forecast file was fitted to data to 2024 and has 2025 rows.
+    # Until Forecasting re-delivers for 2026-2030 it is refused, and that is the only
+    # acceptable reason for M04 not to pass.
+    assert r["M04"][0] or "outside the forecast years" in r["M04"][1], r["M04"][1]
 
 
 @needs_data
@@ -133,7 +137,7 @@ def test_scotland_check_explains_the_metals_method(built):
     recycled; recycled + other diversion and generated tonnes still match."""
     rows = q(built, "SELECT year, iba_metals_recycled, rate_diff_pp, diverted_diff_pp, method_effect_pp, "
                     "rebuilt_generated_t, sepa_generated_t FROM bi.v_scotland_check ORDER BY year")
-    assert [r.year for r in rows] == list(range(2011, 2025))
+    assert [r.year for r in rows] == list(range(2011, 2026))
     for r in rows:
         assert r.iba_metals_recycled == (r.year >= 2021)
         if r.year <= 2020:
@@ -173,7 +177,7 @@ def test_measure_reference_matches_independent_calculation(built):
     allr["yoy"] = allr.rate - allr.prev
     allr["gap"] = 60 - allr.rate
     m = allr.merge(ref, on=["council_code", "year"], validate="one_to_one")
-    assert len(m) == 448 + 14
+    assert len(m) == 480 + 15
     for mine, theirs in [("rate", "rate_pct"), ("prev", "rate_prev_pct"), ("yoy", "yoy_change_pp"),
                          ("gap", "gap_to_benchmark_pp")]:
         d = (m[mine] - m[theirs].astype(float)).abs()
@@ -192,18 +196,23 @@ def test_forecast_loads_end_to_end(built, tmp_path, monkeypatch):
     monkeypatch.setattr(build_model, "forecast_path", lambda: path)
     try:
         assert build.run(built) == 0
-        assert q(built, "SELECT COUNT(*) FROM bi.fact_forecast")[0][0] == 32 * 6 * 2
+        assert q(built, "SELECT COUNT(*) FROM bi.fact_forecast")[0][0] == 32 * 5 * 2
         assert q(built, "SELECT COUNT(*) FROM bi.v_forecast_reference")[0][0] == 32 * 2
         gap = q(built, "SELECT MIN(gap_to_benchmark_pp), MAX(gap_to_benchmark_pp) FROM bi.v_forecast_reference "
                        "WHERE scenario_code = 'current_trend'")[0]
-        assert float(gap[0]) == float(gap[1]) == pytest.approx(60 - 47.5)
+        assert float(gap[0]) == float(gap[1]) == pytest.approx(60 - 47.0)
         assert q(built, "SELECT passed FROM audit.validation_result WHERE rule_id = 'M04' "
                         "AND run_id = (SELECT MAX(run_id) FROM audit.load_run)")[0][0]
     finally:
         monkeypatch.undo()
         assert build.run(built) == 0          # back to the delivered forecast file, or none
     real = build_model.forecast_path()
-    expected = len(pd.read_csv(real)) if real.exists() else 0
+    expected = 0
+    if real.exists():
+        df = pd.read_csv(real)
+        df.columns = [c.strip().lower() for c in df.columns]
+        # a file fitted to data to 2024 has 2025 rows and is refused (M04) until re-delivered
+        expected = len(df) if set(df["year"]) <= YEARS else 0
     assert q(built, "SELECT COUNT(*) FROM bi.fact_forecast")[0][0] == expected
 
 
@@ -217,5 +226,5 @@ def test_forecast_headers_ignore_case_and_spaces(tmp_path, monkeypatch):
     monkeypatch.setattr(build_model, "forecast_path", lambda: path)
     fc = build_model.load_forecast(COUNCILS, YEARS, SCENARIOS, RELEASES, BENCHMARK)
     assert fc.result.passed, fc.result.detail
-    assert len(fc.frame) == 32 * 6 * 2
+    assert len(fc.frame) == 32 * 5 * 2
     assert list(fc.frame.columns) == build_model.FORECAST_COLUMNS

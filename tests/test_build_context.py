@@ -30,7 +30,7 @@ def test_panel_complete(built):
     row = q(built, "SELECT COUNT(*), COUNT(population), COUNT(simd_q1_share), COUNT(ur1_large_urban), "
                    "COUNT(ur6_remote_rural), COUNT(density_per_km2), COUNT(seam_delta_pp) "
                    "FROM dw.v_council_year_panel")[0]
-    assert row == (448,) * 7
+    assert row == (480,) * 7
 
 
 @needs_data

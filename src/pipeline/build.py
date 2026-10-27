@@ -69,6 +69,14 @@ def table_checksum(conn, table: str, keys: list[str]) -> tuple[int, str]:
     return n, h.hexdigest()
 
 
+def _v15_2025(fact, pop, name_map, src):
+    """V15 for 2025: Table 1B of the 2025 release against our tonnes / NRS mid-2025 population."""
+    pp = build_sepa.sepa.parse_2025_per_person(config.raw_dir() / src["sepa_2025_tables"]["path"])
+    pp["council_code"] = pp.council_name.map(name_map)
+    return validate.v15_per_person(fact, pop, pp[pp.council_code != build_sepa.SCOTLAND], year=2025,
+                                   release="SEPA_2026")
+
+
 def run(eng: Engine) -> int:
     # 1. raw files (V01) -----------------------------------------------------
     checks = checksums.check_sources()
@@ -125,7 +133,8 @@ def run(eng: Engine) -> int:
                 validate.v09_scotland(b.versions),
                 *validate.v10_restated(b.versions),
                 validate.v11_positional(b.versions),
-                validate.v_t15_matches_t1(b.versions, b.staging["stg.sepa_revision"])]
+                validate.v_t15_matches_t1(b.versions, b.staging["stg.sepa_revision"]),
+                validate.v22_no_2024_revision(b.versions)]
 
     # 5. context sources: stage, curate, validate -----------------------------
     c = build_context.stage(file_ids, name_map)
@@ -150,12 +159,14 @@ def run(eng: Engine) -> int:
                                        c.staging["stg.urc2020_dz"], councils),
                 validate.v14_deprivation(cur["dw.fact_deprivation"], c.staging["stg.simd_dz"], councils),
                 validate.v15_per_person(b.fact, cur["dw.fact_population"], c.staging["stg.sepa_per_person"]),
+                _v15_2025(b.fact, cur["dw.fact_population"], name_map, src["sources"]),
                 validate.v16_land_area(cur["dw.fact_land_area"]),
                 validate.v17_lgbf_recycling(cur["dw.fact_lgbf_waste"], b.fact),
                 validate.v18_lgbf_coverage(cur["dw.fact_lgbf_waste"], councils)]
 
     # 5b. reporting model inputs: SEPA national series, forecast table (M04)
     national = build_model.stage_national(file_ids)
+    results.append(validate.v23_national(national, build_model.national_charts()))
     with eng.begin() as conn:
         _insert(conn, "stg.sepa_national", national)
         scenarios = set(conn.execute(text("SELECT scenario_code FROM dw.ref_scenario")).scalars())

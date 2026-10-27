@@ -30,9 +30,9 @@ def test_no_stop_rule_failed(built):
 
 
 @needs_data
-def test_448_council_years(built):
+def test_480_council_years(built):
     assert q(built, "SELECT COUNT(*), COUNT(DISTINCT council_code), MIN(year), MAX(year) "
-                    "FROM dw.fact_household_waste")[0] == (448, 32, 2011, 2024)
+                    "FROM dw.fact_household_waste")[0] == (480, 32, 2011, 2025)
 
 
 @needs_data
@@ -44,6 +44,7 @@ def test_release_per_year(built):
     assert rows[2022] == "SEPA_2023/first_published"
     assert rows[2023] == "SEPA_2025/revised"
     assert rows[2024] == "SEPA_2025/current"
+    assert rows[2025] == "SEPA_2026/current"
 
 
 @needs_data

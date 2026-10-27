@@ -8,7 +8,7 @@
 --       same numbers in SQL so the DAX can be checked cell by cell.
 --
 -- Grain
---   bi.fact_waste     one council x one observed year (448 rows, 2011-2024)
+--   bi.fact_waste     one council x one observed year (480 rows, 2011-2025)
 --   bi.fact_forecast  one council x one forecast year x one scenario
 --   bi.dim_council    one row per council (32); council characteristics are
 --                     dated snapshots held as attributes, not yearly facts
@@ -139,7 +139,7 @@ CREATE VIEW bi.dim_year AS
 WITH breaks (year, break_type, break_note) AS (
     VALUES (2014, 'definition', 'From 2014 only PAS100/PAS110 compost counts as recycled; 2011-13 compost was partly modelled by SEPA'),
            (2021, 'method',     '2011-20 are the older statistics.gov.scot vintage on SEPA''s old method (metals from incinerator bottom ash counted as other diversion); from 2021 SEPA''s revised tables count them as recycled (see the seam estimate)'),
-           (2025, 'forecast',   'First forecast year: values from 2025 are model forecasts, not SEPA data')
+           (2026, 'forecast',   'First forecast year: values from 2026 are model forecasts, not SEPA data')
 ), rel AS (
     SELECT year, MIN(release_id) AS release_id, MIN(version_flag) AS version_flag
     FROM dw.fact_household_waste GROUP BY year

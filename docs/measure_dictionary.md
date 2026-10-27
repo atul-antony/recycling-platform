@@ -30,10 +30,10 @@ Every number on the dashboard comes from one of these measures. Rates are percen
 | Benchmark rate (%) | `0.0` | The project benchmark from dim_benchmark (60%). Blank if the table ever holds more than one benchmark and none is selected, so a gap is never computed against an unnamed target. | `v_measure_reference.benchmark_pct` |
 | Benchmark year | `0` | Year the benchmark is applied to (2030). | `bi.dim_benchmark.target_year` |
 | Benchmark caption | `text` | Label for visuals: the benchmark and whether Governance has confirmed it. Shows "proposed" until reference/benchmarks.csv records the confirmation. | `bi.dim_benchmark.label` |
-| Latest observed year | `0` | Last year with SEPA data (2024), whatever years are filtered. | `v_measure_reference.year (is_latest_year)` |
+| Latest observed year | `0` | Last year with SEPA data (2025), whatever years are filtered. | `v_measure_reference.year (is_latest_year)` |
 | Recycling rate, latest year (%) | `0.0` | Recycling rate in the latest observed year, whatever years are filtered. | `v_measure_reference.rate_pct (is_latest_year)` |
 | Gap to benchmark (pp) | `+0.0;-0.0;0.0` | Benchmark minus the recycling rate in the filtered years; positive = short of the benchmark. | `v_measure_reference.gap_to_benchmark_pp` |
-| Gap to benchmark, latest year (pp) | `+0.0;-0.0;0.0` | The "current gap": benchmark minus the latest observed rate (2024), whatever years are filtered. Positive = short of the benchmark. | `v_measure_reference.gap_to_benchmark_pp (is_latest_year)` |
+| Gap to benchmark, latest year (pp) | `+0.0;-0.0;0.0` | The "current gap": benchmark minus the latest observed rate (2025), whatever years are filtered. Positive = short of the benchmark. | `v_measure_reference.gap_to_benchmark_pp (is_latest_year)` |
 | Councils at or above benchmark, latest year | `0` | How many of the councils in the selection had a latest-year rate at or above the benchmark. | `count of v_measure_reference rows with is_latest_year and gap_to_benchmark_pp <= 0` |
 | Rank, latest year | `0` | Council's position among all 32 by latest-year recycling rate (1 = highest; ties share a rank, as SQL RANK). Blank unless one council is selected. | `RANK() OVER (ORDER BY rate_pct DESC) on v_measure_reference latest-year council rows` |
 

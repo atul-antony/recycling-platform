@@ -152,7 +152,7 @@ measures:
   - name: Latest observed year
     folder: 3 Benchmark
     format: "0"
-    description: Last year with SEPA data (2024), whatever years are filtered.
+    description: Last year with SEPA data (2025), whatever years are filtered.
     sql: v_measure_reference.year (is_latest_year)
     dax: CALCULATE ( MAX ( dim_year[year] ), REMOVEFILTERS ( dim_year ), dim_year[is_observed] = TRUE () )
 
@@ -181,7 +181,7 @@ measures:
     folder: 3 Benchmark
     format: "+0.0;-0.0;0.0"
     description: >-
-      The "current gap": benchmark minus the latest observed rate (2024),
+      The "current gap": benchmark minus the latest observed rate (2025),
       whatever years are filtered. Positive = short of the benchmark.
     sql: v_measure_reference.gap_to_benchmark_pp (is_latest_year)
     dax: |-
@@ -430,7 +430,7 @@ measures:
     hidden: true
     description: >-
       [Recycling rate (%)] minus SEPA's published rate for one council-year. Within
-      0.05 pp wherever SEPA rounds to 1 dp; rule V07/M07 checks all 448.
+      0.05 pp wherever SEPA rounds to 1 dp; rule V07/M07 checks all 480.
     sql: v_measure_reference.rate_pct - bi.fact_waste.recycling_rate_pub
     dax: |-
       VAR p = [Published rate (%)]

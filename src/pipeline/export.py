@@ -21,7 +21,7 @@ EXPORT_DIR = config.REPO_ROOT / "data" / "exports"
 EXPORTS = {
     "council_year_panel.csv": (
         "SELECT * FROM dw.v_council_year_panel ORDER BY council_code, year",
-        "One row per council per year (2011-2024): SEPA waste series plus population, deprivation, "
+        "One row per council per year (2011-2025): SEPA waste series plus population, deprivation, "
         "rurality, density, LGBF costs and satisfaction. The main analysis table."),
     "waste_versions.csv": (
         "SELECT * FROM dw.waste_versions ORDER BY council_code, year, release_id, version, method, measure",
@@ -83,7 +83,7 @@ EXPORTS = {
         "Power BI model: years 2011-2030 with definition periods, break markers and like-for-like flags."),
     "model_fact_waste.csv": (
         "SELECT * FROM bi.fact_waste ORDER BY council_code, year",
-        "Power BI model: observed tonnes and population by council and year (448 rows)."),
+        "Power BI model: observed tonnes and population by council and year (480 rows)."),
     "model_fact_forecast.csv": (
         "SELECT * FROM bi.fact_forecast ORDER BY council_code, year, scenario_code",
         "Power BI model: forecasts by council, year and scenario (empty until Forecasting delivers)."),
@@ -140,7 +140,7 @@ def run(eng: Engine) -> dict:
 
 PANEL_COLUMNS = [
     ("council_code, council_name", "GSS code and name (32 councils)"),
-    ("year", "Calendar year 2011-2024"),
+    ("year", "Calendar year 2011-2025"),
     ("period_code", "SEPA definition period: P1 2011-13, P2 2014-21, P3 2022+"),
     ("compost_modelled", "true for 2011-13 (compost partly modelled by SEPA)"),
     ("version_flag, release_id", "Which SEPA release the year comes from; sgov_vintage = 2011-20 older vintage"),

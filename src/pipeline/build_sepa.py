@@ -8,6 +8,11 @@ release that holds it.
     2022       2022 data tables, Table 1   new method     first_published
     2023       2023 revisions file         revised        revised
     2024       2024 summary table          current        current
+    2025       2025 data tables, Table 1A  current        current
+
+The 2025 release (27 Oct 2026) holds only the 2025 tonnes; it restates each
+council's 2024 rate (no 2024 revision, checked by V22) but not the 2024 tonnes,
+so 2024 stays with the 2024 summary table. SEPA dropped the carbon metric in 2025.
 
 Every value from every release is also kept, in long form, in waste_versions.
 """
@@ -61,16 +66,20 @@ def stage(name_map: dict[str, str], file_ids: dict[str, int]) -> SepaBuild:
     s24, s24_restated = sepa.parse_2024_summary(raw / src["sepa_2024_summary"]["path"],
                                                 src["sepa_2024_summary"].get("expected_rows", 32))
 
+    s25, s25_restated = sepa.parse_2025_tables(raw / src["sepa_2025_tables"]["path"],
+                                               src["sepa_2025_tables"].get("expected_rows", 32))
+
     ids = {"t1": file_ids["sepa_2022_tables"], "rev23": file_ids["sepa_2023_revisions"],
-           "s24": file_ids["sepa_2024_summary"]}
-    summary = pd.concat([t1.assign(src_file_id=ids["t1"]), s24.assign(src_file_id=ids["s24"])],
-                        ignore_index=True)
+           "s24": file_ids["sepa_2024_summary"], "s25": file_ids["sepa_2025_tables"]}
+    summary = pd.concat([t1.assign(src_file_id=ids["t1"]), s24.assign(src_file_id=ids["s24"]),
+                         s25.assign(src_file_id=ids["s25"])], ignore_index=True)
     revision = pd.concat([
         t1_restated.assign(src_file_id=ids["t1"]),
         t15.assign(src_file_id=ids["t1"]),
         t16.assign(src_file_id=ids["t1"]),
         rev23.assign(src_file_id=ids["rev23"]),
         s24_restated.assign(src_file_id=ids["s24"]),
+        s25_restated.assign(src_file_id=ids["s25"]),
     ], ignore_index=True)
     b.staging["stg.sepa_summary"] = _resolve(summary, name_map, "summary", b)
     b.staging["stg.sepa_revision"] = _resolve(revision, name_map, "revision", b)
@@ -78,7 +87,7 @@ def stage(name_map: dict[str, str], file_ids: dict[str, int]) -> SepaBuild:
 
 
 def assemble(b: SepaBuild, release_of: dict[int, str]) -> None:
-    """Build waste_versions, the 448-row fact and the seam estimate."""
+    """Build waste_versions, the council-year fact (32 x observed years) and the seam estimate."""
     series = config.sources()["series"]
     first, last = series["first_year"], series["last_observed_year"]
     summary = b.staging["stg.sepa_summary"]
@@ -96,7 +105,8 @@ def assemble(b: SepaBuild, release_of: dict[int, str]) -> None:
 
     sm = summary.melt(id_vars=["council_code", "data_year", "src_file_id", "src_sheet", "src_row"],
                       value_vars=sepa.MEASURES, var_name="measure", value_name="value")
-    sm["version"] = sm.data_year.map({2022: "first_published", 2024: "current"})
+    sm = sm[~((sm.measure == "carbon_tco2e") & sm.value.isna())]       # no carbon metric from 2025 (and none in 2022 file)
+    sm["version"] = sm.data_year.map({2022: "first_published", 2024: "current", 2025: "current"})
     sm["method"] = sm.data_year.map({2022: "new"}).fillna("n/a")
     sm["release_id"] = sm.src_file_id.map(release_of)
 
@@ -131,7 +141,8 @@ def assemble(b: SepaBuild, release_of: dict[int, str]) -> None:
     plan = [(2021, "SEPA_2023", "revised", "n/a", "revised"),
             (2022, "SEPA_2023", "first_published", "new", "first_published"),
             (2023, "SEPA_2025", "revised", "n/a", "revised"),
-            (2024, "SEPA_2025", "current", "n/a", "current")]
+            (2024, "SEPA_2025", "current", "n/a", "current"),
+            (2025, "SEPA_2026", "current", "n/a", "current")]
     for year, release, version, method, flag in plan:
         if first <= year <= last:
             pick.append(from_versions(year, release, version, method, flag))

@@ -21,15 +21,15 @@ dw.fact_household_waste:
   council_code: {unit: GSS code, definition: Council, source: all SEPA files, transformation: "names matched via dw.council_name_map; sgov file already has codes"}
   year: {definition: Calendar year of the waste data}
   release_id: {definition: "SEPA release the row comes from (latest release holding that year)", source: dw.dim_release}
-  version_flag: {definition: "sgov_vintage (2011-20, older vintage), revised (2021, 2023), first_published (2022), current (2024)"}
+  version_flag: {definition: "sgov_vintage (2011-20, older vintage), revised (2021, 2023), first_published (2022), current (2024, 2025; each from the latest release for that year)"}
   period_code: {definition: Definition period in force that year, source: dw.dim_year}
   generated_t: {unit: tonnes, definition: Household waste generated, source: "sgov: sum of 'Waste Generated' over 23 categories; otherwise the published column"}
   recycled_t: {unit: tonnes, definition: Household waste recycled (incl. composted), source: as generated_t}
   other_diversion_t: {unit: tonnes, definition: Household waste diverted from landfill other than by recycling, source: as generated_t}
   landfilled_t: {unit: tonnes, definition: Household waste landfilled, source: as generated_t}
-  recycling_rate_pub: {unit: "%", definition: "Recycling rate as published by SEPA (1 dp in sgov, 2023 and 2024 files; full precision in 2022 tables)"}
+  recycling_rate_pub: {unit: "%", definition: "Recycling rate as published by SEPA (1 dp in sgov, 2023, 2024 and 2025 files; full precision in 2022 tables)"}
   recycling_rate_calc: {unit: "%", definition: "recycled_t / generated_t x 100, computed in the database", transformation: generated column}
-  carbon_tco2e: {unit: tCO2e, definition: "Carbon impact as published; NULL for 2011-20 (not in the sgov file)"}
+  carbon_tco2e: {unit: tCO2e, definition: "Carbon impact as published; NULL for 2011-20 (not in the sgov file) and for 2025 (not in the 2025 data tables)"}
   null_reason: {definition: Reason code when a value is missing, source: dw.ref_reason_code}
   src_file_id: {definition: Source file of the row, source: stg.source_file}
   src_sheet: {definition: "Worksheet in the source file; NULL for the sgov CSV"}

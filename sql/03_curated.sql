@@ -1,7 +1,7 @@
 -- 03: curated facts (dw)
 
 -- The assembled SEPA series: exactly one row per council per observed year
--- (448 for 2011-2024). Values come from the latest release holding that year.
+-- (480 for 2011-2025). Values come from the latest release holding that year.
 CREATE TABLE dw.fact_household_waste (
     council_code        CHAR(9)      NOT NULL REFERENCES dw.dim_council,
     year                SMALLINT     NOT NULL REFERENCES dw.dim_year,

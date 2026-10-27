@@ -17,7 +17,7 @@ def test_export_is_complete_and_repeatable(tmp_path, monkeypatch):
     eng = db.engine()
     assert build.run(eng) == 0
     first = export.run(eng)["files"]
-    assert first["council_year_panel.csv"]["rows"] == 448
+    assert first["council_year_panel.csv"]["rows"] == 480
     assert first["seam_estimate.csv"]["rows"] == 32
     assert first["councils.csv"]["rows"] == 33
     assert first["o5_council.csv"]["rows"] == 96
@@ -32,9 +32,9 @@ def test_export_is_complete_and_repeatable(tmp_path, monkeypatch):
     assert first["rq1_correlation.csv"]["rows"] == 2
     assert first["model_dim_council.csv"]["rows"] == 32
     assert first["model_dim_year.csv"]["rows"] == 20
-    assert first["model_fact_waste.csv"]["rows"] == 448
-    assert first["measure_reference.csv"]["rows"] == 448 + 14
-    assert first["scotland_check.csv"]["rows"] == 14
+    assert first["model_fact_waste.csv"]["rows"] == 480
+    assert first["measure_reference.csv"]["rows"] == 480 + 15
+    assert first["scotland_check.csv"]["rows"] == 15
     second = export.run(eng)["files"]
     assert {k: v["sha256"] for k, v in first.items()} == {k: v["sha256"] for k, v in second.items()}
     m = json.loads((tmp_path / "manifest.json").read_text())

@@ -13,8 +13,8 @@ year,year_label,period_code,period_description,compost_modelled,is_observed,is_f
 2022,2022,P3,Metals recovered from incineration bottom ash count as recycled,False,True,False,Observed,True,,,True,SEPA_2023,first_published
 2023,2023,P3,Metals recovered from incineration bottom ash count as recycled,False,True,False,Observed,True,,,True,SEPA_2025,revised
 2024,2024,P3,Metals recovered from incineration bottom ash count as recycled,False,True,False,Observed,True,,,True,SEPA_2025,current
-2025,2025,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,forecast,"First forecast year: values from 2025 are model forecasts, not SEPA data",False,,
-2026,2026,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,
+2025,2025,P3,Metals recovered from incineration bottom ash count as recycled,False,True,False,Observed,True,,,True,SEPA_2026,current
+2026,2026,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,forecast,"First forecast year: values from 2026 are model forecasts, not SEPA data",False,,
 2027,2027,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,
 2028,2028,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,
 2029,2029,P3,Metals recovered from incineration bottom ash count as recycled,False,False,True,Forecast,True,,,True,,

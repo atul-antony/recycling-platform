@@ -1,4 +1,4 @@
-"""Parsers P1-P4: SEPA household waste files -> tidy staging frames.
+"""Parsers P1-P4 and P16: SEPA household waste files -> tidy staging frames.
 
 Every frame keeps the source sheet and the source row number as Excel (or a
 text editor, for CSV) shows it, so any value can be traced back by eye.
@@ -216,3 +216,100 @@ def parse_2024_summary(path: Path, expected_rows: int = 32) -> tuple[pd.DataFram
         "value": pd.to_numeric(rows[9], errors="coerce"),
     })
     return summary, restated
+
+
+# --------------------------------------------------------------------- P16
+P16_COLUMNS = ["Generated (tonnes)", "Recycled (tonnes)", "Recycled (%)",
+               "Other diversion from landfill (tonnes)", "Other diversion from landfill (%)",
+               "Landfilled (tonnes)", "Landfilled (%)", "2024 Recycled (%)"]
+P16_MEASURES = ["generated_t", "recycled_t", "recycled_pct", "other_diversion_t",
+                "other_diversion_pct", "landfilled_t", "landfilled_pct"]
+
+
+def _sheet(path: Path, sheet: str) -> pd.DataFrame:
+    try:
+        return _excel(path, sheet)
+    except ValueError as e:                      # sheet missing
+        raise ParseError(f"P16: sheet {sheet!r} not found in {Path(path).name}") from e
+
+
+def parse_2025_tables(path: Path, expected_rows: int = 32) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Table 1A of the 2025 release (published 27 Oct 2026): 32 councils plus a Scotland
+    row, 2025 tonnes and shares, and the 2024 recycling rate as SEPA now states it.
+
+    No carbon column: SEPA dropped the carbon metric from the 2025 release.
+    Returns (summary for data year 2025, the 2024 rate as restated in this release).
+    The workbook starts at column B, so the council name is in column 1."""
+    df = _sheet(path, "Table 1A")
+    hdr = df[df[1].astype("string").str.strip() == "Local authority"]
+    if len(hdr) != 1:
+        raise ParseError("P16: Table 1A header row not found once")
+    labels = [str(hdr.iloc[0][c]).strip() for c in range(2, 10)]      # by column label (src_row is inserted first)
+    if labels != P16_COLUMNS:
+        raise ParseError(f"P16: unexpected Table 1A columns {labels}")
+    rows = _data_rows(df, 1, 2)
+    names = rows[1].str.strip()
+    if (names == "Scotland").sum() != 1 or len(rows) != expected_rows + 1:
+        raise ParseError(f"P16: expected {expected_rows} councils and one Scotland row, found {len(rows)} rows")
+    summary = pd.DataFrame({
+        "src_sheet": "Table 1A", "src_row": rows.src_row, "data_year": 2025, "council_name": names,
+        **{m: pd.to_numeric(rows[i], errors="coerce") for m, i in zip(P16_MEASURES, range(2, 9))},
+        "carbon_tco2e": float("nan"),
+    })
+    restated = pd.DataFrame({
+        "src_sheet": "Table 1A", "src_row": rows.src_row, "data_year": 2024, "council_name": names,
+        "measure": "recycled_pct", "version": "restated", "method": "n/a",
+        "value": pd.to_numeric(rows[9], errors="coerce"),
+    })
+    return summary, restated[restated.council_name != "Scotland"]
+
+
+def parse_2025_per_person(path: Path) -> pd.DataFrame:
+    """Table 1B of the 2025 release: tonnes per person, 32 councils plus Scotland (validation only)."""
+    df = _sheet(path, "Table 1B")
+    hdr = df[df[1].astype("string").str.strip() == "Local authority"]
+    if len(hdr) != 1 or "Generated" not in str(hdr.iloc[0][2]):
+        raise ParseError("P16: Table 1B header not as expected")
+    rows = _data_rows(df, 1, 2)
+    if len(rows) != 33:
+        raise ParseError(f"P16: Table 1B has {len(rows)} rows, expected 33")
+    return pd.DataFrame({"src_row": rows.src_row, "council_name": rows[1].str.strip(),
+                         "generated_tpp": pd.to_numeric(rows[2])})
+
+
+def parse_sepa_national_2025(path: Path, first_year: int = 2011, last_year: int = 2025) -> pd.DataFrame:
+    """Scotland's household series from the 2025 workbook: Table 5 (rate), Table 2 'Total'
+    (generated), Table 6 'Total' (recycled), Table 10 'Total other diversion'. src_row is the
+    Excel row in Table 5."""
+    years = list(range(first_year, last_year + 1))
+
+    def by_year(sheet, name_col, value_col):
+        t = _sheet(path, sheet)
+        h = t[t[1].astype("string").str.strip() == "Year"]
+        if len(h) != 1 or str(t.loc[h.index[0], value_col]).strip() != name_col:
+            raise ParseError(f"P16: {sheet} header not as expected")
+        body = t.loc[h.index[0] + 1:]
+        body = body[pd.to_numeric(body[1], errors="coerce").notna()]
+        return pd.Series(pd.to_numeric(body[value_col]).values, index=pd.to_numeric(body[1]).astype(int).values), body
+
+    rate, rate_rows = by_year("Table 5", "Recycling rate (%)", 2)
+    recycled, _ = by_year("Table 6", "Total", 4)
+    other, _ = by_year("Table 10", "Total other diversion", 5)
+    t2 = _sheet(path, "Table 2")
+    h = t2[t2[1].astype("string").str.strip() == "Waste category"]
+    tot = t2[t2[1].astype("string").str.strip() == "Total"]
+    if len(h) != 1 or len(tot) != 1:
+        raise ParseError("P16: Table 2 header or Total row not found once")
+    cols = list(range(2, 2 + len(years)))
+    gen = pd.Series(pd.to_numeric(tot.iloc[0][cols]).values, index=pd.to_numeric(h.iloc[0][cols]).astype(int).values)
+    out = pd.DataFrame({"year": years, "recycling_rate_pct": rate.reindex(years).values,
+                        "generated_t": gen.reindex(years).values, "recycled_t": recycled.reindex(years).values,
+                        "other_diversion_t": other.reindex(years).values,
+                        "src_row": pd.Series(rate_rows.src_row.values,
+                                             index=pd.to_numeric(rate_rows[1]).astype(int).values).reindex(years).values})
+    if out.isna().any().any():
+        raise ParseError(f"P16: national series incomplete for {years[0]}-{years[-1]}")
+    bad = out[((out.recycled_t / out.generated_t * 100) - out.recycling_rate_pct).abs() > 0.05]
+    if len(bad):
+        raise ParseError(f"P16: national tables disagree in {list(bad.year)}")
+    return out.astype({"year": int, "src_row": int})

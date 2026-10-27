@@ -2,7 +2,7 @@
 
   check-sources   verify raw file checksums (rule V01)
   init-db         drop and rebuild the schema, load reference tables, verify
-  build           init-db + load and validate every source (448-row panel)
+  build           init-db + load and validate every source (480-row panel)
   export          write the hand-off tables to data/exports/ as CSV
   measures        regenerate the Power BI measure files from powerbi/measures.yaml
 """

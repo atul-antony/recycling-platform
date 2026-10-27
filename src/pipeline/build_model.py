@@ -24,6 +24,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from . import config, measures
+from .parsers import sepa
 from .validate import Result
 
 SCOTLAND = "S92000003"
@@ -49,7 +50,7 @@ def _chart(path, title: str) -> pd.DataFrame:
 
 def parse_sepa_national(rate_path, generated_path, recycled_path, od_path,
                         expected_rows: int = 14) -> pd.DataFrame:
-    """Scotland series 2011-2024 from four 2024-release chart files (parser P14)."""
+    """Scotland series 2011-2024 from four 2024-release chart files (parser P14); cross-check only."""
     rate = _chart(rate_path, "hh-recycle-rate")
     rate = rate.rename(columns={"Year": "year", "Recycling rate (%)": "recycling_rate_pct"})
     rate = rate.dropna(subset=["year"])[["year", "recycling_rate_pct", "src_row"]]
@@ -77,12 +78,20 @@ def parse_sepa_national(rate_path, generated_path, recycled_path, od_path,
 
 
 def stage_national(file_ids: dict[str, int]) -> pd.DataFrame:
+    """Scotland's series 2011-2025 from the 2025 release workbook (Tables 5, 2, 6, 10)."""
+    s = config.sources()
+    first, last = s["series"]["first_year"], s["series"]["last_observed_year"]
+    df = sepa.parse_sepa_national_2025(config.raw_dir() / s["sources"]["sepa_2025_tables"]["path"], first, last)
+    return df.assign(src_file_id=file_ids["sepa_2025_tables"])
+
+
+def national_charts() -> pd.DataFrame:
+    """The 2011-2024 series as charted in the 2024 release: now a cross-check only (rule V23)."""
     s = config.sources()["sources"]
     raw = config.raw_dir()
-    df = parse_sepa_national(raw / s["sepa_national"]["path"], raw / s["sepa_national_generated"]["path"],
-                             raw / s["sepa_national_recycled"]["path"], raw / s["sepa_national_od"]["path"],
-                             s["sepa_national"].get("expected_rows", 14))
-    return df.assign(src_file_id=file_ids["sepa_national"])
+    return parse_sepa_national(raw / s["sepa_national"]["path"], raw / s["sepa_national_generated"]["path"],
+                               raw / s["sepa_national_recycled"]["path"], raw / s["sepa_national_od"]["path"],
+                               s["sepa_national"].get("expected_rows", 14))
 
 
 # ---------------------------------------------------------------------------
