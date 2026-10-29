@@ -4,6 +4,13 @@ Kept by the Governance lead. This file is written by hand and is not generated,
 so a rebuild never overwrites it (unlike `docs/data_dictionary.md`). Newest first.
 Each entry gives the decision, the evidence behind it and who approved it.
 
+## 27 October 2026
+### 2025 SEPA Data Release Ingestion (recorded by Manuchim Chuku, Governance Lead) 
+**Decision:** Extended the time-series to include the newly published 2025 SEPA household waste dataset (now 2011-2025). The automated mass-balance test has been updated to expect 81 total historical anomalies.
+**Basis:** The 2025 data was published by SEPA today the 27th day of October 2026. The figures were cross-referenced against SEPA's Table 1A. 
+**Status of the figures:** Six councils' 2025 tonnages do not balance (Orkney being the largest). These have been logged as known exceptions without altering the raw SEPA reporting, bringing the total known mass-balance anomalies in the database to 81.
+
+
 ## 25 October 2026
 
 ### RQ1: collection services (recorded by Atul Antony, Data Engineer)
