@@ -70,15 +70,23 @@ class Drivers:
 def council_frame(conn) -> pd.DataFrame:
     """One row per council: rates for the modelled years and the three predictors."""
     years = (MAIN_YEAR, *REPEAT_YEARS)
-    c = pd.read_sql(text("SELECT council_code, council_name, simd_q1_share, rural_share, log_density_latest "
+    c = pd.read_sql(text("SELECT council_code, council_name, simd_q1_share, rural_share "
                          "FROM bi.dim_council"), conn).set_index("council_code")
+    # Density is fixed at the outcome year (group decision, 2026-10-29): the specified model
+    # must not move when a newer year of population data arrives. bi.dim_council shows the
+    # latest year for display; the model does not use it.
+    dens = pd.read_sql(text("SELECT p.council_code, LN(p.population / a.area_km2) AS log_density "
+                            "FROM dw.fact_population p "
+                            "JOIN dw.fact_land_area a ON a.council_code = p.council_code AND a.is_primary "
+                            "WHERE p.year = :y"), conn, params={"y": MAIN_YEAR}).set_index("council_code")
+    c["log_density"] = dens.log_density
     w = pd.read_sql(text("SELECT council_code, year, recycled_t, generated_t FROM dw.fact_household_waste "
                          "WHERE year BETWEEN :a AND :b"), conn, params={"a": min(years), "b": max(years)})
     d = pd.DataFrame({
         "council_name": c.council_name,
         "simd_q1_share": c.simd_q1_share.astype(float),
         "rural_share": c.rural_share.astype(float),
-        "log_density": c.log_density_latest.astype(float),
+        "log_density": c.log_density.astype(float),
     }).sort_index()
     for y in years:
         wy = w[w.year == y].set_index("council_code")

@@ -78,3 +78,17 @@ def test_known_values():
     assert flips == 0                                       # no coefficient changes sign leaving any council out
     for mid in ("main", "no_islands", "year_2023", "year_2022"):  # same direction in every check
         assert all(float(c[mid, t].estimate) < 0 for t in ("simd10", "rural10", "log_density"))
+
+
+@needs_data
+def test_density_fixed_at_the_outcome_year():
+    """Group decision 29 Oct 2026: log density uses MAIN_YEAR population, so the specified
+    model does not move when a newer year of population data arrives."""
+    from pipeline import db
+    with db.engine().connect() as conn:
+        d = drivers.council_frame(conn)
+        ref = pd.read_sql(text("SELECT p.council_code, LN(p.population / a.area_km2) AS x "
+                               "FROM dw.fact_population p JOIN dw.fact_land_area a "
+                               "ON a.council_code = p.council_code AND a.is_primary "
+                               f"WHERE p.year = {drivers.MAIN_YEAR}"), conn).set_index("council_code").x.astype(float)
+    assert (d.log_density - ref.reindex(d.index)).abs().max() < 1e-9

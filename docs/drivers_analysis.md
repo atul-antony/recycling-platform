@@ -18,7 +18,7 @@ every build, and rule V20 checks it. Results are in `bi.driver_*` (Power BI) and
 | Outcome | 2024 household recycling rate (recycled / generated x 100, SEPA's current method), repeated for 2023 and 2022 |
 | Deprivation | Share of the council's population in Scotland's most deprived fifth of data zones, SIMD 2020v2, 2017 populations. In the models: per **+10 pp** |
 | Rural share | Population share in the two rural classes (accessible and remote rural) of the Urban Rural Classification 2022 council table. Per **+10 pp** |
-| Log density | Natural log of 2024 mid-year population / land area (people per km²) |
+| Log density | Natural log of 2024 mid-year population / land area (people per km²). Fixed at the outcome year by group decision (29 Oct 2026), so the model does not move when a newer population year arrives |
 
 ## 2. Method (as specified)
 

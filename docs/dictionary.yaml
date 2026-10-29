@@ -194,7 +194,7 @@ bi.dim_council:
   main_urban_rural_class: {definition: "Urban-rural class holding the largest share of the council's population (6-fold)", source: "dw.fact_rurality (URC 2022)"}
   population_latest: {unit: people, definition: NRS mid-year population in the latest observed year, source: dw.fact_population}
   density_per_km2_latest: {unit: people per km², definition: Latest-year population / NRS land area, source: "dw.fact_population, dw.fact_land_area (primary)"}
-  log_density_latest: {definition: "Natural log of density_per_km2_latest (regression predictor)"}
+  log_density_latest: {definition: "Natural log of density_per_km2_latest (display only; the regression uses density at the outcome year, 2024)"}
   area_km2: {unit: km², definition: NRS land area, source: dw.fact_land_area (primary)}
   context_year: {definition: Latest observed year used for population and density}
   context_sources: {definition: Editions of the context sources}
