@@ -17,7 +17,7 @@ bi.dim_council,council_name,character varying,,Council name,,,True
 bi.dim_council,density_per_km2_latest,numeric,people per km²,Latest-year population / NRS land area,"dw.fact_population, dw.fact_land_area (primary)",,True
 bi.dim_council,is_island,boolean,,"true for Na h-Eileanan Siar, Orkney Islands and Shetland Islands",,,True
 bi.dim_council,island_group,text,,"Island or Mainland, for slicers and the island sensitivity check",,,True
-bi.dim_council,log_density_latest,numeric,,Natural log of density_per_km2_latest (regression predictor),,,True
+bi.dim_council,log_density_latest,numeric,,"Natural log of density_per_km2_latest (display only; the regression uses density at the outcome year, 2024)",,,True
 bi.dim_council,main_urban_rural_class,character varying,,Urban-rural class holding the largest share of the council's population (6-fold),dw.fact_rurality (URC 2022),,True
 bi.dim_council,population_latest,integer,people,NRS mid-year population in the latest observed year,dw.fact_population,,True
 bi.dim_council,rural_share,numeric,share 0-1,Share of population in the two rural classes (accessible rural + remote rural),dw.fact_rurality (URC 2022),,True

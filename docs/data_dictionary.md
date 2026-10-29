@@ -245,7 +245,7 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | main_urban_rural_class | character varying | yes |  | Urban-rural class holding the largest share of the council's population (6-fold) | dw.fact_rurality (URC 2022) |
 | population_latest | integer | yes | people | NRS mid-year population in the latest observed year | dw.fact_population |
 | density_per_km2_latest | numeric | yes | people per km² | Latest-year population / NRS land area | dw.fact_population, dw.fact_land_area (primary) |
-| log_density_latest | numeric | yes |  | Natural log of density_per_km2_latest (regression predictor) |  |
+| log_density_latest | numeric | yes |  | Natural log of density_per_km2_latest (display only; the regression uses density at the outcome year, 2024) |  |
 | area_km2 | numeric | yes | km² | NRS land area | dw.fact_land_area (primary) |
 | context_year | smallint | yes |  | Latest observed year used for population and density |  |
 | context_sources | text | yes |  | Editions of the context sources |  |

@@ -1,129 +1,129 @@
 council_name,dropped_council,term,estimate,change_vs_full,sign_flipped
-Clackmannanshire,S12000005,Intercept,111.47978,0.417377,False
-Clackmannanshire,S12000005,log_density,-8.598101,-0.06287,False
-Clackmannanshire,S12000005,rural10,-8.082017,-0.055574,False
-Clackmannanshire,S12000005,simd10,-2.333111,-0.235108,False
-Dumfries and Galloway,S12000006,Intercept,112.0381,0.975697,False
-Dumfries and Galloway,S12000006,log_density,-8.683432,-0.1482,False
-Dumfries and Galloway,S12000006,rural10,-8.073914,-0.047472,False
-Dumfries and Galloway,S12000006,simd10,-2.088801,0.009203,False
-East Ayrshire,S12000008,Intercept,111.023427,-0.038976,False
-East Ayrshire,S12000008,log_density,-8.440369,0.094863,False
-East Ayrshire,S12000008,rural10,-8.092452,-0.066009,False
-East Ayrshire,S12000008,simd10,-2.398378,-0.300374,False
-East Lothian,S12000010,Intercept,110.787051,-0.275352,False
-East Lothian,S12000010,log_density,-8.650472,-0.11524,False
-East Lothian,S12000010,rural10,-7.995188,0.031255,False
-East Lothian,S12000010,simd10,-1.80092,0.297084,False
-East Renfrewshire,S12000011,Intercept,111.235757,0.173354,False
-East Renfrewshire,S12000011,log_density,-8.536971,-0.001739,False
-East Renfrewshire,S12000011,rural10,-8.054929,-0.028486,False
-East Renfrewshire,S12000011,simd10,-2.141457,-0.043454,False
-Na h-Eileanan Siar,S12000013,Intercept,113.960738,2.898335,False
-Na h-Eileanan Siar,S12000013,log_density,-8.883894,-0.348662,False
-Na h-Eileanan Siar,S12000013,rural10,-8.554645,-0.528202,False
-Na h-Eileanan Siar,S12000013,simd10,-2.175788,-0.077785,False
-Falkirk,S12000014,Intercept,110.858242,-0.204161,False
-Falkirk,S12000014,log_density,-8.567778,-0.032546,False
-Falkirk,S12000014,rural10,-7.977749,0.048693,False
-Falkirk,S12000014,simd10,-2.01795,0.080054,False
-Highland,S12000017,Intercept,116.260969,5.198566,False
-Highland,S12000017,log_density,-9.347064,-0.811832,False
-Highland,S12000017,rural10,-8.409466,-0.383023,False
-Highland,S12000017,simd10,-2.019028,0.078976,False
-Inverclyde,S12000018,Intercept,110.656595,-0.405808,False
-Inverclyde,S12000018,log_density,-8.442885,0.092347,False
-Inverclyde,S12000018,rural10,-7.981685,0.044758,False
-Inverclyde,S12000018,simd10,-2.262146,-0.164142,False
-Midlothian,S12000019,Intercept,112.396895,1.334491,False
-Midlothian,S12000019,log_density,-8.633005,-0.097773,False
-Midlothian,S12000019,rural10,-8.201306,-0.174863,False
-Midlothian,S12000019,simd10,-2.272129,-0.174126,False
-Moray,S12000020,Intercept,109.95414,-1.108263,False
-Moray,S12000020,log_density,-8.466189,0.069043,False
-Moray,S12000020,rural10,-8.017114,0.009329,False
-Moray,S12000020,simd10,-1.870303,0.227701,False
-North Ayrshire,S12000021,Intercept,110.47193,-0.590473,False
-North Ayrshire,S12000021,log_density,-8.428771,0.106461,False
-North Ayrshire,S12000021,rural10,-7.969156,0.057287,False
-North Ayrshire,S12000021,simd10,-2.176731,-0.078727,False
-Orkney Islands,S12000023,Intercept,103.559639,-7.502764,False
-Orkney Islands,S12000023,log_density,-7.495617,1.039615,False
-Orkney Islands,S12000023,rural10,-6.923647,1.102796,False
-Orkney Islands,S12000023,simd10,-2.073787,0.024217,False
-Scottish Borders,S12000026,Intercept,109.662242,-1.400162,False
-Scottish Borders,S12000026,log_density,-8.340027,0.195205,False
-Scottish Borders,S12000026,rural10,-7.965106,0.061336,False
-Scottish Borders,S12000026,simd10,-2.064538,0.033466,False
-Shetland Islands,S12000027,Intercept,103.391652,-7.670751,False
-Shetland Islands,S12000027,log_density,-7.512471,1.022761,False
-Shetland Islands,S12000027,rural10,-6.859391,1.167052,False
-Shetland Islands,S12000027,simd10,-2.004838,0.093166,False
-South Ayrshire,S12000028,Intercept,110.466859,-0.595545,False
-South Ayrshire,S12000028,log_density,-8.4551,0.080132,False
-South Ayrshire,S12000028,rural10,-7.966685,0.059757,False
-South Ayrshire,S12000028,simd10,-2.097368,0.000636,False
-South Lanarkshire,S12000029,Intercept,117.618604,6.556201,False
-South Lanarkshire,S12000029,log_density,-9.365756,-0.830524,False
-South Lanarkshire,S12000029,rural10,-8.773785,-0.747343,False
-South Lanarkshire,S12000029,simd10,-2.175759,-0.077755,False
-Stirling,S12000030,Intercept,109.894693,-1.16771,False
-Stirling,S12000030,log_density,-8.373534,0.161698,False
-Stirling,S12000030,rural10,-7.929583,0.096859,False
-Stirling,S12000030,simd10,-2.090886,0.007117,False
-Aberdeen City,S12000033,Intercept,110.718482,-0.343922,False
-Aberdeen City,S12000033,log_density,-8.37249,0.162742,False
-Aberdeen City,S12000033,rural10,-8.044823,-0.01838,False
-Aberdeen City,S12000033,simd10,-2.281739,-0.183736,False
-Aberdeenshire,S12000034,Intercept,112.621179,1.558776,False
-Aberdeenshire,S12000034,log_density,-8.781315,-0.246083,False
-Aberdeenshire,S12000034,rural10,-8.28394,-0.257497,False
-Aberdeenshire,S12000034,simd10,-2.040182,0.057822,False
-Argyll and Bute,S12000035,Intercept,112.966937,1.904534,False
-Argyll and Bute,S12000035,log_density,-8.842661,-0.307429,False
-Argyll and Bute,S12000035,rural10,-8.12823,-0.101787,False
-Argyll and Bute,S12000035,simd10,-2.051485,0.046518,False
-City of Edinburgh,S12000036,Intercept,109.054087,-2.008316,False
-City of Edinburgh,S12000036,log_density,-8.067668,0.467564,False
-City of Edinburgh,S12000036,rural10,-7.901814,0.124628,False
-City of Edinburgh,S12000036,simd10,-2.364964,-0.26696,False
-Renfrewshire,S12000038,Intercept,111.022012,-0.040392,False
-Renfrewshire,S12000038,log_density,-8.494419,0.040813,False
-Renfrewshire,S12000038,rural10,-8.046197,-0.019754,False
-Renfrewshire,S12000038,simd10,-2.094333,0.00367,False
-West Dunbartonshire,S12000039,Intercept,112.235871,1.173468,False
-West Dunbartonshire,S12000039,log_density,-8.779459,-0.244227,False
-West Dunbartonshire,S12000039,rural10,-8.172889,-0.146446,False
-West Dunbartonshire,S12000039,simd10,-1.632008,0.465995,False
-West Lothian,S12000040,Intercept,111.080565,0.018162,False
-West Lothian,S12000040,log_density,-8.535843,-0.000611,False
-West Lothian,S12000040,rural10,-8.02923,-0.002787,False
-West Lothian,S12000040,simd10,-2.100749,-0.002745,False
-Angus,S12000041,Intercept,111.916235,0.853832,False
-Angus,S12000041,log_density,-8.641673,-0.106441,False
-Angus,S12000041,rural10,-8.113989,-0.087547,False
-Angus,S12000041,simd10,-2.134571,-0.036568,False
-Dundee City,S12000042,Intercept,110.687199,-0.375204,False
-Dundee City,S12000042,log_density,-8.481351,0.053881,False
-Dundee City,S12000042,rural10,-7.989033,0.03741,False
-Dundee City,S12000042,simd10,-2.077032,0.020972,False
-East Dunbartonshire,S12000045,Intercept,110.42193,-0.640473,False
-East Dunbartonshire,S12000045,log_density,-8.556133,-0.020901,False
-East Dunbartonshire,S12000045,rural10,-7.910335,0.116108,False
-East Dunbartonshire,S12000045,simd10,-1.882724,0.21528,False
-Fife,S12000047,Intercept,111.055816,-0.006587,False
-Fife,S12000047,log_density,-8.529208,0.006024,False
-Fife,S12000047,rural10,-8.025746,0.000697,False
-Fife,S12000047,simd10,-2.096246,0.001758,False
-Perth and Kinross,S12000048,Intercept,110.399921,-0.662482,False
-Perth and Kinross,S12000048,log_density,-8.451897,0.083335,False
-Perth and Kinross,S12000048,rural10,-8.033755,-0.007313,False
-Perth and Kinross,S12000048,simd10,-2.057039,0.040965,False
-Glasgow City,S12000049,Intercept,110.251099,-0.811304,False
-Glasgow City,S12000049,log_density,-8.425269,0.109963,False
-Glasgow City,S12000049,rural10,-7.942231,0.084212,False
-Glasgow City,S12000049,simd10,-2.044175,0.053829,False
-North Lanarkshire,S12000050,Intercept,111.734994,0.672591,False
-North Lanarkshire,S12000050,log_density,-8.629072,-0.09384,False
-North Lanarkshire,S12000050,rural10,-8.086837,-0.060395,False
-North Lanarkshire,S12000050,simd10,-2.226401,-0.128398,False
+Clackmannanshire,S12000005,Intercept,111.51029,0.45908,False
+Clackmannanshire,S12000005,log_density,-8.607197,-0.069102,False
+Clackmannanshire,S12000005,rural10,-8.079368,-0.059961,False
+Clackmannanshire,S12000005,simd10,-2.324752,-0.236057,False
+Dumfries and Galloway,S12000006,Intercept,112.022857,0.971647,False
+Dumfries and Galloway,S12000006,log_density,-8.685766,-0.147671,False
+Dumfries and Galloway,S12000006,rural10,-8.066445,-0.047038,False
+Dumfries and Galloway,S12000006,simd10,-2.079346,0.009349,False
+East Ayrshire,S12000008,Intercept,111.003182,-0.048028,False
+East Ayrshire,S12000008,log_density,-8.44223,0.095866,False
+East Ayrshire,S12000008,rural10,-8.084221,-0.064815,False
+East Ayrshire,S12000008,simd10,-2.387848,-0.299152,False
+East Lothian,S12000010,Intercept,110.727819,-0.323391,False
+East Lothian,S12000010,log_density,-8.644659,-0.106564,False
+East Lothian,S12000010,rural10,-7.983052,0.036355,False
+East Lothian,S12000010,simd10,-1.794524,0.294171,False
+East Renfrewshire,S12000011,Intercept,111.22842,0.17721,False
+East Renfrewshire,S12000011,log_density,-8.539964,-0.001869,False
+East Renfrewshire,S12000011,rural10,-8.048487,-0.02908,False
+East Renfrewshire,S12000011,simd10,-2.132951,-0.044256,False
+Na h-Eileanan Siar,S12000013,Intercept,113.965031,2.913821,False
+Na h-Eileanan Siar,S12000013,log_density,-8.88899,-0.350894,False
+Na h-Eileanan Siar,S12000013,rural10,-8.54969,-0.530283,False
+Na h-Eileanan Siar,S12000013,simd10,-2.166341,-0.077646,False
+Falkirk,S12000014,Intercept,110.844986,-0.206224,False
+Falkirk,S12000014,log_density,-8.57016,-0.032065,False
+Falkirk,S12000014,rural10,-7.970558,0.048849,False
+Falkirk,S12000014,simd10,-2.00885,0.079845,False
+Highland,S12000017,Intercept,116.262952,5.211742,False
+Highland,S12000017,log_density,-9.352389,-0.814293,False
+Highland,S12000017,rural10,-8.402956,-0.383549,False
+Highland,S12000017,simd10,-2.008688,0.080007,False
+Inverclyde,S12000018,Intercept,110.64616,-0.40505,False
+Inverclyde,S12000018,log_density,-8.445713,0.092382,False
+Inverclyde,S12000018,rural10,-7.974786,0.044621,False
+Inverclyde,S12000018,simd10,-2.253446,-0.164751,False
+Midlothian,S12000019,Intercept,112.41202,1.36081,False
+Midlothian,S12000019,log_density,-8.638709,-0.100614,False
+Midlothian,S12000019,rural10,-8.197354,-0.177947,False
+Midlothian,S12000019,simd10,-2.264659,-0.175964,False
+Moray,S12000020,Intercept,109.946457,-1.104753,False
+Moray,S12000020,log_density,-8.469581,0.068514,False
+Moray,S12000020,rural10,-8.010543,0.008864,False
+Moray,S12000020,simd10,-1.860966,0.227729,False
+North Ayrshire,S12000021,Intercept,110.465224,-0.585986,False
+North Ayrshire,S12000021,log_density,-8.43239,0.105705,False
+North Ayrshire,S12000021,rural10,-7.962628,0.056779,False
+North Ayrshire,S12000021,simd10,-2.16693,-0.078235,False
+Orkney Islands,S12000023,Intercept,103.554045,-7.497165,False
+Orkney Islands,S12000023,log_density,-7.498733,1.039362,False
+Orkney Islands,S12000023,rural10,-6.918032,1.101375,False
+Orkney Islands,S12000023,simd10,-2.065621,0.023074,False
+Scottish Borders,S12000026,Intercept,109.654429,-1.396781,False
+Scottish Borders,S12000026,log_density,-8.34331,0.194785,False
+Scottish Borders,S12000026,rural10,-7.958702,0.060705,False
+Scottish Borders,S12000026,simd10,-2.055388,0.033307,False
+Shetland Islands,S12000027,Intercept,103.386222,-7.664988,False
+Shetland Islands,S12000027,log_density,-7.515617,1.022478,False
+Shetland Islands,S12000027,rural10,-6.85376,1.165647,False
+Shetland Islands,S12000027,simd10,-1.99667,0.092025,False
+South Ayrshire,S12000028,Intercept,110.458469,-0.592741,False
+South Ayrshire,S12000028,log_density,-8.458295,0.0798,False
+South Ayrshire,S12000028,rural10,-7.959985,0.059422,False
+South Ayrshire,S12000028,simd10,-2.088149,0.000546,False
+South Lanarkshire,S12000029,Intercept,117.647927,6.596717,False
+South Lanarkshire,S12000029,log_density,-9.374677,-0.836582,False
+South Lanarkshire,S12000029,rural10,-8.770598,-0.751191,False
+South Lanarkshire,S12000029,simd10,-2.165765,-0.07707,False
+Stirling,S12000030,Intercept,109.879137,-1.172073,False
+Stirling,S12000030,log_density,-8.375799,0.162297,False
+Stirling,S12000030,rural10,-7.922501,0.096906,False
+Stirling,S12000030,simd10,-2.081675,0.00702,False
+Aberdeen City,S12000033,Intercept,110.69837,-0.35284,False
+Aberdeen City,S12000033,log_density,-8.375776,0.162319,False
+Aberdeen City,S12000033,rural10,-8.036066,-0.016659,False
+Aberdeen City,S12000033,simd10,-2.269587,-0.180892,False
+Aberdeenshire,S12000034,Intercept,112.608268,1.557058,False
+Aberdeenshire,S12000034,log_density,-8.784052,-0.245957,False
+Aberdeenshire,S12000034,rural10,-8.276546,-0.257139,False
+Aberdeenshire,S12000034,simd10,-2.03061,0.058086,False
+Argyll and Bute,S12000035,Intercept,112.938388,1.887178,False
+Argyll and Bute,S12000035,log_density,-8.843003,-0.304908,False
+Argyll and Bute,S12000035,rural10,-8.119581,-0.100175,False
+Argyll and Bute,S12000035,simd10,-2.04204,0.046655,False
+City of Edinburgh,S12000036,Intercept,109.043293,-2.007917,False
+City of Edinburgh,S12000036,log_density,-8.07123,0.466865,False
+City of Edinburgh,S12000036,rural10,-7.894688,0.124719,False
+City of Edinburgh,S12000036,simd10,-2.354762,-0.266066,False
+Renfrewshire,S12000038,Intercept,111.016497,-0.034713,False
+Renfrewshire,S12000038,log_density,-8.497873,0.040222,False
+Renfrewshire,S12000038,rural10,-8.039945,-0.020538,False
+Renfrewshire,S12000038,simd10,-2.085047,0.003649,False
+West Dunbartonshire,S12000039,Intercept,112.194442,1.143232,False
+West Dunbartonshire,S12000039,log_density,-8.777663,-0.239568,False
+West Dunbartonshire,S12000039,rural10,-8.162412,-0.143005,False
+West Dunbartonshire,S12000039,simd10,-1.624408,0.464287,False
+West Lothian,S12000040,Intercept,111.075875,0.024665,False
+West Lothian,S12000040,log_density,-8.53897,-0.000875,False
+West Lothian,S12000040,rural10,-8.023173,-0.003766,False
+West Lothian,S12000040,simd10,-2.092364,-0.003669,False
+Angus,S12000041,Intercept,111.889175,0.837966,False
+Angus,S12000041,log_density,-8.642553,-0.104458,False
+Angus,S12000041,rural10,-8.105249,-0.085842,False
+Angus,S12000041,simd10,-2.124577,-0.035881,False
+Dundee City,S12000042,Intercept,110.714196,-0.337014,False
+Dundee City,S12000042,log_density,-8.489666,0.048429,False
+Dundee City,S12000042,rural10,-7.985831,0.033576,False
+Dundee City,S12000042,simd10,-2.069989,0.018706,False
+East Dunbartonshire,S12000045,Intercept,110.411456,-0.639754,False
+East Dunbartonshire,S12000045,log_density,-8.560271,-0.022176,False
+East Dunbartonshire,S12000045,rural10,-7.902873,0.116534,False
+East Dunbartonshire,S12000045,simd10,-1.871246,0.217449,False
+Fife,S12000047,Intercept,111.043965,-0.007245,False
+Fife,S12000047,log_density,-8.532062,0.006033,False
+Fife,S12000047,rural10,-8.018645,0.000762,False
+Fife,S12000047,simd10,-2.086976,0.00172,False
+Perth and Kinross,S12000048,Intercept,110.379157,-0.672053,False
+Perth and Kinross,S12000048,log_density,-8.453193,0.084902,False
+Perth and Kinross,S12000048,rural10,-8.025253,-0.005846,False
+Perth and Kinross,S12000048,simd10,-2.048094,0.040601,False
+Glasgow City,S12000049,Intercept,110.172102,-0.879108,False
+Glasgow City,S12000049,log_density,-8.418935,0.11916,False
+Glasgow City,S12000049,rural10,-7.928245,0.091162,False
+Glasgow City,S12000049,simd10,-2.030212,0.058483,False
+North Lanarkshire,S12000050,Intercept,111.717279,0.666069,False
+North Lanarkshire,S12000050,log_density,-8.631036,-0.09294,False
+North Lanarkshire,S12000050,rural10,-8.079085,-0.059678,False
+North Lanarkshire,S12000050,simd10,-2.21658,-0.127885,False

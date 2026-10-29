@@ -1,5 +1,5 @@
 model_id,label,formula,outcome,outcome_year,sample,n,r2,adj_r2,is_main,max_vif,shapiro_p,breusch_pagan_p,sort_order,note
-main,Main model (2024),rate ~ simd10 + rural10 + log_density,Recycling rate 2024 (%),2024,all,32,0.511785,0.459477,True,7.5105,0.832141,0.357489,1,"The specified model: three predictors fixed in advance, all 32 councils including the islands."
-no_islands,Without island councils (2024),rate ~ simd10 + rural10 + log_density,Recycling rate 2024 (%),2024,mainland,29,0.324815,0.243793,False,9.0553,0.617091,0.636063,2,"Sensitivity check: Na h-Eileanan Siar, Orkney and Shetland removed together."
-year_2023,Repeat for 2023,rate ~ simd10 + rural10 + log_density,Recycling rate 2023 (%),2023,all,32,0.498296,0.444542,False,7.5105,0.689216,0.126315,3,"Stability check: same model, 2023 rates."
-year_2022,Repeat for 2022,rate ~ simd10 + rural10 + log_density,Recycling rate 2022 (%),2022,all,32,0.569205,0.523049,False,7.5105,0.89725,0.235646,4,"Stability check: same model, 2022 rates."
+main,Main model (2024),rate ~ simd10 + rural10 + log_density,Recycling rate 2024 (%),2024,all,32,0.512034,0.459752,True,7.4932,0.842911,0.359662,1,"The specified model: three predictors fixed in advance, all 32 councils including the islands."
+no_islands,Without island councils (2024),rate ~ simd10 + rural10 + log_density,Recycling rate 2024 (%),2024,mainland,29,0.325045,0.244051,False,9.0449,0.623921,0.636747,2,"Sensitivity check: Na h-Eileanan Siar, Orkney and Shetland removed together."
+year_2023,Repeat for 2023,rate ~ simd10 + rural10 + log_density,Recycling rate 2023 (%),2023,all,32,0.498924,0.445237,False,7.4932,0.691553,0.125474,3,"Stability check: same model, 2023 rates."
+year_2022,Repeat for 2022,rate ~ simd10 + rural10 + log_density,Recycling rate 2022 (%),2022,all,32,0.5697,0.523596,False,7.4932,0.893982,0.233354,4,"Stability check: same model, 2022 rates."

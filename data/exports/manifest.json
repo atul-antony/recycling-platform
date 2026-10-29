@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-10-27",
+  "exported_at": "2026-10-29",
   "load_run_id": 1,
-  "git_commit": "b48c0cb9734d2710ce237d91cb9f8bd623d03dcf",
+  "git_commit": "b425091dff1644292d5c1e0e133e062cacb2326e",
   "files": {
     "council_year_panel.csv": {
       "rows": 480,
@@ -42,31 +42,31 @@
     "driver_models.csv": {
       "rows": 4,
       "columns": 15,
-      "sha256": "294a7e28dfcbe45c06e9a37d82f36072a298a2d38cdb1061d695e77d9972dc3f",
+      "sha256": "26bc983983554a776e4816d6cd8430e1b1d2639c06ec317407de935665810a5c",
       "description": "Drivers analysis: the four models (main 2024, without islands, 2023 and 2022 repeats) with n, R2 and diagnostics."
     },
     "driver_coefficients.csv": {
       "rows": 16,
       "columns": 14,
-      "sha256": "3aeb81de87c1d6832520feab4969a183d96b90a892f8e1a92c5fba99a03fc2ca",
+      "sha256": "9b75c42bf2ae3e45773f0819e16c1ac2478ae57ba073545a35236f0b344b45ac",
       "description": "Drivers analysis: coefficient, 95% CI, p-value, standardised beta and VIF for every term of every model."
     },
     "driver_councils.csv": {
       "rows": 32,
       "columns": 8,
-      "sha256": "97d5b8e003477e1ca1d49043b5418fcd36efd3a8f4217d02a747e96e9b2d0ab9",
+      "sha256": "05728675ac40b3d5c7c04800dd5918c8314fd46f5dc0fc4f3b220d174f870b25",
       "description": "Drivers analysis: each council's actual vs expected recycling rate (main model) and how far it is above or below."
     },
     "driver_correlations.csv": {
       "rows": 6,
       "columns": 8,
-      "sha256": "7679d7bfbf20c0c407f69f5aff5edc8291d6e688cad5dd85b2719a24d409148f",
+      "sha256": "3bb94b9ef9e4b74f03368ba0313cc99e4b3e8095c6783ba1d7da352fd59ca25f",
       "description": "Drivers analysis: Spearman correlation of each predictor with the 2024 rate (all 32; mainland 29)."
     },
     "driver_leave_one_out.csv": {
       "rows": 128,
       "columns": 6,
-      "sha256": "369d2de18ebdf7370093709594b237d7900c680a296dfc2c62d3b9d120e786af",
+      "sha256": "f76cecef59a502f84495632eff1552d3eb3b1aa7bbb874af1ba3030140385a3a",
       "description": "Drivers analysis: main-model coefficients refitted with each council left out in turn."
     },
     "collection_services.csv": {
@@ -156,7 +156,7 @@
     "data_dictionary.csv": {
       "rows": 339,
       "columns": 8,
-      "sha256": "2acf098093b048817d7a35d39aba53a154252c13b2fe6c221c0f9eddea6615ba",
+      "sha256": "f596e988eb4c5e80a2206275b16e8a491f5c562aae3694e78158c267d60ed6e3",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
