@@ -17,16 +17,16 @@ def test_mass_balance_reconciliation():
     
     # Query the actual data warehouse table Atul specified
     query = """
-    SELECT waste_generated, waste_recycled, other_diversion, waste_landfilled 
+    SELECT generated_t, recycled_t, other_diversion_t, landfilled_t 
     FROM dw.fact_household_waste
     """
-    df = pd.read_sql(query, engine)
+    df = pd.read_sql(query, engine).astype(float)
     
     # Calculate outgoing waste
-    outgoing_waste = df['waste_recycled'] + df['other_diversion'] + df['waste_landfilled']
+    outgoing_waste = df['recycled_t'] + df['other_diversion_t'] + df['landfilled_t']
     
     # Calculate the variance
-    variance = abs(df['waste_generated'] - outgoing_waste)
+    variance = abs(df['generated_t'] - outgoing_waste)
     
     # Find any rows where the variance is greater than the 1.0 tonne tolerance
     anomalies = df[variance > 1.0]
