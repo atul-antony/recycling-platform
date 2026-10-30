@@ -1,1 +1,65 @@
 council_code,council_name,scenario_code,year,point_pct,lower80_pct,upper80_pct,lower95_pct,upper95_pct,benchmark_pct,gap_to_benchmark_pp,prob_reach_benchmark,status,borderline,rate_latest_pct,gap_latest_pp
+S12000005,Clackmannanshire,current_trend,2030,56.51,41.35,70.54,33.77,76.8,60.0,3.49,0.382,at_risk,True,56.509,3.491
+S12000005,Clackmannanshire,policy_change,2030,61.51,46.35,75.54,38.77,81.8,60.0,-1.51,0.551,on_track,True,56.509,3.491
+S12000006,Dumfries and Galloway,current_trend,2030,42.46,31.04,54.75,25.73,61.11,60.0,17.54,0.033,at_risk,False,42.4594,17.5406
+S12000006,Dumfries and Galloway,policy_change,2030,47.46,36.04,59.75,30.73,66.11,60.0,12.54,0.095,at_risk,False,42.4594,17.5406
+S12000008,East Ayrshire,current_trend,2030,48.74,34.92,62.75,28.39,69.51,60.0,11.26,0.153,at_risk,True,48.737,11.263
+S12000008,East Ayrshire,policy_change,2030,53.74,39.92,67.75,33.39,74.51,60.0,6.26,0.287,at_risk,True,48.737,11.263
+S12000010,East Lothian,current_trend,2030,54.25,45.39,62.86,40.78,67.13,60.0,5.75,0.199,at_risk,True,54.2527,5.7473
+S12000010,East Lothian,policy_change,2030,59.25,50.39,67.86,45.78,72.13,60.0,0.75,0.457,at_risk,True,54.2527,5.7473
+S12000011,East Renfrewshire,current_trend,2030,53.31,38.28,67.76,30.99,74.37,60.0,6.69,0.283,at_risk,True,53.3069,6.6931
+S12000011,East Renfrewshire,policy_change,2030,58.31,43.28,72.76,35.99,79.37,60.0,1.69,0.443,at_risk,True,53.3069,6.6931
+S12000013,Na h-Eileanan Siar,current_trend,2030,35.37,20.47,53.79,14.72,63.44,60.0,24.63,0.043,at_risk,False,35.3708,24.6292
+S12000013,Na h-Eileanan Siar,policy_change,2030,40.37,25.47,58.79,19.72,68.44,60.0,19.63,0.086,at_risk,False,35.3708,24.6292
+S12000014,Falkirk,current_trend,2030,50.87,42.2,59.49,37.76,63.86,60.0,9.13,0.087,at_risk,False,50.8715,9.1285
+S12000014,Falkirk,policy_change,2030,55.87,47.2,64.49,42.76,68.86,60.0,4.13,0.272,at_risk,True,50.8715,9.1285
+S12000017,Highland,current_trend,2030,45.83,36.89,55.06,32.45,59.84,60.0,14.17,0.024,at_risk,False,45.834,14.166
+S12000017,Highland,policy_change,2030,50.83,41.89,60.06,37.45,64.84,60.0,9.17,0.101,at_risk,True,45.834,14.166
+S12000018,Inverclyde,current_trend,2030,53.12,32.34,72.87,23.23,80.92,60.0,6.88,0.338,at_risk,True,53.1174,6.8826
+S12000018,Inverclyde,policy_change,2030,58.12,37.34,77.87,28.23,85.92,60.0,1.88,0.455,at_risk,True,53.1174,6.8826
+S12000019,Midlothian,current_trend,2030,45.95,34.95,57.36,29.64,63.16,60.0,14.05,0.056,at_risk,False,45.9453,14.0547
+S12000019,Midlothian,policy_change,2030,50.95,39.95,62.36,34.64,68.16,60.0,9.05,0.155,at_risk,True,45.9453,14.0547
+S12000020,Moray,current_trend,2030,50.81,39.31,62.23,33.59,67.84,60.0,9.19,0.153,at_risk,True,50.8103,9.1897
+S12000020,Moray,policy_change,2030,55.81,44.31,67.23,38.59,72.84,60.0,4.19,0.322,at_risk,True,50.8103,9.1897
+S12000021,North Ayrshire,current_trend,2030,52.95,45.13,60.63,41.06,64.51,60.0,7.05,0.12,at_risk,True,52.9476,7.0524
+S12000021,North Ayrshire,policy_change,2030,57.95,50.13,65.63,46.06,69.51,60.0,2.05,0.368,at_risk,True,52.9476,7.0524
+S12000023,Orkney Islands,current_trend,2030,18.18,11.59,27.34,9.03,33.21,60.0,41.82,0.0,at_risk,False,18.1755,41.8245
+S12000023,Orkney Islands,policy_change,2030,23.18,16.59,32.34,14.03,38.21,60.0,36.82,0.0,at_risk,False,18.1755,41.8245
+S12000026,Scottish Borders,current_trend,2030,44.63,30.84,59.3,24.58,66.6,60.0,15.37,0.089,at_risk,False,44.6305,15.3695
+S12000026,Scottish Borders,policy_change,2030,49.63,35.84,64.3,29.58,71.6,60.0,10.37,0.184,at_risk,True,44.6305,15.3695
+S12000027,Shetland Islands,current_trend,2030,19.62,10.94,32.64,7.88,41.06,60.0,40.38,0.0,at_risk,False,19.6152,40.3848
+S12000027,Shetland Islands,policy_change,2030,24.62,15.94,37.64,12.88,46.06,60.0,35.38,0.001,at_risk,False,19.6152,40.3848
+S12000028,South Ayrshire,current_trend,2030,55.08,45.54,64.26,40.58,68.76,60.0,4.92,0.25,at_risk,True,55.0785,4.9215
+S12000028,South Ayrshire,policy_change,2030,60.08,50.54,69.26,45.58,73.76,60.0,-0.08,0.504,on_track,True,55.0785,4.9215
+S12000029,South Lanarkshire,current_trend,2030,42.09,31.6,53.35,26.66,59.24,60.0,17.91,0.02,at_risk,False,42.0905,17.9095
+S12000029,South Lanarkshire,policy_change,2030,47.09,36.6,58.35,31.66,64.24,60.0,12.91,0.071,at_risk,False,42.0905,17.9095
+S12000030,Stirling,current_trend,2030,52.61,44.96,60.14,40.99,63.96,60.0,7.39,0.104,at_risk,True,52.6113,7.3887
+S12000030,Stirling,policy_change,2030,57.61,49.96,65.14,45.99,68.96,60.0,2.39,0.344,at_risk,True,52.6113,7.3887
+S12000033,Aberdeen City,current_trend,2030,40.61,32.34,49.45,28.34,54.18,60.0,19.39,0.002,at_risk,False,40.6097,19.3903
+S12000033,Aberdeen City,policy_change,2030,45.61,37.34,54.45,33.34,59.18,60.0,14.39,0.019,at_risk,False,40.6097,19.3903
+S12000034,Aberdeenshire,current_trend,2030,44.74,38.48,51.18,35.3,54.58,60.0,15.26,0.001,at_risk,False,44.7435,15.2565
+S12000034,Aberdeenshire,policy_change,2030,49.74,43.48,56.18,40.3,59.58,60.0,10.26,0.021,at_risk,False,44.7435,15.2565
+S12000035,Argyll and Bute,current_trend,2030,42.57,31.07,54.93,25.73,61.32,60.0,17.43,0.035,at_risk,False,42.5664,17.4336
+S12000035,Argyll and Bute,policy_change,2030,47.57,36.07,59.93,30.73,66.32,60.0,12.43,0.099,at_risk,False,42.5664,17.4336
+S12000036,City of Edinburgh,current_trend,2030,35.82,27.57,45.0,23.71,50.05,60.0,24.18,0.0,at_risk,False,35.8187,24.1813
+S12000036,City of Edinburgh,policy_change,2030,40.82,32.57,50.0,28.71,55.05,60.0,19.18,0.004,at_risk,False,35.8187,24.1813
+S12000038,Renfrewshire,current_trend,2030,42.67,30.55,55.73,24.98,62.45,60.0,17.33,0.044,at_risk,False,42.6687,17.3313
+S12000038,Renfrewshire,policy_change,2030,47.67,35.55,60.73,29.98,67.45,60.0,12.33,0.113,at_risk,True,42.6687,17.3313
+S12000039,West Dunbartonshire,current_trend,2030,39.95,30.86,49.8,26.54,55.06,60.0,20.05,0.005,at_risk,False,39.9544,20.0456
+S12000039,West Dunbartonshire,policy_change,2030,44.95,35.86,54.8,31.54,60.06,60.0,15.05,0.025,at_risk,False,39.9544,20.0456
+S12000040,West Lothian,current_trend,2030,42.12,24.09,62.52,16.98,72.13,60.0,17.88,0.132,at_risk,True,42.1161,17.8839
+S12000040,West Lothian,policy_change,2030,47.12,29.09,67.52,21.98,77.13,60.0,12.88,0.212,at_risk,True,42.1161,17.8839
+S12000041,Angus,current_trend,2030,50.44,38.04,62.79,31.97,68.8,60.0,9.56,0.163,at_risk,True,50.4412,9.5588
+S12000041,Angus,policy_change,2030,55.44,43.04,67.79,36.97,73.8,60.0,4.56,0.321,at_risk,True,50.4412,9.5588
+S12000042,Dundee City,current_trend,2030,34.08,27.97,40.76,25.02,44.46,60.0,25.92,0.0,at_risk,False,34.0764,25.9236
+S12000042,Dundee City,policy_change,2030,39.08,32.97,45.76,30.02,49.46,60.0,20.92,0.0,at_risk,False,34.0764,25.9236
+S12000045,East Dunbartonshire,current_trend,2030,52.01,36.56,67.09,29.2,74.01,60.0,7.99,0.255,at_risk,True,52.0112,7.9888
+S12000045,East Dunbartonshire,policy_change,2030,57.01,41.56,72.09,34.2,79.01,60.0,2.99,0.404,at_risk,True,52.0112,7.9888
+S12000047,Fife,current_trend,2030,43.1,35.51,51.03,31.74,55.23,60.0,16.9,0.003,at_risk,False,43.0958,16.9042
+S12000047,Fife,policy_change,2030,48.1,40.51,56.03,36.74,60.23,60.0,11.9,0.027,at_risk,False,43.0958,16.9042
+S12000048,Perth and Kinross,current_trend,2030,48.77,41.54,56.05,37.83,59.82,60.0,11.23,0.023,at_risk,False,48.7666,11.2334
+S12000048,Perth and Kinross,policy_change,2030,53.77,46.54,61.05,42.83,64.82,60.0,6.23,0.137,at_risk,True,48.7666,11.2334
+S12000049,Glasgow City,current_trend,2030,25.98,18.87,34.62,15.76,39.7,60.0,34.02,0.0,at_risk,False,25.9807,34.0193
+S12000049,Glasgow City,policy_change,2030,30.98,23.87,39.62,20.76,44.7,60.0,29.02,0.0,at_risk,False,25.9807,34.0193
+S12000050,North Lanarkshire,current_trend,2030,46.0,38.4,53.8,34.57,57.87,60.0,14.0,0.01,at_risk,False,46.0035,13.9965
+S12000050,North Lanarkshire,policy_change,2030,51.0,43.4,58.8,39.57,62.87,60.0,9.0,0.069,at_risk,False,46.0035,13.9965

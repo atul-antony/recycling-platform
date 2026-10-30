@@ -3,7 +3,7 @@ D01,docs/dictionary.yaml,log,True,0,every curated column documented
 M01,bi (all model tables),stop,True,0,keys unique and not null in 6 model tables
 M02,bi.fact_waste / bi.fact_forecast,stop,True,0,every fact row matches its dimensions; 32 councils x observed years = 480 rows
 M03,bi.fact_waste,stop,True,0,generated_t <= 0 or null: 0; population <= 0 or null: 0; recycled_t null: 0; land area <= 0 or null: 0
-M04,dw.fact_forecast,log,False,1,forecast file NOT loaded: 64 rows outside the forecast years 2026-2030
+M04,dw.fact_forecast,log,True,0,"320 rows, 32 councils, 2 scenarios, 2026-2030; contract met, loaded"
 M05,bi.dim_year,stop,True,0,observed facts only in observed years; forecasts only in forecast years; benchmark year present; year table contiguous
 M06,bi.v_scotland_check,log,True,0,"15 years, tolerance 0.1 pp: 15 within (largest 0.049 pp). Old-method years 2011-2020 compared on recycled + other diversion; metals method effect on the rate 0.01-0.22 pp"
 M07,bi.v_measure_reference,log,True,0,"480 council-years, tolerance 0.1 pp: 480 within; largest 0.050 pp"

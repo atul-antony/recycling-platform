@@ -24,15 +24,15 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `model_dim_council.csv` | 32 | Power BI model: councils with their characteristics (deprivation, rurality, density, island flag). |
 | `model_dim_year.csv` | 20 | Power BI model: years 2011-2030 with definition periods, break markers and like-for-like flags. |
 | `model_fact_waste.csv` | 480 | Power BI model: observed tonnes and population by council and year (480 rows). |
-| `model_fact_forecast.csv` | 0 | Power BI model: forecasts by council, year and scenario (empty until Forecasting delivers). |
+| `model_fact_forecast.csv` | 320 | Power BI model: forecasts by council, year and scenario (empty until Forecasting delivers). |
 | `model_dim_scenario.csv` | 2 | Power BI model: forecast scenarios. |
 | `model_dim_benchmark.csv` | 1 | Power BI model: the 60% benchmark, its year, source and status. |
 | `measure_reference.csv` | 495 | Expected values of the observed DAX measures for every council-year and Scotland, for checking the model. |
-| `forecast_reference.csv` | 0 | Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded). |
+| `forecast_reference.csv` | 64 | Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded). |
 | `scotland_check.csv` | 15 | Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06). |
 | `data_dictionary.csv` | 339 | Column definitions for the curated tables. |
 | `validation_results.csv` | 41 | Results of every validation rule in the build these files came from. |
-| `exceptions.csv` | 205 | Logged issues (tonnage imbalances, cross-source differences), not corrected in the data. |
+| `exceptions.csv` | 155 | Logged issues (tonnage imbalances, cross-source differences), not corrected in the data. |
 
 ## council_year_panel.csv columns
 
