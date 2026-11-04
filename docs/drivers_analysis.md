@@ -4,8 +4,7 @@
 household recycling rates?
 
 This is objective **O5** of the Drivers & Data Model specification (Raj Kumar,
-form dated 18 October 2026). Atul Antony built it on 20 Oct 2026 while covering the role,
-following the specification as written. Section 6 lists the few points where the
+form dated 18 October 2026). Section 6 lists the few points where the
 specification left a choice open. Code: `src/pipeline/drivers.py`. It runs on
 every build, and rule V20 checks it. Results are in `bi.driver_*` (Power BI) and
 `data/exports/driver_*.csv`.
