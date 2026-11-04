@@ -125,7 +125,12 @@ Raj Kumar agreed, no objections by 23 Oct 2026).
 - **Tests:** `tests/test_drivers.py` recovers known coefficients from made-up data
   (runs in CI) and checks the real results (needs the raw data).
 
-## 6. Choices the specification left open (for Raj to confirm)
+## 6. Choices the specification left open (agreed by Raj, 4 Nov 2026)
+
+Raj Kumar, owner of the Drivers specification, replied on 4 Nov 2026 that all three
+choices below are OK: the interval type (OLS main, HC3 alongside), NRS land area,
+and the display bands with their caption. Recorded in `docs/decisions.md` and
+`docs/governance_approvals.md`.
 
 1. **Interval type.** The specification does not name one. The main figures use
    ordinary OLS intervals (the statsmodels default); HC3

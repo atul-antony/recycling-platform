@@ -11,6 +11,24 @@ Each entry gives the decision, the evidence behind it and who approved it.
 **Status of the figures:** Six councils' 2025 tonnages do not balance (Orkney being the largest). These have been logged as known exceptions without altering the raw SEPA reporting, bringing the total known mass-balance anomalies in the database to 81.
 
 
+## 4 November 2026
+
+### Drivers analysis: open choices confirmed (recorded by Atul Antony, Data Engineer)
+
+**Decision:** Raj Kumar (owner of the Drivers specification) replied on 4 Nov 2026 that
+all three choices the specification left open are OK.
+
+- **Interval type:** ordinary OLS intervals are the main ones, with HC3 robust
+  intervals alongside. For deprivation in 2024 only the OLS interval includes zero
+  (-4.45 to 0.28, p = 0.08; HC3 -3.90 to -0.28, p = 0.03). The report says the
+  evidence is suggestive, not firm, and does not quote the smaller p-value.
+- **Land area:** NRS land area is used instead of the Scottish Government figure,
+  because it matches the NRS population; the two agree within 0.34% (rule V16).
+- **Above or below expected bands:** standardised residual at +-1 and +-2 with neutral
+  labels and a caption (about a third of councils fall outside +-1 by chance alone;
+  no council is a statistical outlier). A display aid, not in the specification.
+- Governance sign-off on this entry is still to be added by the Governance lead.
+
 ## 25 October 2026
 
 ### RQ1: collection services (recorded by Atul Antony, Data Engineer)
