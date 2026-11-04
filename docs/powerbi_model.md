@@ -13,8 +13,7 @@ The model lives in two places:
 - **Power BI Desktop** imports those tables, sets the relationships and holds the
   measures from `powerbi/measures.yaml`.
 
-Owner: Drivers & Data Model (Raj Kumar). The first build, 18 Oct 2026, was done by
-Atul Antony while Raj was unavailable.
+Owner: Drivers & Data Model (Raj Kumar).
 
 ## 1. Design
 
