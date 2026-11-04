@@ -45,55 +45,55 @@ Build a table visual with `dim_council[council_name]`, `dim_year[year]` and the 
 
 | Council | Why | Year | Measure | Expected | Power BI | Pass |
 |---|---|---|---|---|---|---|
-| Shetland Islands | lowest rate 2024 | 2022 | Recycling rate (%) | 20.7 |  |  |
-| Shetland Islands | lowest rate 2024 | 2022 | Year-on-year change (pp) | +2.5 |  |  |
-| Shetland Islands | lowest rate 2024 | 2023 | Recycling rate (%) | 20.7 |  |  |
-| Shetland Islands | lowest rate 2024 | 2023 | Year-on-year change (pp) | +0.0 |  |  |
-| Shetland Islands | lowest rate 2024 | 2024 | Recycling rate (%) | 20.5 |  |  |
-| Shetland Islands | lowest rate 2024 | 2024 | Year-on-year change (pp) | -0.1 |  |  |
-| Shetland Islands | lowest rate 2024 | 2025 | Recycling rate (%) | 19.6 |  |  |
-| Shetland Islands | lowest rate 2024 | 2025 | Year-on-year change (pp) | -0.9 |  |  |
-| Shetland Islands | lowest rate 2024 | latest | Gap to benchmark, latest year (pp) | +40.4 |  |  |
-| Shetland Islands | lowest rate 2024 | latest | Rank, latest year | 31 |  |  |
-| Clackmannanshire | highest rate 2024 | 2022 | Recycling rate (%) | 51.2 |  |  |
-| Clackmannanshire | highest rate 2024 | 2022 | Year-on-year change (pp) | +1.2 |  |  |
-| Clackmannanshire | highest rate 2024 | 2023 | Recycling rate (%) | 52.0 |  |  |
-| Clackmannanshire | highest rate 2024 | 2023 | Year-on-year change (pp) | +0.8 |  |  |
-| Clackmannanshire | highest rate 2024 | 2024 | Recycling rate (%) | 57.2 |  |  |
-| Clackmannanshire | highest rate 2024 | 2024 | Year-on-year change (pp) | +5.2 |  |  |
-| Clackmannanshire | highest rate 2024 | 2025 | Recycling rate (%) | 56.5 |  |  |
-| Clackmannanshire | highest rate 2024 | 2025 | Year-on-year change (pp) | -0.7 |  |  |
-| Clackmannanshire | highest rate 2024 | latest | Gap to benchmark, latest year (pp) | +3.5 |  |  |
-| Clackmannanshire | highest rate 2024 | latest | Rank, latest year | 1 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | 2022 | Recycling rate (%) | 37.1 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | 2022 | Year-on-year change (pp) | -2.8 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | 2023 | Recycling rate (%) | 38.0 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | 2023 | Year-on-year change (pp) | +0.9 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | 2024 | Recycling rate (%) | 37.5 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | 2024 | Year-on-year change (pp) | -0.5 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | 2025 | Recycling rate (%) | 35.8 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | 2025 | Year-on-year change (pp) | -1.7 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | latest | Gap to benchmark, latest year (pp) | +24.2 |  |  |
-| City of Edinburgh | changed by the 2022 metals rule | latest | Rank, latest year | 27 |  |  |
-| East Ayrshire | revised in 2023 | 2022 | Recycling rate (%) | 48.5 |  |  |
-| East Ayrshire | revised in 2023 | 2022 | Year-on-year change (pp) | +0.0 |  |  |
-| East Ayrshire | revised in 2023 | 2023 | Recycling rate (%) | 51.5 |  |  |
-| East Ayrshire | revised in 2023 | 2023 | Year-on-year change (pp) | +2.9 |  |  |
-| East Ayrshire | revised in 2023 | 2024 | Recycling rate (%) | 49.2 |  |  |
-| East Ayrshire | revised in 2023 | 2024 | Year-on-year change (pp) | -2.3 |  |  |
-| East Ayrshire | revised in 2023 | 2025 | Recycling rate (%) | 48.7 |  |  |
-| East Ayrshire | revised in 2023 | 2025 | Year-on-year change (pp) | -0.5 |  |  |
-| East Ayrshire | revised in 2023 | latest | Gap to benchmark, latest year (pp) | +11.3 |  |  |
-| East Ayrshire | revised in 2023 | latest | Rank, latest year | 13 |  |  |
-| Scotland | Scotland (all 32 councils) | 2022 | Recycling rate (%) | 43.3 |  |  |
-| Scotland | Scotland (all 32 councils) | 2022 | Year-on-year change (pp) | +0.3 |  |  |
-| Scotland | Scotland (all 32 councils) | 2023 | Recycling rate (%) | 43.5 |  |  |
-| Scotland | Scotland (all 32 councils) | 2023 | Year-on-year change (pp) | +0.2 |  |  |
-| Scotland | Scotland (all 32 councils) | 2024 | Recycling rate (%) | 44.3 |  |  |
-| Scotland | Scotland (all 32 councils) | 2024 | Year-on-year change (pp) | +0.7 |  |  |
-| Scotland | Scotland (all 32 councils) | 2025 | Recycling rate (%) | 42.8 |  |  |
-| Scotland | Scotland (all 32 councils) | 2025 | Year-on-year change (pp) | -1.4 |  |  |
-| Scotland | Scotland (all 32 councils) | latest | Gap to benchmark, latest year (pp) | +17.2 |  |  |
-| All councils | card | latest | Councils at or above benchmark, latest year | 0 |  |  |
+| Shetland Islands | lowest rate 2024 | 2022 | Recycling rate (%) | 20.7 | 20.7 | Pass |
+| Shetland Islands | lowest rate 2024 | 2022 | Year-on-year change (pp) | +2.5 | +2.5 | Pass |
+| Shetland Islands | lowest rate 2024 | 2023 | Recycling rate (%) | 20.7 | 20.7 | Pass |
+| Shetland Islands | lowest rate 2024 | 2023 | Year-on-year change (pp) | +0.0 | +0.0 | Pass |
+| Shetland Islands | lowest rate 2024 | 2024 | Recycling rate (%) | 20.5 | 20.5 | Pass |
+| Shetland Islands | lowest rate 2024 | 2024 | Year-on-year change (pp) | -0.1 | -0.1 | Pass  |
+| Shetland Islands | lowest rate 2024 | 2025 | Recycling rate (%) | 19.6 | 19.6 | Pass |
+| Shetland Islands | lowest rate 2024 | 2025 | Year-on-year change (pp) | -0.9 | -0.9 | Pass |
+| Shetland Islands | lowest rate 2024 | latest | Gap to benchmark, latest year (pp) | +40.4 | +40.4 | Pass |
+| Shetland Islands | lowest rate 2024 | latest | Rank, latest year | 31 | 31 | Pass |
+| Clackmannanshire | highest rate 2024 | 2022 | Recycling rate (%) | 51.2 | 51.2 | Pass  |
+| Clackmannanshire | highest rate 2024 | 2022 | Year-on-year change (pp) | +1.2 | +1.2 | Pass |
+| Clackmannanshire | highest rate 2024 | 2023 | Recycling rate (%) | 52.0 | 52.0 | Pass |
+| Clackmannanshire | highest rate 2024 | 2023 | Year-on-year change (pp) | +0.8 | +0.8 | Pass |
+| Clackmannanshire | highest rate 2024 | 2024 | Recycling rate (%) | 57.2 | 57.2 | Pass |
+| Clackmannanshire | highest rate 2024 | 2024 | Year-on-year change (pp) | +5.2 | +5.2 | Pass |
+| Clackmannanshire | highest rate 2024 | 2025 | Recycling rate (%) | 56.5 | 56.5 | Pass |
+| Clackmannanshire | highest rate 2024 | 2025 | Year-on-year change (pp) | -0.7 | -0.7 | Pass |
+| Clackmannanshire | highest rate 2024 | latest | Gap to benchmark, latest year (pp) | +3.5 | +3.5 | Pass |
+| Clackmannanshire | highest rate 2024 | latest | Rank, latest year | 1 | 1 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | 2022 | Recycling rate (%) | 37.1 | 37.1 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | 2022 | Year-on-year change (pp) | -2.8 | -2.8 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | 2023 | Recycling rate (%) | 38.0 | 38.0 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | 2023 | Year-on-year change (pp) | +0.9 | +0.9 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | 2024 | Recycling rate (%) | 37.5 | 37.5 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | 2024 | Year-on-year change (pp) | -0.5 | -0.5 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | 2025 | Recycling rate (%) | 35.8 | 35.8 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | 2025 | Year-on-year change (pp) | -1.7 | -1.7 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | latest | Gap to benchmark, latest year (pp) | +24.2 | +24.2 | Pass |
+| City of Edinburgh | changed by the 2022 metals rule | latest | Rank, latest year | 27 | 27 | Pass |
+| East Ayrshire | revised in 2023 | 2022 | Recycling rate (%) | 48.5 | 48.5 | Pass |
+| East Ayrshire | revised in 2023 | 2022 | Year-on-year change (pp) | +0.0 | +0.0 | Pass |
+| East Ayrshire | revised in 2023 | 2023 | Recycling rate (%) | 51.5 | 51.5 | Pass |
+| East Ayrshire | revised in 2023 | 2023 | Year-on-year change (pp) | +2.9 | +2.9 | Pass |
+| East Ayrshire | revised in 2023 | 2024 | Recycling rate (%) | 49.2 | 49.2 | Pass |
+| East Ayrshire | revised in 2023 | 2024 | Year-on-year change (pp) | -2.3 | -2.3 | Pass |
+| East Ayrshire | revised in 2023 | 2025 | Recycling rate (%) | 48.7 | 48.7 | Pass |
+| East Ayrshire | revised in 2023 | 2025 | Year-on-year change (pp) | -0.5 | -0.5 | Pass |
+| East Ayrshire | revised in 2023 | latest | Gap to benchmark, latest year (pp) | +11.3 | +11.3 | Pass |
+| East Ayrshire | revised in 2023 | latest | Rank, latest year | 13 | 13 | Pass |
+| Scotland | Scotland (all 32 councils) | 2022 | Recycling rate (%) | 43.3 | 43.3 | Pass |
+| Scotland | Scotland (all 32 councils) | 2022 | Year-on-year change (pp) | +0.3 | +0.3 | Pass |
+| Scotland | Scotland (all 32 councils) | 2023 | Recycling rate (%) | 43.5 | 43.5 | Pass |
+| Scotland | Scotland (all 32 councils) | 2023 | Year-on-year change (pp) | +0.2 | +0.2 | Pass |
+| Scotland | Scotland (all 32 councils) | 2024 | Recycling rate (%) | 44.3 | 44.3 | Pass |
+| Scotland | Scotland (all 32 councils) | 2024 | Year-on-year change (pp) | +0.7 | +0.7 | Pass |
+| Scotland | Scotland (all 32 councils) | 2025 | Recycling rate (%) | 42.8 | 42.8 | Pass |
+| Scotland | Scotland (all 32 councils) | 2025 | Year-on-year change (pp) | -1.4 | -1.4 | Pass |
+| Scotland | Scotland (all 32 councils) | latest | Gap to benchmark, latest year (pp) | +17.2 | +17.2 | Pass |
+| All councils | card | latest | Councils at or above benchmark, latest year | 0 | 0 | Pass |
 
-Checked by: ________  Date: ________  Power BI file / commit: ________
+Checked by: Rajkumar Bellamkonda  Date: 04-11-2026  Power BI file / commit: ________
