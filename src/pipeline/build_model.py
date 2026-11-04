@@ -353,6 +353,23 @@ def _fmt(v, nd=1, sign=False):
     return f"{float(v):+.{nd}f}" if sign else f"{float(v):.{nd}f}"
 
 
+def _previous_hand_check() -> tuple[dict, str | None]:
+    """Power BI values already typed into part 2 of the log, keyed by (council, why, year,
+    measure), so a rebuild does not erase a hand check. Returns (entries, 'Checked by' line)."""
+    entries: dict = {}
+    checked = None
+    if not TEST_LOG_FILE.exists():
+        return entries, checked
+    for line in TEST_LOG_FILE.read_text(encoding="utf-8").splitlines():
+        if line.startswith("Checked by:") and not line.startswith("Checked by: ________"):
+            checked = line
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 7 and cells[5] not in ("", "Power BI") \
+                and not cells[5].startswith("---"):
+            entries[tuple(cells[:4])] = (cells[4], cells[5], cells[6])
+    return entries, checked
+
+
 def write_test_log(conn, results: list[Result], run_id: int, git_commit: str | None) -> None:
     m = [r for r in results if r.rule_id.startswith("M")]
     out = ["# Reporting model test log", "",
@@ -399,20 +416,40 @@ def write_test_log(conn, results: list[Result], run_id: int, git_commit: str | N
             "Type each Power BI value in, then mark pass if it matches the expected value to the "
             "displayed decimals.", "",
             "| Council | Why | Year | Measure | Expected | Power BI | Pass |", "|---|---|---|---|---|---|---|"]
+    # Keep hand-entered Power BI values whose expected value has not changed; a row whose
+    # expected value moved is left blank so it has to be checked again.
+    prev, prev_checked = _previous_hand_check()
+    counts = {"rows": 0, "kept": 0}
+
+    def add(council, why, year, measure, expected):
+        counts["rows"] += 1
+        pb = ps = ""
+        old = prev.get((str(council), why, str(year), measure))
+        if old and old[0] == expected:
+            pb, ps = old[1], old[2]
+            counts["kept"] += 1
+        out.append(f"| {council} | {why} | {year} | {measure} | {expected} | {pb} | {ps} |")
+
     for code, why in SAMPLE:
         rows = ref[ref.council_code == code]
         for r in rows.itertuples():
-            out.append(f"| {r.council_name} | {why} | {r.year} | Recycling rate (%) | {_fmt(r.rate_pct)} |  |  |")
+            add(r.council_name, why, r.year, "Recycling rate (%)", _fmt(r.rate_pct))
             note = "" if r.yoy_like_for_like else " (not like-for-like)"
-            out.append(f"| {r.council_name} | {why} | {r.year} | Year-on-year change (pp) | "
-                       f"{_fmt(r.yoy_change_pp, 1, True)}{note} |  |  |")
+            add(r.council_name, why, r.year, "Year-on-year change (pp)",
+                f"{_fmt(r.yoy_change_pp, 1, True)}{note}")
         last = rows.iloc[-1]
-        out.append(f"| {last.council_name} | {why} | latest | Gap to benchmark, latest year (pp) | "
-                   f"{_fmt(last.gap_to_benchmark_pp, 1, True)} |  |  |")
+        add(last.council_name, why, "latest", "Gap to benchmark, latest year (pp)",
+            _fmt(last.gap_to_benchmark_pp, 1, True))
         if code in rank:
-            out.append(f"| {last.council_name} | {why} | latest | Rank, latest year | {rank[code]} |  |  |")
+            add(last.council_name, why, "latest", "Rank, latest year", str(rank[code]))
     n_at = int(conn.execute(text("SELECT COUNT(*) FROM bi.v_measure_reference WHERE is_latest_year "
                                  "AND council_code <> 'S92000003' AND gap_to_benchmark_pp <= 0")).scalar())
-    out += [f"| All councils | card | latest | Councils at or above benchmark, latest year | {n_at} |  |  |",
-            "", "Checked by: ________  Date: ________  Power BI file / commit: ________", ""]
+    add("All councils", "card", "latest", "Councils at or above benchmark, latest year", str(n_at))
+    all_kept = counts["kept"] == counts["rows"] and counts["rows"] > 0
+    out.append("")
+    if counts["kept"] and not all_kept:
+        out += [f"{counts['kept']} of {counts['rows']} hand-entered Power BI values were kept from the "
+                "previous log; rows left blank have a new expected value and need checking again.", ""]
+    out += [prev_checked if (all_kept and prev_checked)
+            else "Checked by: ________  Date: ________  Power BI file / commit: ________", ""]
     TEST_LOG_FILE.write_text("\n".join(out), encoding="utf-8")
