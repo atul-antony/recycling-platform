@@ -204,3 +204,46 @@ CREATE TABLE stg.collection_service (
     notes                    TEXT,
     PRIMARY KEY (src_file_id, src_row)
 );
+
+-- P17 SEPA Waste Capacity Maps: licensed waste sites (downloaded November 2026)
+CREATE TABLE stg.sepa_site_licensed (
+    src_file_id           INT           NOT NULL REFERENCES stg.source_file,
+    src_row               INT           NOT NULL,      -- record number in the file, header = 1
+    year                  SMALLINT      NOT NULL,
+    permit_number         VARCHAR(30)   NOT NULL,
+    operator_organisation VARCHAR(200),
+    site_name_address     TEXT,
+    local_authority       VARCHAR(60)   NOT NULL,      -- as published; 'Scotland' = mobile plant
+    annual_capacity_t     NUMERIC(16,3),
+    waste_type            VARCHAR(200),
+    inputs_t              NUMERIC(16,3),               -- Table B
+    outputs_t             NUMERIC(16,3),               -- Table D
+    status                VARCHAR(20)   NOT NULL,
+    activity              TEXT          NOT NULL,
+    longitude             NUMERIC(14,7),
+    latitude              NUMERIC(14,7),
+    PRIMARY KEY (src_file_id, src_row)
+);
+
+-- P18 SEPA Waste Capacity Maps: landfill table (downloaded November 2026)
+CREATE TABLE stg.sepa_site_landfill (
+    src_file_id              INT           NOT NULL REFERENCES stg.source_file,
+    src_row                  INT           NOT NULL,
+    year                     SMALLINT      NOT NULL,
+    permit_number            VARCHAR(30)   NOT NULL,
+    operator_organisation    VARCHAR(200),
+    site_name_address        TEXT,
+    status                   VARCHAR(30)   NOT NULL,
+    landfill_type            VARCHAR(30)   NOT NULL,
+    local_authority          VARCHAR(60)   NOT NULL,
+    annual_capacity_t        NUMERIC(16,3),
+    lifetime_capacity_t      NUMERIC(16,3),
+    ceasing_date             DATE,
+    remaining_capacity_t     NUMERIC(16,3),           -- 'as at 31 December'
+    waste_accepted_t         NUMERIC(16,3),
+    annual_capacity_alt_t    NUMERIC(16,3),           -- SEPA repeats two columns; kept for rule V25
+    remaining_capacity_alt_t NUMERIC(16,3),
+    longitude                NUMERIC(14,7),
+    latitude                 NUMERIC(14,7),
+    PRIMARY KEY (src_file_id, src_row)
+);

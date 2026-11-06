@@ -41,6 +41,22 @@ bi.dim_year,version_flag,text,,"sgov_vintage, revised, first_published or curren
 bi.dim_year,year,smallint,,Calendar year 2011-2030,,,True
 bi.dim_year,year_label,text,,Year as text,,,True
 bi.dim_year,yoy_like_for_like,boolean,,false for 2011 (no earlier year) and for every break year; year-on-year change is flagged when false,,,True
+bi.facility_council_year,anaerobic_digestion_sites,bigint,,Operational permits that include anaerobic digestion,,,True
+bi.facility_council_year,annual_capacity_assumed_t,numeric,assumed tonnes per year,"Sum of permitted annual capacity over operational rows. SEPA does not state the unit for the licensed file, so tonnes are assumed (condition agreed with Raj, 6 Nov 2026) until SEPA confirms. Permitted, not throughput; blanks count as 0, so it understates where capacity is not stated",,,True
+bi.facility_council_year,capacity_unit,text,,Unit label for the capacity columns: assumed tonnes (unit not stated by SEPA),,,True
+bi.facility_council_year,civic_amenity_capacity_assumed_t,numeric,assumed tonnes per year,"Permitted annual capacity (assumed tonnes, as above) of operational rows that include a civic amenity site; a multi-activity permit's capacity counts here in full",,,True
+bi.facility_council_year,civic_amenity_sites,bigint,,"Operational permits whose activity includes civic amenity; a permit with several activities is counted under each, so the activity columns do not add up to operational_licences",,,True
+bi.facility_council_year,composting_sites,bigint,,Operational permits that include composting,,,True
+bi.facility_council_year,council_code,character,GSS code,Council (32),,,True
+bi.facility_council_year,incineration_sites,bigint,,Operational permits that include incineration or co-incineration,,,True
+bi.facility_council_year,inputs_t_reported,numeric,tonnes,"Sum of inputs reported (Table B) by operational rows; not every site reports, see licences_reporting_inputs",,,True
+bi.facility_council_year,is_provisional,boolean,,"true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026); show them as provisional on any chart or table",,,True
+bi.facility_council_year,landfill_licences,bigint,,Operational permits whose activity includes an operating landfill (see bi.landfill_council_year for capacity),,,True
+bi.facility_council_year,licences_reporting_inputs,bigint,,Operational rows with a reported inputs figure,,,True
+bi.facility_council_year,metal_recycler_sites,bigint,,Operational permits that include a metal recycler,,,True
+bi.facility_council_year,operational_licences,bigint,,Distinct permits with status Operational in that council and year,,,True
+bi.facility_council_year,transfer_station_sites,bigint,,Operational permits that include a transfer station,,,True
+bi.facility_council_year,year,smallint,year,2015-2025; a council with no operational sites shows zeros,,,True
 bi.fact_forecast,borderline,boolean,,80% interval contains the benchmark,,,True
 bi.fact_forecast,council_code,character,GSS code,Council,dw.fact_forecast,,True
 bi.fact_forecast,input_release,character varying,,SEPA release the forecasts were fitted on,,,True
@@ -65,6 +81,16 @@ bi.fact_waste,recycling_rate_pub,numeric,%,"SEPA's published rate, for reconcili
 bi.fact_waste,release_id,character varying,,SEPA release of the row,,,True
 bi.fact_waste,version_flag,character varying,,"sgov_vintage, revised, first_published or current",,,True
 bi.fact_waste,year,smallint,,Observed year,,,True
+bi.landfill_council_year,annual_capacity_t,numeric,tonnes per year,"Sum of annual capacity on permit, operational landfills",,,True
+bi.landfill_council_year,council_code,character,GSS code,Council (32),,,True
+bi.landfill_council_year,is_provisional,boolean,,"true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026)",,,True
+bi.landfill_council_year,landfills_reporting_waste,bigint,,Operational landfills with a waste-accepted figure,,,True
+bi.landfill_council_year,operational_inert,bigint,,"Of these, Inert",,,True
+bi.landfill_council_year,operational_landfills,bigint,,Landfill permits with status Operational in that council and year,,,True
+bi.landfill_council_year,operational_non_hazardous,bigint,,"Of these, Non-Hazardous",,,True
+bi.landfill_council_year,remaining_capacity_t,numeric,tonnes,"Sum of remaining capacity as at 31 December, operational landfills; permitted capacity, not an estimate of years left",,,True
+bi.landfill_council_year,waste_accepted_t,numeric,tonnes,"Sum of waste accepted that year, operational landfills; only those reporting it (see landfills_reporting_waste)",,,True
+bi.landfill_council_year,year,smallint,year,2015-2025; a council with no operational landfill shows zeros,,,True
 bi.v_forecast_reference,benchmark_pct,numeric,%,= [Benchmark rate (%)],,,True
 bi.v_forecast_reference,borderline,boolean,,80% interval contains the benchmark,,,True
 bi.v_forecast_reference,council_code,character,GSS code,Council,,,True
@@ -235,6 +261,22 @@ dw.fact_land_area,council_code,character,GSS code,Council,,,False
 dw.fact_land_area,is_primary,boolean,,true for the source used for density (NRS),,,False
 dw.fact_land_area,release_id,character varying,,Release,dw.dim_release,,False
 dw.fact_land_area,source,character varying,,"nrs (NRS mid-2025 Table 4) | sg_land_2014 (SG land area, 2011 data zones) | boundary (Spatial Hub boundary file)",,,False
+dw.fact_landfill_site,annual_capacity_t,numeric,tonnes per year,Annual capacity on permit as published; NULL when blank,,thousands separators removed (western and Indian grouping),True
+dw.fact_landfill_site,ceasing_date,date,,"Estimated date for ceasing landfill, as published (blank for most rows); Excel's empty date 31/12/1899 is read as blank",,,True
+dw.fact_landfill_site,coords_status,character varying,,"ok | missing | invalid, as for licensed sites",,,False
+dw.fact_landfill_site,council_code,character,GSS code,"Council the landfill is in, from SEPA's 'Local Authority'",,council name resolved through dw.council_name_map,False
+dw.fact_landfill_site,landfill_type,character varying,,Inert | Non-Hazardous | Hazardous | Historical - Unavailable | Pet cemetery,,,False
+dw.fact_landfill_site,latitude,numeric,degrees,WGS84 latitude as published; NULL unless coords_status = ok,,,True
+dw.fact_landfill_site,lifetime_capacity_t,numeric,tonnes,Total landfill capacity (lifetime) on permit as published; in 5 rows remaining capacity is larger (rule V25),,,True
+dw.fact_landfill_site,longitude,numeric,degrees,WGS84 longitude as published; NULL unless coords_status = ok,,,True
+dw.fact_landfill_site,permit_number,character varying,,SEPA permit or licence number,,,False
+dw.fact_landfill_site,release_id,character varying,,Release (SEPA_SITES_2026),,,False
+dw.fact_landfill_site,remaining_capacity_t,numeric,tonnes,"Remaining capacity as at 31 December, from the column 'Remaining Capacity as at 31 December (tonnes)'; SEPA's repeated 'Remaining Capacity' column differs by 1 t in 9 rows (rule V25)",,,True
+dw.fact_landfill_site,src_file_id,integer,,Source file (stg.source_file),,,False
+dw.fact_landfill_site,src_row,integer,,"Record number in the SEPA download, header = 1",,,False
+dw.fact_landfill_site,status,character varying,,Operational status in that year: Operational | Not operational | Not authorised by SEPA,,,False
+dw.fact_landfill_site,waste_accepted_t,numeric,tonnes,Waste accepted that year as published; blank for most rows (reported for about 20%); in 26 rows it exceeds annual capacity (rule V25),,,True
+dw.fact_landfill_site,year,smallint,year,Year of the SEPA landfill return (2015-2025; 2025 may be provisional),Waste Capacity Maps - Landfill table for download.csv,,False
 dw.fact_lgbf_waste,council_code,character,GSS code,Council,,LGBF names matched via dw.council_name_map,False
 dw.fact_lgbf_waste,denominator,numeric,premises,Denominator,,,True
 dw.fact_lgbf_waste,fin_year,character,,Year label as published (e.g. 2024-25),,,False
@@ -244,6 +286,29 @@ dw.fact_lgbf_waste,release_id,character varying,,Release,dw.dim_release,,False
 dw.fact_lgbf_waste,value_cash,numeric,GBP per premises / proportion 0-1,Indicator value in cash terms,LGBF_Data_Table_Cash.csv,,True
 dw.fact_lgbf_waste,value_real,numeric,GBP per premises at 2024-25 prices / proportion,Indicator value in real terms,LGBF_Data_Table_Real.csv,,True
 dw.fact_lgbf_waste,year,smallint,,First calendar year of the LGBF label (2024-25 -> 2024). For ENV06 this is SEPA's calendar year (checked by V17); for costs it is the financial year starting April of that year; for ENV07a the last year of a 3-year rolling window,,,False
+dw.fact_licensed_site,activity,text,,Waste site activity as published; several activities are separated by ' / ',,,False
+dw.fact_licensed_site,anaerobic_digestion,boolean,,true if the activity includes 'Anaerobic digestion',,,False
+dw.fact_licensed_site,annual_capacity_t,numeric,tonnes per year,"Permitted annual capacity as published; the file gives no unit, tonnes assumed (the landfill file states tonnes). NULL when blank (about 4%); 0 is as published",,thousands separators removed (western and Indian grouping),True
+dw.fact_licensed_site,civic_amenity,boolean,,true if the activity includes 'Civic amenity' (household waste recycling centre),,,False
+dw.fact_licensed_site,composting,boolean,,true if the activity includes 'Composting',,,False
+dw.fact_licensed_site,coords_status,character varying,,"ok = a Scottish location; missing = blank in the file; invalid = outside Scotland (for example latitude 557.78), not kept and not corrected",,,False
+dw.fact_licensed_site,council_code,character,GSS code,"Council the site is in, from SEPA's 'Local Authority of site'; mobile plant labelled 'Scotland' is not loaded",,council name resolved through dw.council_name_map,False
+dw.fact_licensed_site,incineration,boolean,,true if the activity includes 'Incineration' or 'Co-incineration',,,False
+dw.fact_licensed_site,inputs_t,numeric,tonnes,"Waste inputs to the site (SEPA Table B) as returned; blank for about 38% of rows, so a total understates inputs",,thousands separators removed,True
+dw.fact_licensed_site,landfill,boolean,,true if the activity includes 'Landfill'; 'Landfill (not operational)' is not flagged,,,False
+dw.fact_licensed_site,latitude,numeric,degrees,WGS84 latitude as published; NULL unless coords_status = ok,,,True
+dw.fact_licensed_site,longitude,numeric,degrees,WGS84 longitude as published; NULL unless coords_status = ok,,,True
+dw.fact_licensed_site,metal_recycler,boolean,,true if the activity includes 'Metal recycler',,,False
+dw.fact_licensed_site,other_treatment,boolean,,true if the activity includes 'Other treatment',,,False
+dw.fact_licensed_site,outputs_t,numeric,tonnes,Waste outputs from the site (SEPA Table D) as returned; blank for about 40% of rows,,thousands separators removed,True
+dw.fact_licensed_site,permit_number,character varying,,SEPA permit or licence number (WML or PPC),,,False
+dw.fact_licensed_site,release_id,character varying,,Release (SEPA_SITES_2026),,,False
+dw.fact_licensed_site,src_file_id,integer,,Source file (stg.source_file); with src_row leads back to the published row,,,False
+dw.fact_licensed_site,src_row,integer,,"Record number in the SEPA download, header = 1",,,False
+dw.fact_licensed_site,status,character varying,,Operational status of the site in that year: Operational | Not operational | Not applicable,,,False
+dw.fact_licensed_site,transfer_station,boolean,,true if the activity includes 'Transfer station',,,False
+dw.fact_licensed_site,waste_type,character varying,,"Waste types the site is licensed for, as published (household, commercial, industrial, ...)",,,True
+dw.fact_licensed_site,year,smallint,year,Year of the SEPA waste sites return (2015-2025; 2025 may be provisional),Waste Capacity Maps - Licensed sites information for download.csv,,False
 dw.fact_population,council_code,character,GSS code,Council,,,False
 dw.fact_population,population,integer,persons,"Mid-year population estimate, all persons","NRS mid-year estimates time series, Table 3 (rebased series to mid-2025)",,False
 dw.fact_population,release_id,character varying,,Release,dw.dim_release,,False

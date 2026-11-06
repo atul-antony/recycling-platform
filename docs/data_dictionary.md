@@ -507,3 +507,88 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | spearman_rho | numeric | no |  | Spearman rank correlation between weeks between collections and the 2024 recycling rate; positive = less frequent collection goes with higher recycling |  |
 | spearman_p | numeric | no |  | Two-sided p-value for rho (about 0.05 in the main sample, so borderline). Association only: councils with low recycling often cut frequency to raise it |  |
 | note | character varying | yes |  | What the sample includes and why |  |
+
+## dw.fact_licensed_site
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| src_file_id | integer | no |  | Source file (stg.source_file); with src_row leads back to the published row |  |
+| src_row | integer | no |  | Record number in the SEPA download, header = 1 |  |
+| year | smallint | no | year | Year of the SEPA waste sites return (2015-2025; 2025 may be provisional) | Waste Capacity Maps - Licensed sites information for download.csv |
+| permit_number | character varying | no |  | SEPA permit or licence number (WML or PPC) |  |
+| council_code | character | no | GSS code | Council the site is in, from SEPA's 'Local Authority of site'; mobile plant labelled 'Scotland' is not loaded | council name resolved through dw.council_name_map |
+| activity | text | no |  | Waste site activity as published; several activities are separated by ' / ' |  |
+| waste_type | character varying | yes |  | Waste types the site is licensed for, as published (household, commercial, industrial, ...) |  |
+| status | character varying | no |  | Operational status of the site in that year: Operational | Not operational | Not applicable |  |
+| annual_capacity_t | numeric | yes | tonnes per year | Permitted annual capacity as published; the file gives no unit, tonnes assumed (the landfill file states tonnes). NULL when blank (about 4%); 0 is as published | thousands separators removed (western and Indian grouping) |
+| inputs_t | numeric | yes | tonnes | Waste inputs to the site (SEPA Table B) as returned; blank for about 38% of rows, so a total understates inputs | thousands separators removed |
+| outputs_t | numeric | yes | tonnes | Waste outputs from the site (SEPA Table D) as returned; blank for about 40% of rows | thousands separators removed |
+| latitude | numeric | yes | degrees | WGS84 latitude as published; NULL unless coords_status = ok |  |
+| longitude | numeric | yes | degrees | WGS84 longitude as published; NULL unless coords_status = ok |  |
+| coords_status | character varying | no |  | ok = a Scottish location; missing = blank in the file; invalid = outside Scotland (for example latitude 557.78), not kept and not corrected |  |
+| civic_amenity | boolean | no |  | true if the activity includes 'Civic amenity' (household waste recycling centre) |  |
+| transfer_station | boolean | no |  | true if the activity includes 'Transfer station' |  |
+| composting | boolean | no |  | true if the activity includes 'Composting' |  |
+| anaerobic_digestion | boolean | no |  | true if the activity includes 'Anaerobic digestion' |  |
+| incineration | boolean | no |  | true if the activity includes 'Incineration' or 'Co-incineration' |  |
+| landfill | boolean | no |  | true if the activity includes 'Landfill'; 'Landfill (not operational)' is not flagged |  |
+| metal_recycler | boolean | no |  | true if the activity includes 'Metal recycler' |  |
+| other_treatment | boolean | no |  | true if the activity includes 'Other treatment' |  |
+| release_id | character varying | no |  | Release (SEPA_SITES_2026) |  |
+
+## dw.fact_landfill_site
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| src_file_id | integer | no |  | Source file (stg.source_file) |  |
+| src_row | integer | no |  | Record number in the SEPA download, header = 1 |  |
+| year | smallint | no | year | Year of the SEPA landfill return (2015-2025; 2025 may be provisional) | Waste Capacity Maps - Landfill table for download.csv |
+| permit_number | character varying | no |  | SEPA permit or licence number |  |
+| council_code | character | no | GSS code | Council the landfill is in, from SEPA's 'Local Authority' | council name resolved through dw.council_name_map |
+| status | character varying | no |  | Operational status in that year: Operational | Not operational | Not authorised by SEPA |  |
+| landfill_type | character varying | no |  | Inert | Non-Hazardous | Hazardous | Historical - Unavailable | Pet cemetery |  |
+| annual_capacity_t | numeric | yes | tonnes per year | Annual capacity on permit as published; NULL when blank | thousands separators removed (western and Indian grouping) |
+| lifetime_capacity_t | numeric | yes | tonnes | Total landfill capacity (lifetime) on permit as published; in 5 rows remaining capacity is larger (rule V25) |  |
+| remaining_capacity_t | numeric | yes | tonnes | Remaining capacity as at 31 December, from the column 'Remaining Capacity as at 31 December (tonnes)'; SEPA's repeated 'Remaining Capacity' column differs by 1 t in 9 rows (rule V25) |  |
+| waste_accepted_t | numeric | yes | tonnes | Waste accepted that year as published; blank for most rows (reported for about 20%); in 26 rows it exceeds annual capacity (rule V25) |  |
+| ceasing_date | date | yes |  | Estimated date for ceasing landfill, as published (blank for most rows); Excel's empty date 31/12/1899 is read as blank |  |
+| latitude | numeric | yes | degrees | WGS84 latitude as published; NULL unless coords_status = ok |  |
+| longitude | numeric | yes | degrees | WGS84 longitude as published; NULL unless coords_status = ok |  |
+| coords_status | character varying | no |  | ok | missing | invalid, as for licensed sites |  |
+| release_id | character varying | no |  | Release (SEPA_SITES_2026) |  |
+
+## bi.facility_council_year
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council (32) |  |
+| year | smallint | yes | year | 2015-2025; a council with no operational sites shows zeros |  |
+| operational_licences | bigint | yes |  | Distinct permits with status Operational in that council and year |  |
+| civic_amenity_sites | bigint | yes |  | Operational permits whose activity includes civic amenity; a permit with several activities is counted under each, so the activity columns do not add up to operational_licences |  |
+| transfer_station_sites | bigint | yes |  | Operational permits that include a transfer station |  |
+| composting_sites | bigint | yes |  | Operational permits that include composting |  |
+| anaerobic_digestion_sites | bigint | yes |  | Operational permits that include anaerobic digestion |  |
+| incineration_sites | bigint | yes |  | Operational permits that include incineration or co-incineration |  |
+| landfill_licences | bigint | yes |  | Operational permits whose activity includes an operating landfill (see bi.landfill_council_year for capacity) |  |
+| metal_recycler_sites | bigint | yes |  | Operational permits that include a metal recycler |  |
+| annual_capacity_assumed_t | numeric | yes | assumed tonnes per year | Sum of permitted annual capacity over operational rows. SEPA does not state the unit for the licensed file, so tonnes are assumed (condition agreed with Raj, 6 Nov 2026) until SEPA confirms. Permitted, not throughput; blanks count as 0, so it understates where capacity is not stated |  |
+| civic_amenity_capacity_assumed_t | numeric | yes | assumed tonnes per year | Permitted annual capacity (assumed tonnes, as above) of operational rows that include a civic amenity site; a multi-activity permit's capacity counts here in full |  |
+| inputs_t_reported | numeric | yes | tonnes | Sum of inputs reported (Table B) by operational rows; not every site reports, see licences_reporting_inputs |  |
+| licences_reporting_inputs | bigint | yes |  | Operational rows with a reported inputs figure |  |
+| is_provisional | boolean | yes |  | true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026); show them as provisional on any chart or table |  |
+| capacity_unit | text | yes |  | Unit label for the capacity columns: assumed tonnes (unit not stated by SEPA) |  |
+
+## bi.landfill_council_year
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council (32) |  |
+| year | smallint | yes | year | 2015-2025; a council with no operational landfill shows zeros |  |
+| operational_landfills | bigint | yes |  | Landfill permits with status Operational in that council and year |  |
+| operational_non_hazardous | bigint | yes |  | Of these, Non-Hazardous |  |
+| operational_inert | bigint | yes |  | Of these, Inert |  |
+| annual_capacity_t | numeric | yes | tonnes per year | Sum of annual capacity on permit, operational landfills |  |
+| remaining_capacity_t | numeric | yes | tonnes | Sum of remaining capacity as at 31 December, operational landfills; permitted capacity, not an estimate of years left |  |
+| waste_accepted_t | numeric | yes | tonnes | Sum of waste accepted that year, operational landfills; only those reporting it (see landfills_reporting_waste) |  |
+| landfills_reporting_waste | bigint | yes |  | Operational landfills with a waste-accepted figure |  |
+| is_provisional | boolean | yes |  | true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026) |  |

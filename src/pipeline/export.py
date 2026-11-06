@@ -69,6 +69,17 @@ EXPORTS = {
     "rq1_correlation.csv": (
         "SELECT * FROM bi.rq1_correlation ORDER BY sample DESC",
         "RQ1: Spearman correlation between weeks between collections and the 2024 recycling rate (main sample and all 32)."),
+    "facility_council_year.csv": (
+        "SELECT c.council_name, f.* FROM bi.facility_council_year f JOIN dw.dim_council c USING (council_code) "
+        "ORDER BY f.council_code, f.year",
+        "Waste sites context: operational licensed waste sites and their permitted annual capacity by council "
+        "and year, 2015-2025 (SEPA Waste Capacity Maps, downloaded Nov 2026). Council totals only: no site names "
+        "or addresses. Descriptive only; not a regression predictor."),
+    "landfill_council_year.csv": (
+        "SELECT c.council_name, l.* FROM bi.landfill_council_year l JOIN dw.dim_council c USING (council_code) "
+        "ORDER BY l.council_code, l.year",
+        "Waste sites context: operational landfills, permitted annual capacity, remaining capacity (31 Dec) and "
+        "waste accepted by council and year, 2015-2025 (SEPA Waste Capacity Maps). Council totals only."),
     "lgbf_waste.csv": (
         "SELECT * FROM dw.fact_lgbf_waste ORDER BY council_code, year, indicator_code",
         "LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms."),

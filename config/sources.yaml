@@ -174,6 +174,25 @@ sources:
     expected_rows: 32
     sha256: 868d6aca416d4be26914f6d8fda6c72b1120c0255520497b8cb11503471cb5bb
 
+# SEPA "Scottish waste sites and capacity" tool, downloaded November 2026: licensed waste
+# sites (P17) and the landfill table (P18), 2015-2025, one row per site per year. Permitted
+# capacity and operating status, not throughput. Descriptive context only
+# (docs/facilities_capacity.md); never a regression predictor. The exempt-sites download
+# from the same tool is not loaded (no council column; needs a spatial join).
+  sepa_sites_licensed:
+    path: SEPA waste sites (downloaded 2026-11)/Waste Capacity Maps - Licensed sites information for download.csv
+    release_id: SEPA_SITES_2026
+    parser: P17
+    expected_rows: 14019
+    sha256: ad7d1bde3e2f3921fb627976be2dfe2875042a89bd51ae1f030b6d805123bf71
+
+  sepa_sites_landfill:
+    path: SEPA waste sites (downloaded 2026-11)/Waste Capacity Maps - Landfill table for download.csv
+    release_id: SEPA_SITES_2026
+    parser: P18
+    expected_rows: 4448
+    sha256: 5758916730c9e2496bb237a6a0c46dce05e9d424bc5bcd1f89804341aa6d611e
+
 # Forecast table delivered by the Forecasting member. Not a raw published file,
 # so it lives in the repo (data/inputs/) and has no fixed checksum. Optional:
 # until it exists, dw.fact_forecast is empty and rule M04 logs "not delivered".

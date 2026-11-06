@@ -4,6 +4,19 @@ Kept by the Governance lead. This file is written by hand and is not generated,
 so a rebuild never overwrites it (unlike `docs/data_dictionary.md`). Newest first.
 Each entry gives the decision, the evidence behind it and who approved it.
 
+## 6 November 2026
+
+### Waste sites and capacity data: approved by Raj with two conditions (recorded by Atul Antony, Data Engineer)
+
+**Decision:** load SEPA's licensed waste sites and landfill tables (2015-2025) as descriptive
+context only, outside the regression. Full description in `docs/facilities_capacity.md`.
+Raj Kumar (Drivers) replied on 6 Nov 2026: "Yes, load as descriptive context only, outside the
+regression, on two conditions: 2025 shown as provisional, and licensed annual capacity labelled
+'assumed tonnes' until SEPA confirms the unit. Not to be used as a predictor: the predictors are
+fixed in the spec, and facility counts may result from recycling performance rather than explain it."
+Both conditions are in the views (`is_provisional`, `annual_capacity_assumed_t`, `capacity_unit`).
+- Governance approval and sign-off are still to be added by the Governance lead.
+
 ## 27 October 2026
 ### 2025 SEPA Data Release Ingestion (recorded by Manuchim Chuku, Governance Lead) 
 **Decision:** Extended the time-series to include the newly published 2025 SEPA household waste dataset (now 2011-2025). The automated mass-balance test has been updated to expect 81 total historical anomalies.
