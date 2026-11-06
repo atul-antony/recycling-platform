@@ -1,7 +1,7 @@
 {
   "exported_at": "2026-11-06",
   "load_run_id": 1,
-  "git_commit": "c0389a338a655fde360b348d4544510dbea114d9",
+  "git_commit": "fd1bbb4069fdb6f300ff755aa693b1ba87cff32f",
   "files": {
     "council_year_panel.csv": {
       "rows": 480,
