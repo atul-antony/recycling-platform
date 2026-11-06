@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-10-30",
+  "exported_at": "2026-11-06",
   "load_run_id": 1,
-  "git_commit": "408afcb00e1a3f9797af36101aa92a1e22cb26a9",
+  "git_commit": "10245049a2db9525d570dd256485f4e30ada3dd9",
   "files": {
     "council_year_panel.csv": {
       "rows": 480,
@@ -87,6 +87,18 @@
       "sha256": "238989615c7f49f07cba12b851f353e249b7c22676ec9bbf43ea06494216b9c3",
       "description": "RQ1: Spearman correlation between weeks between collections and the 2024 recycling rate (main sample and all 32)."
     },
+    "facility_council_year.csv": {
+      "rows": 352,
+      "columns": 15,
+      "sha256": "ca729a164d0e0b5aa31fc181bec562e5f689181a5819758b074435ca27ab504e",
+      "description": "Waste sites context: operational licensed waste sites and their permitted annual capacity by council and year, 2015-2025 (SEPA Waste Capacity Maps, downloaded Nov 2026). Council totals only: no site names or addresses. Descriptive only; not a regression predictor."
+    },
+    "landfill_council_year.csv": {
+      "rows": 352,
+      "columns": 10,
+      "sha256": "05bd4878b1502bad317a2d65f802c57de7178ad313ec6e430dc36c1239475b4b",
+      "description": "Waste sites context: operational landfills, permitted annual capacity, remaining capacity (31 Dec) and waste accepted by council and year, 2015-2025 (SEPA Waste Capacity Maps). Council totals only."
+    },
     "lgbf_waste.csv": {
       "rows": 1664,
       "columns": 9,
@@ -154,15 +166,15 @@
       "description": "Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06)."
     },
     "data_dictionary.csv": {
-      "rows": 339,
+      "rows": 401,
       "columns": 8,
-      "sha256": "f596e988eb4c5e80a2206275b16e8a491f5c562aae3694e78158c267d60ed6e3",
+      "sha256": "7f98c2bd05557d6b95bf6219e8efb173db1f70cf860f89980d0cf3c70429516d",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
-      "rows": 41,
+      "rows": 44,
       "columns": 6,
-      "sha256": "a5f8b3cfcec1cb225e2bdc000242a6b8b542fc4ec22ba2e10cb9889ba9e5fafa",
+      "sha256": "dea01fce8a2a1535697d7484eedcf8e302ea4167808f296f9aee89a522b8ed72",
       "description": "Results of every validation rule in the build these files came from."
     },
     "exceptions.csv": {

@@ -4,6 +4,15 @@ Kept by the Governance lead. This file is written by hand and is not generated,
 so a rebuild never overwrites it (unlike `docs/data_dictionary.md`). Newest first.
 Each entry gives the decision, the evidence behind it and who approved it.
 
+## 6 November 2026
+
+### Waste sites and capacity data: proposed, not yet approved (recorded by Atul Antony, Data Engineer)
+
+**Proposal:** load SEPA's licensed waste sites and landfill tables (2015-2025) as descriptive
+context only, outside the regression. Full description in `docs/facilities_capacity.md`.
+It lives on branch `facilities-capacity` and is **not merged to main** until Raj Kumar agrees.
+- Governance approval and sign-off are still to be added by the Governance lead.
+
 ## 27 October 2026
 ### 2025 SEPA Data Release Ingestion (recorded by Manuchim Chuku, Governance Lead) 
 **Decision:** Extended the time-series to include the newly published 2025 SEPA household waste dataset (now 2011-2025). The automated mass-balance test has been updated to expect 81 total historical anomalies.

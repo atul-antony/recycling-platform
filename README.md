@@ -11,7 +11,7 @@ hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
 | Done | Next |
 |---|---|
-| All sources (parsers P1-P16): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 480-row analysis panel; O5 revision and method-change metrics; validation V01-V21; **reporting model (`bi` schema, 33 DAX measures, model test log M01-M08)**; drivers analysis O5 (4 models + leave-one-out, V20); RQ1 collection services, descriptive (V21); audit; data dictionary; CSV exports; 57 tests | Build the model in Power BI (`docs/powerbi_model.md`); load the forecast table when delivered (due 9 Nov); v1.0 tag; SEPA 2025 data when published |
+| All sources (parsers P1-P18): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 480-row analysis panel; O5 revision and method-change metrics; validation V01-V26; **reporting model (`bi` schema, 33 DAX measures, model test log M01-M08)**; drivers analysis O5 (4 models + leave-one-out, V20); RQ1 collection services, descriptive (V21); audit; data dictionary; CSV exports; 57 tests | Build the model in Power BI (`docs/powerbi_model.md`); load the forecast table when delivered (due 9 Nov); v1.0 tag; SEPA 2025 data when published |
 
 ## One-time setup on Windows
 

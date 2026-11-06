@@ -19,6 +19,8 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `collection_services.csv` | 32 | RQ1 context: how each council collects waste (general-waste frequency, containers, glass, food), a hand-compiled October 2026 snapshot with a confidence rating per council, plus its 2024 recycling rate. Descriptive only; not a regression predictor. |
 | `rq1_groups.csv` | 6 | RQ1: 2024 recycling rate by general-waste collection frequency (every 2, 3 or 4 weeks): number of councils, median, mean, range. Main sample leaves out councils that changed frequency in or after 2024. |
 | `rq1_correlation.csv` | 2 | RQ1: Spearman correlation between weeks between collections and the 2024 recycling rate (main sample and all 32). |
+| `facility_council_year.csv` | 352 | Waste sites context: operational licensed waste sites and their permitted annual capacity by council and year, 2015-2025 (SEPA Waste Capacity Maps, downloaded Nov 2026). Council totals only: no site names or addresses. Descriptive only; not a regression predictor. |
+| `landfill_council_year.csv` | 352 | Waste sites context: operational landfills, permitted annual capacity, remaining capacity (31 Dec) and waste accepted by council and year, 2015-2025 (SEPA Waste Capacity Maps). Council totals only. |
 | `lgbf_waste.csv` | 1664 | LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms. |
 | `councils.csv` | 33 | Council reference table (GSS codes, names, former codes). |
 | `model_dim_council.csv` | 32 | Power BI model: councils with their characteristics (deprivation, rurality, density, island flag). |
@@ -30,8 +32,8 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `measure_reference.csv` | 495 | Expected values of the observed DAX measures for every council-year and Scotland, for checking the model. |
 | `forecast_reference.csv` | 64 | Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded). |
 | `scotland_check.csv` | 15 | Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06). |
-| `data_dictionary.csv` | 339 | Column definitions for the curated tables. |
-| `validation_results.csv` | 41 | Results of every validation rule in the build these files came from. |
+| `data_dictionary.csv` | 401 | Column definitions for the curated tables. |
+| `validation_results.csv` | 44 | Results of every validation rule in the build these files came from. |
 | `exceptions.csv` | 155 | Logged issues (tonnage imbalances, cross-source differences), not corrected in the data. |
 
 ## council_year_panel.csv columns

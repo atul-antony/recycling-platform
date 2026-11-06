@@ -15,7 +15,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
 from . import (build_context, build_model, build_sepa, checksums, config, dictionary, drivers, init_db, measures,
-               services, validate)
+               services, sites, validate)
 
 CHECKSUM_TABLES = {
     "dw.fact_household_waste": ["council_code", "year"],
@@ -36,6 +36,8 @@ CHECKSUM_TABLES = {
     "dw.fact_collection_service": ["council_code"],
     "dw.rq1_group": ["sample", "residual_weeks"],
     "dw.rq1_correlation": ["sample"],
+    "dw.fact_licensed_site": ["src_file_id", "src_row"],
+    "dw.fact_landfill_site": ["src_file_id", "src_row"],
 }
 
 
@@ -150,6 +152,13 @@ def run(eng: Engine) -> int:
         with eng.begin() as conn:
             _insert(conn, "stg.collection_service", sv.staging["stg.collection_service"])
     services.curate(sv, src["sources"]["collection_services"]["release_id"])
+    # waste sites and capacity (SEPA Waste Capacity Maps): staged here, curated tables loaded in step 6
+    st = sites.stage(file_ids, name_map)
+    if not st.unresolved:                    # otherwise V24 stops the build below
+        with eng.begin() as conn:
+            for table, df in st.staging.items():
+                _insert(conn, table, df)
+        sites.curate(st, name_map, src["sources"]["sepa_sites_licensed"]["release_id"])
     results += [validate.v04_codes(c.unknown_codes),
                 *validate.v08_population(c.staging["stg.nrs_population"], cur["dw.fact_population"],
                                          c.staging["stg.nrs_area"], councils, list(years)),
@@ -163,6 +172,11 @@ def run(eng: Engine) -> int:
                 validate.v16_land_area(cur["dw.fact_land_area"]),
                 validate.v17_lgbf_recycling(cur["dw.fact_lgbf_waste"], b.fact),
                 validate.v18_lgbf_coverage(cur["dw.fact_lgbf_waste"], councils)]
+    if st.unresolved:
+        results.append(sites.Result("V24", "stg.sepa_site_*", "stop", False, len(st.unresolved),
+                                    f"council names not resolved: {st.unresolved}"))
+    else:
+        results += [sites.check_stage(st, councils), sites.anomalies(st)]
 
     # 5b. reporting model inputs: SEPA national series, forecast table (M04)
     national = build_model.stage_national(file_ids)
@@ -192,6 +206,8 @@ def run(eng: Engine) -> int:
         conn.execute(text("UPDATE dw.dim_council SET boundary_hectares = :h WHERE council_code = :c"),
                      [{"c": k, "h": v} for k, v in c.boundary_hectares.items()])
         _insert(conn, "dw.fact_collection_service", sv.curated)
+        for table, df in st.curated.items():
+            _insert(conn, table, df)
         # drivers analysis: fitted on the curated tables loaded above (V20)
         drv = drivers.run(conn)
         for table, df in drv.tables.items():
@@ -202,6 +218,7 @@ def run(eng: Engine) -> int:
         for table, df in rq1_tables.items():
             _insert(conn, table, df)
         results.append(rq1_result)
+        results.append(sites.check_views(conn, st))
         sums = [{"run_id": run_id, "table_name": t, **dict(zip(["row_count", "sha256"],
                                                               table_checksum(conn, t, k)))}
                 for t, k in CHECKSUM_TABLES.items()]

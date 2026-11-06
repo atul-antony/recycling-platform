@@ -73,7 +73,7 @@ def test_rebuild_gives_identical_tables(built):
     first = dict(q(built, "SELECT table_name, sha256 FROM audit.table_checksum"))
     assert build.run(built) == 0
     second = dict(q(built, "SELECT table_name, sha256 FROM audit.table_checksum"))
-    assert first == second and len(first) == 18
+    assert first == second and len(first) == 20
 
 
 @needs_data

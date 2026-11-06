@@ -8,7 +8,7 @@ M05,bi.dim_year,stop,True,0,observed facts only in observed years; forecasts onl
 M06,bi.v_scotland_check,log,True,0,"15 years, tolerance 0.1 pp: 15 within (largest 0.049 pp). Old-method years 2011-2020 compared on recycled + other diversion; metals method effect on the rate 0.01-0.22 pp"
 M07,bi.v_measure_reference,log,True,0,"480 council-years, tolerance 0.1 pp: 480 within; largest 0.050 pp"
 M08,powerbi/measures.yaml,log,True,0,34 measures: every table[column] and [measure] reference exists
-V01,raw files,stop,True,0,22 files match
+V01,raw files,stop,True,0,24 files match
 V02,dw.fact_household_waste,stop,True,0,"expected 480 council-years, found 480; missing [] extra []"
 V03,dw.fact_household_waste,stop,True,0,council x year
 V03,dw.waste_versions,stop,True,0,council_code x year x release_id x version x method x measure
@@ -40,3 +40,6 @@ V20,dw.driver_*,log,True,0,"4 models; main n=32, R2=0.512, max VIF 7.5; leave-on
 V21,dw.rq1_*,log,True,0,"32 councils; main sample n=26 (6 left out: changed in or after 2024); rho=0.38, p=0.054"
 V22,waste_versions 2024,log,True,0,"32 councils compared, tolerance 0.1 pp; 2024 not revised"
 V23,stg.sepa_national,log,True,0,14 years compared (2025 workbook vs 2024 charts)
+V24,stg.sepa_site_*,stop,True,0,"14,019 licensed + 4,448 landfill rows, 2015-2025; every council name resolved; curated 14,011 + 4,448 rows reconcile with the files"
+V25,dw.fact_licensed_site / dw.fact_landfill_site,log,False,63,exact duplicate licensed rows dropped: 1; licensed rows not tied to a council (mobile plant): 7; licensed coordinates invalid: 14; licensed coordinates missing: 1; landfill remaining capacity > lifetime capacity: 5; landfill waste accepted > annual capacity: 26; landfill remaining capacity columns differ (rounding): 9
+V26,bi.facility_council_year / bi.landfill_council_year,stop,True,0,"32 councils x 11 years in both views; operational licences, landfills and remaining capacity match an independent calculation from the files in every year"
