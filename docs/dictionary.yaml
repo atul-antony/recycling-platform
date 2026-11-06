@@ -464,10 +464,12 @@ bi.facility_council_year:
   incineration_sites: {definition: "Operational permits that include incineration or co-incineration"}
   landfill_licences: {definition: "Operational permits whose activity includes an operating landfill (see bi.landfill_council_year for capacity)"}
   metal_recycler_sites: {definition: "Operational permits that include a metal recycler"}
-  annual_capacity_t: {unit: tonnes per year, definition: "Sum of permitted annual capacity over operational rows; permitted, not throughput; blanks count as 0, so it understates where capacity is not stated"}
-  civic_amenity_capacity_t: {unit: tonnes per year, definition: "Permitted annual capacity of operational rows that include a civic amenity site; a multi-activity permit's capacity counts here in full"}
+  annual_capacity_assumed_t: {unit: assumed tonnes per year, definition: "Sum of permitted annual capacity over operational rows. SEPA does not state the unit for the licensed file, so tonnes are assumed (condition agreed with Raj, 6 Nov 2026) until SEPA confirms. Permitted, not throughput; blanks count as 0, so it understates where capacity is not stated"}
+  civic_amenity_capacity_assumed_t: {unit: assumed tonnes per year, definition: "Permitted annual capacity (assumed tonnes, as above) of operational rows that include a civic amenity site; a multi-activity permit's capacity counts here in full"}
   inputs_t_reported: {unit: tonnes, definition: "Sum of inputs reported (Table B) by operational rows; not every site reports, see licences_reporting_inputs"}
   licences_reporting_inputs: {definition: "Operational rows with a reported inputs figure"}
+  is_provisional: {definition: "true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026); show them as provisional on any chart or table"}
+  capacity_unit: {definition: "Unit label for the capacity columns: assumed tonnes (unit not stated by SEPA)"}
 
 bi.landfill_council_year:
   council_code: {unit: GSS code, definition: "Council (32)"}
@@ -479,3 +481,4 @@ bi.landfill_council_year:
   remaining_capacity_t: {unit: tonnes, definition: "Sum of remaining capacity as at 31 December, operational landfills; permitted capacity, not an estimate of years left"}
   waste_accepted_t: {unit: tonnes, definition: "Sum of waste accepted that year, operational landfills; only those reporting it (see landfills_reporting_waste)"}
   landfills_reporting_waste: {definition: "Operational landfills with a waste-accepted figure"}
+  is_provisional: {definition: "true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026)"}

@@ -571,10 +571,12 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | incineration_sites | bigint | yes |  | Operational permits that include incineration or co-incineration |  |
 | landfill_licences | bigint | yes |  | Operational permits whose activity includes an operating landfill (see bi.landfill_council_year for capacity) |  |
 | metal_recycler_sites | bigint | yes |  | Operational permits that include a metal recycler |  |
-| annual_capacity_t | numeric | yes | tonnes per year | Sum of permitted annual capacity over operational rows; permitted, not throughput; blanks count as 0, so it understates where capacity is not stated |  |
-| civic_amenity_capacity_t | numeric | yes | tonnes per year | Permitted annual capacity of operational rows that include a civic amenity site; a multi-activity permit's capacity counts here in full |  |
+| annual_capacity_assumed_t | numeric | yes | assumed tonnes per year | Sum of permitted annual capacity over operational rows. SEPA does not state the unit for the licensed file, so tonnes are assumed (condition agreed with Raj, 6 Nov 2026) until SEPA confirms. Permitted, not throughput; blanks count as 0, so it understates where capacity is not stated |  |
+| civic_amenity_capacity_assumed_t | numeric | yes | assumed tonnes per year | Permitted annual capacity (assumed tonnes, as above) of operational rows that include a civic amenity site; a multi-activity permit's capacity counts here in full |  |
 | inputs_t_reported | numeric | yes | tonnes | Sum of inputs reported (Table B) by operational rows; not every site reports, see licences_reporting_inputs |  |
 | licences_reporting_inputs | bigint | yes |  | Operational rows with a reported inputs figure |  |
+| is_provisional | boolean | yes |  | true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026); show them as provisional on any chart or table |  |
+| capacity_unit | text | yes |  | Unit label for the capacity columns: assumed tonnes (unit not stated by SEPA) |  |
 
 ## bi.landfill_council_year
 
@@ -589,3 +591,4 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | remaining_capacity_t | numeric | yes | tonnes | Sum of remaining capacity as at 31 December, operational landfills; permitted capacity, not an estimate of years left |  |
 | waste_accepted_t | numeric | yes | tonnes | Sum of waste accepted that year, operational landfills; only those reporting it (see landfills_reporting_waste) |  |
 | landfills_reporting_waste | bigint | yes |  | Operational landfills with a waste-accepted figure |  |
+| is_provisional | boolean | yes |  | true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026) |  |

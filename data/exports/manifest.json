@@ -1,7 +1,7 @@
 {
   "exported_at": "2026-11-06",
   "load_run_id": 1,
-  "git_commit": "10245049a2db9525d570dd256485f4e30ada3dd9",
+  "git_commit": "c0389a338a655fde360b348d4544510dbea114d9",
   "files": {
     "council_year_panel.csv": {
       "rows": 480,
@@ -89,14 +89,14 @@
     },
     "facility_council_year.csv": {
       "rows": 352,
-      "columns": 15,
-      "sha256": "ca729a164d0e0b5aa31fc181bec562e5f689181a5819758b074435ca27ab504e",
+      "columns": 17,
+      "sha256": "1c2bc33844c424830046bd6aba8150a94176af08294e59ba07249c8ded4fcbb7",
       "description": "Waste sites context: operational licensed waste sites and their permitted annual capacity by council and year, 2015-2025 (SEPA Waste Capacity Maps, downloaded Nov 2026). Council totals only: no site names or addresses. Descriptive only; not a regression predictor."
     },
     "landfill_council_year.csv": {
       "rows": 352,
-      "columns": 10,
-      "sha256": "05bd4878b1502bad317a2d65f802c57de7178ad313ec6e430dc36c1239475b4b",
+      "columns": 11,
+      "sha256": "48e4e45635e52fc66c74922d2308cc07a72b81f006f35981be0e0f2aa01e9155",
       "description": "Waste sites context: operational landfills, permitted annual capacity, remaining capacity (31 Dec) and waste accepted by council and year, 2015-2025 (SEPA Waste Capacity Maps). Council totals only."
     },
     "lgbf_waste.csv": {
@@ -166,9 +166,9 @@
       "description": "Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06)."
     },
     "data_dictionary.csv": {
-      "rows": 401,
+      "rows": 404,
       "columns": 8,
-      "sha256": "7f98c2bd05557d6b95bf6219e8efb173db1f70cf860f89980d0cf3c70429516d",
+      "sha256": "29bc2d8c47db807f320738766d007470ace35d73937ad0f1bbd68bad82bf54f9",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {

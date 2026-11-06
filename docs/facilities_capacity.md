@@ -1,7 +1,10 @@
-# Waste sites and capacity (proposal, not merged)
+# Waste sites and capacity
 
-Status: **proposed**. Branch `facilities-capacity`. Merge only after Raj Kumar (Drivers) agrees,
-the same route as the RQ1 collection-services table. Prepared by Atul Antony, 6 Nov 2026.
+Status: **approved by Raj Kumar (Drivers), 6 Nov 2026**, on two conditions: 2025 is shown as provisional
+(`is_provisional`) and licensed capacity is labelled "assumed tonnes" (`annual_capacity_assumed_t`,
+`capacity_unit`) until SEPA confirms the unit. Not to be used as a predictor: the predictors are fixed in the
+specification, and facility counts may result from recycling performance rather than explain it.
+Prepared by Atul Antony, 6 Nov 2026.
 
 ## 1. Purpose
 The dashboard and the report can say which council has what infrastructure: how many licensed
@@ -55,6 +58,7 @@ remaining landfill capacity 59,969,565 t to 16,215,667 t.
 2. Whether reuse licences are included: the SEPA page does not say.
 3. Whether the 2025 rows are final.
 
-## 8. Decision requested from Raj
-Agree that the facilities tables are loaded as descriptive context only, outside the regression
-(yes / no / change). If no, the branch stays unmerged and main is unaffected.
+## 8. Decision
+Agreed by Raj on 6 Nov 2026 (see top). SEPA's landfill summary table (council by year) was also compared with the loaded
+landfill data: all 352 council-years match on sites and annual capacity; remaining capacity is within 1 t. Note SEPA's summary
+counts every permit; the view counts operational landfills only.

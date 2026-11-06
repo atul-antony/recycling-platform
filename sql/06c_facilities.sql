@@ -68,10 +68,12 @@ SELECT c.council_code, y.year,
        COUNT(DISTINCT s.permit_number) FILTER (WHERE s.status = 'Operational' AND s.incineration)        AS incineration_sites,
        COUNT(DISTINCT s.permit_number) FILTER (WHERE s.status = 'Operational' AND s.landfill)            AS landfill_licences,
        COUNT(DISTINCT s.permit_number) FILTER (WHERE s.status = 'Operational' AND s.metal_recycler)      AS metal_recycler_sites,
-       COALESCE(SUM(s.annual_capacity_t) FILTER (WHERE s.status = 'Operational'), 0)                     AS annual_capacity_t,
-       COALESCE(SUM(s.annual_capacity_t) FILTER (WHERE s.status = 'Operational' AND s.civic_amenity), 0) AS civic_amenity_capacity_t,
+       COALESCE(SUM(s.annual_capacity_t) FILTER (WHERE s.status = 'Operational'), 0)                     AS annual_capacity_assumed_t,
+       COALESCE(SUM(s.annual_capacity_t) FILTER (WHERE s.status = 'Operational' AND s.civic_amenity), 0) AS civic_amenity_capacity_assumed_t,
        COALESCE(SUM(s.inputs_t) FILTER (WHERE s.status = 'Operational'), 0)                              AS inputs_t_reported,
-       COUNT(s.inputs_t) FILTER (WHERE s.status = 'Operational')                                         AS licences_reporting_inputs
+       COUNT(s.inputs_t) FILTER (WHERE s.status = 'Operational')                                         AS licences_reporting_inputs,
+       y.year > 2024                                                                                      AS is_provisional,
+       'assumed tonnes (unit not stated by SEPA)'::text                                                   AS capacity_unit
 FROM dw.dim_council c
 CROSS JOIN yrs y
 LEFT JOIN dw.fact_licensed_site s ON s.council_code = c.council_code AND s.year = y.year
@@ -88,7 +90,8 @@ SELECT c.council_code, y.year,
        COALESCE(SUM(l.annual_capacity_t)    FILTER (WHERE l.status = 'Operational'), 0)                 AS annual_capacity_t,
        COALESCE(SUM(l.remaining_capacity_t) FILTER (WHERE l.status = 'Operational'), 0)                 AS remaining_capacity_t,
        COALESCE(SUM(l.waste_accepted_t)     FILTER (WHERE l.status = 'Operational'), 0)                 AS waste_accepted_t,
-       COUNT(l.waste_accepted_t) FILTER (WHERE l.status = 'Operational')                                AS landfills_reporting_waste
+       COUNT(l.waste_accepted_t) FILTER (WHERE l.status = 'Operational')                                AS landfills_reporting_waste,
+       y.year > 2024                                                                                    AS is_provisional
 FROM dw.dim_council c
 CROSS JOIN yrs y
 LEFT JOIN dw.fact_landfill_site l ON l.council_code = c.council_code AND l.year = y.year

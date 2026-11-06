@@ -6,11 +6,15 @@ Each entry gives the decision, the evidence behind it and who approved it.
 
 ## 6 November 2026
 
-### Waste sites and capacity data: proposed, not yet approved (recorded by Atul Antony, Data Engineer)
+### Waste sites and capacity data: approved by Raj with two conditions (recorded by Atul Antony, Data Engineer)
 
-**Proposal:** load SEPA's licensed waste sites and landfill tables (2015-2025) as descriptive
+**Decision:** load SEPA's licensed waste sites and landfill tables (2015-2025) as descriptive
 context only, outside the regression. Full description in `docs/facilities_capacity.md`.
-It lives on branch `facilities-capacity` and is **not merged to main** until Raj Kumar agrees.
+Raj Kumar (Drivers) replied on 6 Nov 2026: "Yes, load as descriptive context only, outside the
+regression, on two conditions: 2025 shown as provisional, and licensed annual capacity labelled
+'assumed tonnes' until SEPA confirms the unit. Not to be used as a predictor: the predictors are
+fixed in the spec, and facility counts may result from recycling performance rather than explain it."
+Both conditions are in the views (`is_provisional`, `annual_capacity_assumed_t`, `capacity_unit`).
 - Governance approval and sign-off are still to be added by the Governance lead.
 
 ## 27 October 2026

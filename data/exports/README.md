@@ -32,7 +32,7 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `measure_reference.csv` | 495 | Expected values of the observed DAX measures for every council-year and Scotland, for checking the model. |
 | `forecast_reference.csv` | 64 | Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded). |
 | `scotland_check.csv` | 15 | Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06). |
-| `data_dictionary.csv` | 401 | Column definitions for the curated tables. |
+| `data_dictionary.csv` | 404 | Column definitions for the curated tables. |
 | `validation_results.csv` | 44 | Results of every validation rule in the build these files came from. |
 | `exceptions.csv` | 155 | Logged issues (tonnage imbalances, cross-source differences), not corrected in the data. |
 

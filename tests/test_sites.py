@@ -130,6 +130,10 @@ def test_real_files_known_values():
                                    "ORDER BY run_id DESC LIMIT 1")).scalar()
     assert passed and n_lf == 4448 and n_lic == 14019 - 1 - 7
     assert len(v) == 32 * 11 and len(f) == 32 * 11
+    # Raj's conditions (6 Nov 2026): 2025 shown as provisional, capacity labelled as assumed tonnes
+    assert set(v[v.is_provisional].year) == {2025} and set(f[f.is_provisional].year) == {2025}
+    assert set(f.capacity_unit) == {"assumed tonnes (unit not stated by SEPA)"}
+    assert "annual_capacity_assumed_t" in f.columns and "annual_capacity_t" not in f.columns
     for year, expect in [(2015, 56), (2025, 34)]:
         assert int(v[v.year == year].operational_landfills.sum()) == expect
     ref = lf[(lf.year == 2025) & (lf.status == "Operational")].remaining_capacity_t.sum()

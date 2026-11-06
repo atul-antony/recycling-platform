@@ -42,13 +42,15 @@ bi.dim_year,year,smallint,,Calendar year 2011-2030,,,True
 bi.dim_year,year_label,text,,Year as text,,,True
 bi.dim_year,yoy_like_for_like,boolean,,false for 2011 (no earlier year) and for every break year; year-on-year change is flagged when false,,,True
 bi.facility_council_year,anaerobic_digestion_sites,bigint,,Operational permits that include anaerobic digestion,,,True
-bi.facility_council_year,annual_capacity_t,numeric,tonnes per year,"Sum of permitted annual capacity over operational rows; permitted, not throughput; blanks count as 0, so it understates where capacity is not stated",,,True
-bi.facility_council_year,civic_amenity_capacity_t,numeric,tonnes per year,Permitted annual capacity of operational rows that include a civic amenity site; a multi-activity permit's capacity counts here in full,,,True
+bi.facility_council_year,annual_capacity_assumed_t,numeric,assumed tonnes per year,"Sum of permitted annual capacity over operational rows. SEPA does not state the unit for the licensed file, so tonnes are assumed (condition agreed with Raj, 6 Nov 2026) until SEPA confirms. Permitted, not throughput; blanks count as 0, so it understates where capacity is not stated",,,True
+bi.facility_council_year,capacity_unit,text,,Unit label for the capacity columns: assumed tonnes (unit not stated by SEPA),,,True
+bi.facility_council_year,civic_amenity_capacity_assumed_t,numeric,assumed tonnes per year,"Permitted annual capacity (assumed tonnes, as above) of operational rows that include a civic amenity site; a multi-activity permit's capacity counts here in full",,,True
 bi.facility_council_year,civic_amenity_sites,bigint,,"Operational permits whose activity includes civic amenity; a permit with several activities is counted under each, so the activity columns do not add up to operational_licences",,,True
 bi.facility_council_year,composting_sites,bigint,,Operational permits that include composting,,,True
 bi.facility_council_year,council_code,character,GSS code,Council (32),,,True
 bi.facility_council_year,incineration_sites,bigint,,Operational permits that include incineration or co-incineration,,,True
 bi.facility_council_year,inputs_t_reported,numeric,tonnes,"Sum of inputs reported (Table B) by operational rows; not every site reports, see licences_reporting_inputs",,,True
+bi.facility_council_year,is_provisional,boolean,,"true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026); show them as provisional on any chart or table",,,True
 bi.facility_council_year,landfill_licences,bigint,,Operational permits whose activity includes an operating landfill (see bi.landfill_council_year for capacity),,,True
 bi.facility_council_year,licences_reporting_inputs,bigint,,Operational rows with a reported inputs figure,,,True
 bi.facility_council_year,metal_recycler_sites,bigint,,Operational permits that include a metal recycler,,,True
@@ -81,6 +83,7 @@ bi.fact_waste,version_flag,character varying,,"sgov_vintage, revised, first_publ
 bi.fact_waste,year,smallint,,Observed year,,,True
 bi.landfill_council_year,annual_capacity_t,numeric,tonnes per year,"Sum of annual capacity on permit, operational landfills",,,True
 bi.landfill_council_year,council_code,character,GSS code,Council (32),,,True
+bi.landfill_council_year,is_provisional,boolean,,"true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026)",,,True
 bi.landfill_council_year,landfills_reporting_waste,bigint,,Operational landfills with a waste-accepted figure,,,True
 bi.landfill_council_year,operational_inert,bigint,,"Of these, Inert",,,True
 bi.landfill_council_year,operational_landfills,bigint,,Landfill permits with status Operational in that council and year,,,True
