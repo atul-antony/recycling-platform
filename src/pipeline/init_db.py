@@ -18,6 +18,7 @@ SQL_FILES = [
     "06b_services.sql",
     "06c_facilities.sql",
     "07_model.sql",
+    "07b_facility_views.sql",
     "08_grants.sql",
 ]
 

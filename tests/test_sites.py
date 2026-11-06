@@ -140,3 +140,15 @@ def test_real_files_known_values():
     assert float(v[v.year == 2025].remaining_capacity_t.sum()) == pytest.approx(ref)
     ops = lic[(lic.year == 2025) & (lic.status == "Operational") & (lic.local_authority != "Scotland")]
     assert int(f[f.year == 2025].operational_licences.sum()) == ops.permit_number.nunique()
+    with eng.connect() as conn:
+        d = pd.read_sql(text("SELECT * FROM bi.facility_dashboard"), conn)
+        n = pd.read_sql(text("SELECT * FROM bi.landfill_national_year ORDER BY year"), conn)
+        w = pd.read_sql(text("SELECT council_code, year, population, recycled_t, generated_t FROM bi.fact_waste"), conn)
+    assert len(d) == 352 and not d.isna().any().any() and len(n) == 11
+    x = d.merge(w, on=["council_code", "year"], suffixes=("", "_w"))
+    assert (x.population == x.population_w).all()
+    assert ((x.civic_amenity_sites / x.population * 1e5).round(2) - x.civic_amenity_sites_per_100k).abs().max() < 0.006
+    assert ((100 * x.recycled_t / x.generated_t).round(1) - x.recycling_rate_pct).abs().max() < 0.06
+    assert n.set_index("year").operational_landfills.to_dict() == v.groupby("year").operational_landfills.sum().to_dict()
+    assert n.set_index("year").loc[2025, "is_provisional"] and not n.set_index("year").loc[2024, "is_provisional"]
+    assert set(d.capacity_unit) == {"assumed tonnes (unit not stated by SEPA)"}

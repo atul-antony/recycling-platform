@@ -57,6 +57,31 @@ bi.facility_council_year,metal_recycler_sites,bigint,,Operational permits that i
 bi.facility_council_year,operational_licences,bigint,,Distinct permits with status Operational in that council and year,,,True
 bi.facility_council_year,transfer_station_sites,bigint,,Operational permits that include a transfer station,,,True
 bi.facility_council_year,year,smallint,year,2015-2025; a council with no operational sites shows zeros,,,True
+bi.facility_dashboard,anaerobic_digestion_sites,bigint,,Operational permits with anaerobic digestion,,,True
+bi.facility_dashboard,annual_capacity_assumed_t,numeric,assumed tonnes per year,"Permitted annual capacity of operational licensed sites; unit assumed, not stated by SEPA (condition agreed with Raj, 6 Nov 2026)",,,True
+bi.facility_dashboard,capacity_unit,text,,Label for the licensed capacity columns: assumed tonnes (unit not stated by SEPA),,,True
+bi.facility_dashboard,civic_amenity_capacity_assumed_t,numeric,assumed tonnes per year,Permitted annual capacity of operational civic amenity sites; unit assumed,,,True
+bi.facility_dashboard,civic_amenity_sites,bigint,,Operational permits with a civic amenity activity,,,True
+bi.facility_dashboard,civic_amenity_sites_per_100k,numeric,per 100,"civic_amenity_sites / population x 100,000, 2 dp; small populations (islands) give high values",,,True
+bi.facility_dashboard,composting_ad_sites_per_100k,numeric,per 100,"(composting + anaerobic digestion sites) / population x 100,000, 2 dp; a permit with both counts twice",,,True
+bi.facility_dashboard,composting_sites,bigint,,Operational permits with composting,,,True
+bi.facility_dashboard,council_code,character,GSS code,Council (32),,,True
+bi.facility_dashboard,incineration_sites,bigint,,Operational permits with incineration or co-incineration,,,True
+bi.facility_dashboard,is_provisional,boolean,,"true for 2025 (SEPA's page covers 2014-2024); show as provisional (condition agreed with Raj, 6 Nov 2026)",,,True
+bi.facility_dashboard,landfill_annual_capacity_t,numeric,tonnes per year,Annual capacity on permit of operational landfills (stated in tonnes by SEPA),,,True
+bi.facility_dashboard,landfills_reporting_waste,bigint,,Operational landfills with a waste-accepted figure,,,True
+bi.facility_dashboard,metal_recycler_sites,bigint,,Operational permits with a metal recycler,,,True
+bi.facility_dashboard,operational_inert,bigint,,"Of these, Inert",,,True
+bi.facility_dashboard,operational_landfills,bigint,,Landfill permits with status Operational,,,True
+bi.facility_dashboard,operational_licences,bigint,,Distinct operational licensed permits (see bi.facility_council_year),,,True
+bi.facility_dashboard,operational_licences_per_100k,numeric,per 100,"operational_licences / population x 100,000, 2 dp",,,True
+bi.facility_dashboard,operational_non_hazardous,bigint,,"Of these, Non-Hazardous",,,True
+bi.facility_dashboard,population,integer,persons,Mid-year population from NRS (bi.fact_waste),,,True
+bi.facility_dashboard,recycling_rate_pct,numeric,percent 0-100,"Recycled tonnes / generated tonnes x 100 for the year (bi.fact_waste), 1 dp; context only, not part of the facilities data",,,True
+bi.facility_dashboard,remaining_capacity_t,numeric,tonnes,"Remaining capacity at 31 December of operational landfills; permitted, not an estimate of years left",,,True
+bi.facility_dashboard,transfer_station_sites,bigint,,Operational permits with a transfer station,,,True
+bi.facility_dashboard,waste_accepted_t,numeric,tonnes,"Waste accepted by operational landfills that reported it (see landfills_reporting_waste); all waste, not only household",,,True
+bi.facility_dashboard,year,smallint,year,2015-2025,,,True
 bi.fact_forecast,borderline,boolean,,80% interval contains the benchmark,,,True
 bi.fact_forecast,council_code,character,GSS code,Council,dw.fact_forecast,,True
 bi.fact_forecast,input_release,character varying,,SEPA release the forecasts were fitted on,,,True
@@ -91,6 +116,13 @@ bi.landfill_council_year,operational_non_hazardous,bigint,,"Of these, Non-Hazard
 bi.landfill_council_year,remaining_capacity_t,numeric,tonnes,"Sum of remaining capacity as at 31 December, operational landfills; permitted capacity, not an estimate of years left",,,True
 bi.landfill_council_year,waste_accepted_t,numeric,tonnes,"Sum of waste accepted that year, operational landfills; only those reporting it (see landfills_reporting_waste)",,,True
 bi.landfill_council_year,year,smallint,year,2015-2025; a council with no operational landfill shows zeros,,,True
+bi.landfill_national_year,civic_amenity_sites,integer,,Operational civic amenity permits in Scotland (council sum),,,True
+bi.landfill_national_year,is_provisional,boolean,,true for 2025,,,True
+bi.landfill_national_year,landfill_annual_capacity_t,numeric,tonnes per year,"Annual capacity on permit, operational landfills",,,True
+bi.landfill_national_year,operational_landfills,integer,,"Operational landfills in Scotland, sum over councils",,,True
+bi.landfill_national_year,operational_licences,integer,,Operational licensed permits in Scotland (council sum; excludes 7 unattributed mobile-plant rows),,,True
+bi.landfill_national_year,remaining_capacity_t,numeric,tonnes,"Remaining capacity at 31 December, operational landfills only (SEPA's headline totals include non-operational permits and are higher)",,,True
+bi.landfill_national_year,year,smallint,year,2015-2025,,,True
 bi.v_forecast_reference,benchmark_pct,numeric,%,= [Benchmark rate (%)],,,True
 bi.v_forecast_reference,borderline,boolean,,80% interval contains the benchmark,,,True
 bi.v_forecast_reference,council_code,character,GSS code,Council,,,True

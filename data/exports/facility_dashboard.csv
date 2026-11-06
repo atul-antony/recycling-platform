@@ -1,0 +1,353 @@
+council_name,council_code,year,is_provisional,population,recycling_rate_pct,operational_licences,civic_amenity_sites,transfer_station_sites,composting_sites,anaerobic_digestion_sites,incineration_sites,metal_recycler_sites,operational_licences_per_100k,civic_amenity_sites_per_100k,composting_ad_sites_per_100k,annual_capacity_assumed_t,civic_amenity_capacity_assumed_t,capacity_unit,operational_landfills,operational_non_hazardous,operational_inert,landfill_annual_capacity_t,remaining_capacity_t,waste_accepted_t,landfills_reporting_waste
+Clackmannanshire,S12000005,2015,False,51560,48.1,6,1,3,0,0,0,1,11.64,1.94,0.0,94950.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2016,False,51540,56.5,5,1,2,0,0,0,1,9.7,1.94,0.0,19950.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2017,False,51630,59.5,4,1,2,0,0,0,1,7.75,1.94,0.0,19950.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2018,False,51540,56.3,4,1,2,0,0,0,0,7.76,1.94,0.0,17900.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2019,False,51660,55.4,4,1,2,0,0,0,0,7.74,1.94,0.0,17900.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2020,False,51400,48.6,4,1,2,0,0,0,0,7.78,1.95,0.0,17900.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2021,False,51600,50.0,2,0,2,0,0,0,0,3.88,0.0,0.0,10400.0,0.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2022,False,51750,51.2,5,1,3,0,0,0,0,9.66,1.93,0.0,18210.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2023,False,51960,52.0,6,1,4,0,0,0,0,11.55,1.92,0.0,71360.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2024,False,51970,57.2,6,1,4,0,0,0,0,11.55,1.92,0.0,71360.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Clackmannanshire,S12000005,2025,True,51610,56.5,6,1,4,0,0,0,0,11.63,1.94,0.0,71360.0,7500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dumfries and Galloway,S12000006,2015,False,148820,22.8,39,13,11,1,0,1,10,26.21,8.74,0.67,1130132.0,182081.0,assumed tonnes (unit not stated by SEPA),1,1,0,24999.0,0.0,24131.79,1
+Dumfries and Galloway,S12000006,2016,False,148390,22.1,37,13,10,1,0,1,10,24.93,8.76,0.67,1695401.0,141269.0,assumed tonnes (unit not stated by SEPA),2,2,0,56999.0,416150.0,42959.96,2
+Dumfries and Galloway,S12000006,2017,False,147810,27.8,39,13,11,1,0,1,10,26.39,8.8,0.68,1695808.0,139476.0,assumed tonnes (unit not stated by SEPA),1,1,0,40000.0,100000.0,20638.27,1
+Dumfries and Galloway,S12000006,2018,False,146990,27.4,39,13,11,1,0,1,10,26.53,8.84,0.68,1715633.0,139476.0,assumed tonnes (unit not stated by SEPA),1,1,0,40000.0,65000.0,28114.58,1
+Dumfries and Galloway,S12000006,2019,False,146810,29.5,37,12,10,1,1,1,9,25.2,8.17,1.36,1768056.0,101147.0,assumed tonnes (unit not stated by SEPA),1,1,0,40000.0,47000.0,15389.0,1
+Dumfries and Galloway,S12000006,2020,False,146090,30.1,37,12,10,1,1,1,9,25.33,8.21,1.37,1768056.0,101147.0,assumed tonnes (unit not stated by SEPA),1,1,0,24999.0,20000.0,34233.05,1
+Dumfries and Galloway,S12000006,2021,False,146250,39.8,34,12,10,1,1,1,6,23.25,8.21,1.37,1753087.0,101147.0,assumed tonnes (unit not stated by SEPA),1,1,0,24999.0,0.0,19115.42,1
+Dumfries and Galloway,S12000006,2022,False,145770,45.1,37,12,9,1,1,1,9,25.38,8.23,1.37,1910556.0,101147.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dumfries and Galloway,S12000006,2023,False,146040,41.2,37,12,9,1,2,1,9,25.34,8.22,2.05,1953056.0,101147.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dumfries and Galloway,S12000006,2024,False,145930,43.2,37,12,9,1,2,1,9,25.35,8.22,2.06,1953056.0,101147.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dumfries and Galloway,S12000006,2025,True,145490,42.5,36,12,9,1,2,1,8,24.74,8.25,2.06,1925197.0,101147.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Ayrshire,S12000008,2015,False,121620,53.0,19,2,8,2,0,0,5,15.62,1.64,1.64,926364.0,305455.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,3010000.0,113674.34,1
+East Ayrshire,S12000008,2016,False,121580,53.3,18,2,9,2,0,0,5,14.81,1.65,1.65,946544.0,305455.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2900000.0,99797.26,1
+East Ayrshire,S12000008,2017,False,121150,52.9,17,2,8,2,0,0,5,14.03,1.65,1.65,921545.0,305455.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2700000.0,106443.44,1
+East Ayrshire,S12000008,2018,False,120810,51.8,18,2,7,2,0,0,5,14.9,1.66,1.66,916965.0,305455.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2700000.0,80672.12,1
+East Ayrshire,S12000008,2019,False,120870,53.2,16,2,7,1,0,0,5,13.24,1.65,0.83,942835.0,305455.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2700000.0,8950.0,1
+East Ayrshire,S12000008,2020,False,120340,41.1,17,2,8,1,0,0,5,14.13,1.66,0.83,945335.0,305455.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2925973.0,135707.7,1
+East Ayrshire,S12000008,2021,False,120500,48.5,16,2,7,1,0,0,4,13.28,1.66,0.83,938335.0,305455.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2809973.0,147712.1,1
+East Ayrshire,S12000008,2022,False,120400,48.5,15,2,7,1,0,0,4,12.46,1.66,0.83,920335.0,305455.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2809973.0,230.0,1
+East Ayrshire,S12000008,2023,False,120800,51.5,15,3,6,1,0,0,4,12.42,2.48,0.83,860335.0,305455.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Ayrshire,S12000008,2024,False,121320,49.2,17,3,8,1,0,0,4,14.01,2.47,0.82,920335.0,305455.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Ayrshire,S12000008,2025,True,121350,48.7,16,3,7,1,0,0,4,13.19,2.47,0.82,917835.0,305455.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Lothian,S12000010,2015,False,104110,51.4,14,4,5,2,0,1,2,13.45,3.84,1.92,1804824.0,97337.0,assumed tonnes (unit not stated by SEPA),2,1,1,574999.0,14391062.0,288837.9,2
+East Lothian,S12000010,2016,False,105170,51.8,13,4,3,2,0,1,3,12.36,3.8,1.9,1708985.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,11099877.0,247235.17,1
+East Lothian,S12000010,2017,False,106080,53.1,12,4,4,2,0,1,2,11.31,3.77,1.89,1846706.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,7717296.0,247065.19,1
+East Lothian,S12000010,2018,False,107070,53.1,12,4,4,2,0,2,1,11.21,3.74,1.87,2145046.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,3384000.0,204469.69,1
+East Lothian,S12000010,2019,False,108510,55.3,12,4,4,2,0,2,1,11.06,3.69,1.84,2170046.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,3238183.0,145816.0,1
+East Lothian,S12000010,2020,False,109510,52.4,13,4,5,2,0,2,1,11.87,3.65,1.83,2175046.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,3097381.0,140296.14,1
+East Lothian,S12000010,2021,False,111340,53.9,9,4,3,0,0,2,1,8.08,3.59,0.0,2113546.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,167000.0,136183.08,1
+East Lothian,S12000010,2022,False,112460,53.1,12,4,4,2,0,2,1,10.67,3.56,1.78,2170046.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,167000.0,150059.18,1
+East Lothian,S12000010,2023,False,113860,53.1,13,4,4,2,0,2,1,11.42,3.51,1.76,2235046.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,0.0,233901.96,1
+East Lothian,S12000010,2024,False,115180,55.3,14,4,4,2,1,2,1,12.15,3.47,2.6,2410046.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,0.0,337149.6,1
+East Lothian,S12000010,2025,True,116460,54.3,13,4,3,2,1,2,1,11.16,3.43,2.58,2310047.0,97337.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,0.0,100896.3,1
+East Renfrewshire,S12000011,2015,False,93090,56.4,7,1,4,0,0,0,1,7.52,1.07,0.0,234319.0,7400.0,assumed tonnes (unit not stated by SEPA),1,1,0,90000.0,277500.0,2061.42,1
+East Renfrewshire,S12000011,2016,False,93880,60.8,7,1,4,0,0,0,1,7.46,1.07,0.0,234319.0,7400.0,assumed tonnes (unit not stated by SEPA),1,1,0,90000.0,272000.0,5500.0,1
+East Renfrewshire,S12000011,2017,False,94810,67.1,7,1,4,0,0,0,1,7.38,1.05,0.0,234319.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Renfrewshire,S12000011,2018,False,95070,66.2,7,1,4,0,0,0,1,7.36,1.05,0.0,234319.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Renfrewshire,S12000011,2019,False,95410,67.8,7,1,4,0,0,0,1,7.34,1.05,0.0,234319.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Renfrewshire,S12000011,2020,False,95820,56.6,7,1,4,0,0,0,1,7.31,1.04,0.0,234319.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Renfrewshire,S12000011,2021,False,96210,58.1,5,1,3,0,0,0,0,5.2,1.04,0.0,207599.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Renfrewshire,S12000011,2022,False,97170,56.0,8,1,4,0,0,0,1,8.23,1.03,0.0,234319.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Renfrewshire,S12000011,2023,False,98620,58.2,6,1,3,0,0,0,0,6.08,1.01,0.0,207599.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Renfrewshire,S12000011,2024,False,99440,50.9,6,1,3,0,0,0,0,6.03,1.01,0.0,207599.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Renfrewshire,S12000011,2025,True,99840,53.3,6,1,3,0,0,0,0,6.01,1.0,0.0,207599.0,7400.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Na h-Eileanan Siar,S12000013,2015,False,26930,21.2,19,6,14,3,1,0,2,70.55,22.28,14.85,224752.0,149250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,1344479.0,15367.74,1
+Na h-Eileanan Siar,S12000013,2016,False,26700,24.1,19,6,14,3,1,0,2,71.16,22.47,14.98,194752.0,119250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,107175.0,19444.39,1
+Na h-Eileanan Siar,S12000013,2017,False,26690,23.9,18,6,14,3,1,0,1,67.44,22.48,14.99,194112.0,119250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,58107.0,19277.94,1
+Na h-Eileanan Siar,S12000013,2018,False,26500,23.1,18,6,14,3,1,0,1,67.92,22.64,15.09,209852.0,118250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,33000.0,28466.94,1
+Na h-Eileanan Siar,S12000013,2019,False,26340,20.5,17,6,13,3,1,0,1,64.54,22.78,15.19,184202.0,118250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,11000.0,56231.0,1
+Na h-Eileanan Siar,S12000013,2020,False,26080,34.6,17,6,13,3,1,0,1,65.18,23.01,15.34,184202.0,118250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,22000.0,17690.38,1
+Na h-Eileanan Siar,S12000013,2021,False,26160,33.5,16,6,13,3,1,0,1,61.16,22.94,15.29,179112.0,118250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,11000.0,16460.82,1
+Na h-Eileanan Siar,S12000013,2022,False,26120,31.8,19,6,15,3,1,0,2,72.74,22.97,15.31,186012.0,118250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,90000.0,18378.91,1
+Na h-Eileanan Siar,S12000013,2023,False,26000,35.1,18,6,15,3,1,0,1,69.23,23.08,15.38,185112.0,118250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,69000.0,13278.45,1
+Na h-Eileanan Siar,S12000013,2024,False,25930,40.3,19,6,15,3,2,0,1,73.27,23.14,19.28,199112.0,118250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,54000.0,13272.11,1
+Na h-Eileanan Siar,S12000013,2025,True,25770,35.4,19,6,15,3,2,0,1,73.73,23.28,19.4,199112.0,118250.0,assumed tonnes (unit not stated by SEPA),1,1,0,50000.0,41000.0,12977.73,1
+Falkirk,S12000014,2015,False,157880,53.9,28,2,14,1,1,0,8,17.73,1.27,1.27,2906576.0,129000.0,assumed tonnes (unit not stated by SEPA),4,3,0,1042400.0,1902186.0,399097.95,4
+Falkirk,S12000014,2016,False,158660,51.3,27,2,13,1,1,0,7,17.02,1.26,1.26,2956977.0,126000.0,assumed tonnes (unit not stated by SEPA),4,3,0,1042400.0,1768685.0,428779.18,4
+Falkirk,S12000014,2017,False,159240,55.9,27,2,12,1,1,0,8,16.96,1.26,1.26,2876977.0,126000.0,assumed tonnes (unit not stated by SEPA),4,3,0,1042400.0,2908508.0,424855.17,4
+Falkirk,S12000014,2018,False,159090,50.8,29,2,13,1,1,0,9,18.23,1.26,1.26,2830102.0,126000.0,assumed tonnes (unit not stated by SEPA),3,2,0,997400.0,2046000.0,537603.8,3
+Falkirk,S12000014,2019,False,159530,53.0,30,2,13,1,1,0,9,18.81,1.25,1.25,2884653.0,126000.0,assumed tonnes (unit not stated by SEPA),4,3,0,1042400.0,1869682.0,484106.0,4
+Falkirk,S12000014,2020,False,158990,51.2,29,2,13,1,1,0,9,18.24,1.26,1.26,2839653.0,126000.0,assumed tonnes (unit not stated by SEPA),3,2,0,997400.0,1403494.0,409428.24,3
+Falkirk,S12000014,2021,False,158760,48.2,27,2,13,1,1,0,8,17.01,1.26,1.26,2962153.0,126000.0,assumed tonnes (unit not stated by SEPA),4,3,0,1042400.0,1146611.0,583454.12,3
+Falkirk,S12000014,2022,False,158450,51.4,24,2,13,1,1,0,6,15.15,1.26,1.26,2590898.0,126000.0,assumed tonnes (unit not stated by SEPA),4,3,0,1042400.0,602191.0,429533.68,3
+Falkirk,S12000014,2023,False,159000,50.9,27,2,13,1,1,1,7,16.98,1.26,1.26,3014648.0,126000.0,assumed tonnes (unit not stated by SEPA),3,2,0,997400.0,625332.0,359504.727,3
+Falkirk,S12000014,2024,False,159850,51.5,30,2,14,1,1,1,7,18.77,1.25,1.25,3016024.0,126000.0,assumed tonnes (unit not stated by SEPA),3,2,0,997400.0,551141.0,208616.09,3
+Falkirk,S12000014,2025,True,160230,50.9,32,2,16,1,1,1,7,19.97,1.25,1.25,3126873.0,126000.0,assumed tonnes (unit not stated by SEPA),3,2,0,997400.0,374548.0,231328.1,3
+Highland,S12000017,2015,False,234060,44.5,63,23,41,4,1,1,8,26.92,9.83,2.14,1400024.0,595348.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,873419.0,66492.49,4
+Highland,S12000017,2016,False,234570,44.5,63,23,39,4,1,1,9,26.86,9.81,2.13,1327476.0,595348.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,855342.0,95288.65,4
+Highland,S12000017,2017,False,234800,43.6,63,23,39,4,1,1,9,26.83,9.8,2.13,1337396.0,595348.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,788497.0,92584.91,4
+Highland,S12000017,2018,False,234530,42.7,62,23,39,4,1,1,8,26.44,9.81,2.13,1244980.0,568551.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,700396.0,78000.39,4
+Highland,S12000017,2019,False,234510,41.3,59,23,37,4,0,1,8,25.16,9.81,1.71,1247895.0,568551.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,653929.0,66798.0,4
+Highland,S12000017,2020,False,233910,35.7,60,23,37,4,0,1,8,25.65,9.83,1.71,1253722.0,568551.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,607436.0,59202.78,4
+Highland,S12000017,2021,False,235850,37.4,59,24,36,4,0,0,7,25.02,10.18,1.7,1337861.0,571051.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,550043.0,69018.64,4
+Highland,S12000017,2022,False,235710,37.2,60,24,38,4,0,0,8,25.46,10.18,1.7,1324443.0,566990.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,478823.0,60690.15,4
+Highland,S12000017,2023,False,236830,36.0,58,23,37,3,0,0,7,24.49,9.71,1.27,1057499.0,216990.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,491938.0,54946.17,4
+Highland,S12000017,2024,False,237570,42.5,58,23,36,3,0,0,7,24.41,9.68,1.26,1052500.0,216990.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,454126.0,46722.98,4
+Highland,S12000017,2025,True,237260,45.8,56,23,35,3,0,0,7,23.6,9.69,1.26,1006542.0,216990.0,assumed tonnes (unit not stated by SEPA),4,3,1,139000.0,400452.0,36779.77,4
+Inverclyde,S12000018,2015,False,80340,54.7,7,2,4,0,0,0,3,8.71,2.49,0.0,113360.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2016,False,80110,53.4,5,2,4,0,0,0,1,6.24,2.5,0.0,110495.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2017,False,79820,57.2,6,2,4,0,0,0,2,7.52,2.51,0.0,111360.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2018,False,79350,56.0,6,2,4,0,0,0,2,7.56,2.52,0.0,111360.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2019,False,79150,54.0,7,2,5,0,0,0,2,8.84,2.53,0.0,120404.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2020,False,78580,37.1,8,2,5,0,0,0,3,10.18,2.55,0.0,125459.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2021,False,78390,48.5,8,3,5,0,0,0,2,10.21,3.83,0.0,120404.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2022,False,78350,46.8,8,3,4,0,0,0,3,10.21,3.83,0.0,95404.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2023,False,78660,46.9,6,3,4,0,0,0,1,7.63,3.81,0.0,94539.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2024,False,78740,50.3,6,3,4,0,0,0,1,7.62,3.81,0.0,94539.0,77495.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Inverclyde,S12000018,2025,True,78550,53.1,5,2,4,0,0,0,1,6.37,2.55,0.0,87039.0,69995.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Midlothian,S12000019,2015,False,88180,47.9,16,3,8,0,1,2,3,18.14,3.4,1.13,1144856.0,35298.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Midlothian,S12000019,2016,False,89470,51.4,16,3,9,0,1,1,3,17.88,3.35,1.12,1209596.0,35298.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Midlothian,S12000019,2017,False,91000,51.6,17,3,9,0,1,1,3,18.68,3.3,1.1,1509596.0,35298.0,assumed tonnes (unit not stated by SEPA),2,1,1,550000.0,1602111.0,258215.29,2
+Midlothian,S12000019,2018,False,92220,58.2,17,3,9,0,1,2,3,18.43,3.25,1.08,1186596.0,35298.0,assumed tonnes (unit not stated by SEPA),2,1,1,550000.0,2194256.0,371110.21,2
+Midlothian,S12000019,2019,False,93420,50.8,18,3,8,0,1,2,4,19.27,3.21,1.07,1803096.0,35298.0,assumed tonnes (unit not stated by SEPA),2,1,1,550000.0,1986766.0,210697.0,2
+Midlothian,S12000019,2020,False,94180,47.3,19,3,9,0,1,2,4,20.17,3.19,1.06,1803096.0,35298.0,assumed tonnes (unit not stated by SEPA),2,1,1,550000.0,1862464.0,253133.78,2
+Midlothian,S12000019,2021,False,95670,47.4,17,3,9,0,1,2,2,17.77,3.14,1.05,1800796.0,35298.0,assumed tonnes (unit not stated by SEPA),2,1,1,550000.0,1518163.0,169743.77,2
+Midlothian,S12000019,2022,False,97040,47.2,16,3,8,0,1,2,2,16.49,3.09,1.03,1720796.0,35298.0,assumed tonnes (unit not stated by SEPA),2,1,1,550000.0,1573588.0,224046.988,2
+Midlothian,S12000019,2023,False,98350,47.9,16,3,9,0,1,1,2,16.27,3.05,1.02,2026796.0,35298.0,assumed tonnes (unit not stated by SEPA),2,1,1,550000.0,1424029.0,148477.26,2
+Midlothian,S12000019,2024,False,99720,48.1,16,3,9,0,1,1,2,16.04,3.01,1.0,2026796.0,35298.0,assumed tonnes (unit not stated by SEPA),2,1,1,550000.0,1216343.0,201914.96,2
+Midlothian,S12000019,2025,True,100390,45.9,15,3,9,0,1,1,2,14.94,2.99,1.0,1726796.0,35298.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,536575.0,51346.61,1
+Moray,S12000020,2015,False,94800,57.4,11,6,7,1,0,0,3,11.6,6.33,1.05,449667.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,145000.0,42086.49,1
+Moray,S12000020,2016,False,95110,59.1,11,6,7,1,0,0,3,11.57,6.31,1.05,474667.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,115000.0,45875.35,1
+Moray,S12000020,2017,False,94660,57.8,11,6,7,1,0,0,3,11.62,6.34,1.06,474667.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,84000.0,41505.28,1
+Moray,S12000020,2018,False,94090,57.4,11,6,7,1,0,0,3,11.69,6.38,1.06,474667.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,46000.0,37828.44,1
+Moray,S12000020,2019,False,94170,59.0,10,6,6,1,0,0,3,10.62,6.37,1.06,374667.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,53728.0,41032.0,1
+Moray,S12000020,2020,False,93870,54.9,10,6,6,1,0,0,3,10.65,6.39,1.07,374667.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,42000.0,38891.94,1
+Moray,S12000020,2021,False,94270,52.2,11,6,7,1,0,0,3,11.67,6.36,1.06,474667.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,129000.0,40464.62,1
+Moray,S12000020,2022,False,94300,57.8,10,6,6,1,0,0,3,10.6,6.36,1.06,374667.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,79000.0,53695.1,1
+Moray,S12000020,2023,False,94790,56.2,9,6,6,1,0,0,2,9.49,6.33,1.05,444867.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,62000.0,16755.6,1
+Moray,S12000020,2024,False,94890,56.7,10,6,6,1,0,0,3,10.54,6.32,1.05,449867.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,49600.0,12329.48,1
+Moray,S12000020,2025,True,94730,50.8,9,6,6,1,0,0,2,9.5,6.33,1.06,444867.0,238267.0,assumed tonnes (unit not stated by SEPA),1,1,0,120000.0,0.0,18842.94,1
+North Ayrshire,S12000021,2015,False,136220,56.0,30,5,11,1,1,0,4,22.02,3.67,1.47,1672104.0,45791.0,assumed tonnes (unit not stated by SEPA),2,2,0,160000.0,332286.0,86102.39,2
+North Ayrshire,S12000021,2016,False,135950,55.3,28,5,11,1,1,0,2,20.6,3.68,1.47,1697272.0,46291.0,assumed tonnes (unit not stated by SEPA),2,2,0,160000.0,168886.0,124314.66,2
+North Ayrshire,S12000021,2017,False,135810,55.8,29,4,11,1,1,0,2,21.35,2.95,1.47,3647212.0,35791.0,assumed tonnes (unit not stated by SEPA),3,2,1,660000.0,1505000.0,242007.41,3
+North Ayrshire,S12000021,2018,False,135130,54.6,28,4,11,1,1,0,2,20.72,2.96,1.48,3319212.0,35791.0,assumed tonnes (unit not stated by SEPA),3,2,1,660000.0,1484028.0,456627.82,3
+North Ayrshire,S12000021,2019,False,134570,56.3,27,4,11,1,1,0,2,20.06,2.97,1.49,3234212.0,35791.0,assumed tonnes (unit not stated by SEPA),2,1,1,575000.0,988643.0,496284.0,2
+North Ayrshire,S12000021,2020,False,134040,52.1,27,4,11,1,1,0,2,20.14,2.98,1.49,3234212.0,35791.0,assumed tonnes (unit not stated by SEPA),2,1,1,575000.0,0.0,84726.13,1
+North Ayrshire,S12000021,2021,False,133860,56.9,27,4,11,1,1,0,2,20.17,2.99,1.49,3189212.0,35791.0,assumed tonnes (unit not stated by SEPA),2,1,1,575000.0,5620000.0,209706.26,2
+North Ayrshire,S12000021,2022,False,133490,55.3,27,4,12,0,1,0,3,20.23,3.0,0.75,3212612.0,35791.0,assumed tonnes (unit not stated by SEPA),2,1,1,625000.0,5478945.0,149402.27,2
+North Ayrshire,S12000021,2023,False,133750,56.1,27,4,12,0,1,0,3,20.19,2.99,0.75,3211162.0,35791.0,assumed tonnes (unit not stated by SEPA),2,1,1,625000.0,5371345.0,127245.88,2
+North Ayrshire,S12000021,2024,False,133830,53.0,27,4,12,0,1,0,3,20.17,2.99,0.75,3211162.0,35791.0,assumed tonnes (unit not stated by SEPA),2,1,1,625000.0,5345500.0,67083.3,2
+North Ayrshire,S12000021,2025,True,133660,52.9,24,4,10,0,1,0,3,17.96,2.99,0.75,2705472.0,35791.0,assumed tonnes (unit not stated by SEPA),2,1,1,625000.0,5340500.0,232919.734,2
+Orkney Islands,S12000023,2015,False,21520,19.2,13,5,5,0,0,0,2,60.41,23.23,0.0,64559.0,11360.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,89720.0,2950.6,1
+Orkney Islands,S12000023,2016,False,21640,19.4,9,5,3,0,0,0,1,41.59,23.11,0.0,35780.0,11360.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,0.0,2329.7,1
+Orkney Islands,S12000023,2017,False,21730,18.3,10,5,3,0,0,0,1,46.02,23.01,0.0,35879.0,11360.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,82970.0,4284.0,1
+Orkney Islands,S12000023,2018,False,21830,21.1,14,5,6,0,0,0,1,64.13,22.9,0.0,64678.0,14859.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,80544.0,2422.5,1
+Orkney Islands,S12000023,2019,False,21870,18.8,12,5,5,0,0,0,1,54.87,22.86,0.0,43158.0,14859.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,79000.0,942.0,1
+Orkney Islands,S12000023,2020,False,21970,25.9,12,5,5,0,0,0,1,54.62,22.76,0.0,43158.0,14859.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,79000.0,373.33,1
+Orkney Islands,S12000023,2021,False,22030,24.2,12,5,6,0,0,0,1,54.47,22.7,0.0,44579.0,14859.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,78646.0,584.96,1
+Orkney Islands,S12000023,2022,False,22030,23.3,14,5,7,0,0,0,1,63.55,22.7,0.0,44678.0,14859.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,77798.0,848.36,1
+Orkney Islands,S12000023,2023,False,22010,21.4,13,5,6,0,0,0,1,59.06,22.72,0.0,43158.0,14859.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,77100.0,680.56,1
+Orkney Islands,S12000023,2024,False,22000,21.1,13,5,6,0,0,0,1,59.09,22.73,0.0,43378.0,14859.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,76250.0,631.14,1
+Orkney Islands,S12000023,2025,True,21920,18.2,12,5,5,0,0,0,1,54.74,22.81,0.0,41878.0,14859.0,assumed tonnes (unit not stated by SEPA),1,0,1,5000.0,73966.0,2284.246,1
+Scottish Borders,S12000026,2015,False,114890,37.3,21,7,9,0,0,1,3,18.28,6.09,0.0,563200.0,193594.0,assumed tonnes (unit not stated by SEPA),2,1,1,195000.0,509632.0,88418.308,2
+Scottish Borders,S12000026,2016,False,115460,39.0,18,7,7,0,0,1,3,15.59,6.06,0.0,527322.0,184993.0,assumed tonnes (unit not stated by SEPA),1,1,0,170000.0,458284.0,53095.77,1
+Scottish Borders,S12000026,2017,False,115970,39.9,19,7,8,0,0,1,3,16.38,6.04,0.0,536322.0,184993.0,assumed tonnes (unit not stated by SEPA),1,1,0,170000.0,405923.0,52317.35,1
+Scottish Borders,S12000026,2018,False,116190,38.8,18,7,8,0,0,0,3,15.49,6.02,0.0,535122.0,184993.0,assumed tonnes (unit not stated by SEPA),1,1,0,170000.0,360329.0,51124.49,1
+Scottish Borders,S12000026,2019,False,116490,49.2,19,7,9,0,0,0,3,16.31,6.01,0.0,620847.0,184993.0,assumed tonnes (unit not stated by SEPA),1,1,0,170000.0,34343.0,33698.0,1
+Scottish Borders,S12000026,2020,False,116380,52.8,19,7,9,0,0,0,3,16.33,6.01,0.0,620847.0,184993.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Scottish Borders,S12000026,2021,False,117080,55.2,18,7,9,0,0,0,2,15.37,5.98,0.0,619847.0,184993.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Scottish Borders,S12000026,2022,False,116820,57.3,19,7,9,0,0,0,3,16.26,5.99,0.0,621647.0,184993.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Scottish Borders,S12000026,2023,False,117080,57.9,19,7,9,0,0,0,3,16.23,5.98,0.0,621647.0,184993.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Scottish Borders,S12000026,2024,False,117190,53.2,20,7,10,0,0,0,3,17.07,5.97,0.0,621847.0,184993.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Scottish Borders,S12000026,2025,True,116800,44.6,20,7,10,0,0,0,3,17.12,5.99,0.0,621847.0,184993.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Shetland Islands,S12000027,2015,False,23370,9.2,8,1,3,0,0,1,2,34.23,4.28,0.0,22205640.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,786000.0,21587.16,1
+Shetland Islands,S12000027,2016,False,23240,7.9,8,1,3,0,0,1,2,34.42,4.3,0.0,22204639.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,771000.0,14870.54,1
+Shetland Islands,S12000027,2017,False,23110,8.0,8,1,3,0,0,1,2,34.62,4.33,0.0,22204639.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,757000.0,14432.02,1
+Shetland Islands,S12000027,2018,False,23000,10.5,8,1,3,0,0,1,2,34.78,4.35,0.0,22215854.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,742000.0,14805.8,1
+Shetland Islands,S12000027,2019,False,22910,17.1,9,1,3,0,0,1,2,39.28,4.36,0.0,24215854.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,727000.0,14731.0,1
+Shetland Islands,S12000027,2020,False,22890,18.4,9,1,3,0,0,1,2,39.32,4.37,0.0,24215854.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,713000.0,13614.32,1
+Shetland Islands,S12000027,2021,False,22960,18.1,9,1,3,0,0,1,2,39.2,4.36,0.0,24215854.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,699000.0,16336.04,1
+Shetland Islands,S12000027,2022,False,23020,20.7,11,1,5,0,0,1,2,47.78,4.34,0.0,24218354.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,689000.0,23415.26,1
+Shetland Islands,S12000027,2023,False,22890,20.7,11,1,5,0,0,1,2,48.06,4.37,0.0,13273354.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,678000.0,15019.18,1
+Shetland Islands,S12000027,2024,False,22800,20.5,12,1,5,0,0,1,2,52.63,4.39,0.0,24273354.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,665000.0,15780.48,1
+Shetland Islands,S12000027,2025,True,22710,19.6,10,1,4,0,0,1,1,44.03,4.4,0.0,13271954.0,70000.0,assumed tonnes (unit not stated by SEPA),1,1,0,70000.0,650000.0,18912.08,1
+South Ayrshire,S12000028,2015,False,112260,51.5,14,4,4,0,0,0,3,12.47,3.56,0.0,670058.0,44347.0,assumed tonnes (unit not stated by SEPA),2,2,0,257000.0,315600.0,103563.13,2
+South Ayrshire,S12000028,2016,False,112200,49.9,16,3,6,0,0,0,4,14.26,2.67,0.0,780349.0,22447.0,assumed tonnes (unit not stated by SEPA),2,2,0,257000.0,346000.0,126023.1,2
+South Ayrshire,S12000028,2017,False,112400,52.5,14,3,5,0,0,0,3,12.46,2.67,0.0,650349.0,22447.0,assumed tonnes (unit not stated by SEPA),2,2,0,257000.0,388000.0,114101.72,2
+South Ayrshire,S12000028,2018,False,111990,52.6,14,4,4,0,0,0,3,12.5,3.57,0.0,642249.0,44347.0,assumed tonnes (unit not stated by SEPA),2,2,0,257000.0,73000.0,61261.0,2
+South Ayrshire,S12000028,2019,False,112010,57.7,13,4,4,0,0,0,3,11.61,3.57,0.0,510124.0,44347.0,assumed tonnes (unit not stated by SEPA),1,1,0,110000.0,90000.0,65034.0,1
+South Ayrshire,S12000028,2020,False,111470,55.3,11,4,3,0,0,0,2,9.87,3.59,0.0,487224.0,44347.0,assumed tonnes (unit not stated by SEPA),1,1,0,110000.0,40000.0,74967.78,1
+South Ayrshire,S12000028,2021,False,111560,56.0,11,4,3,0,0,0,1,9.86,3.59,0.0,486224.0,44347.0,assumed tonnes (unit not stated by SEPA),1,1,0,110000.0,40000.0,68206.24,1
+South Ayrshire,S12000028,2022,False,111560,54.3,14,4,4,0,0,0,3,12.55,3.59,0.0,628249.0,44347.0,assumed tonnes (unit not stated by SEPA),1,1,0,110000.0,0.0,59338.78,1
+South Ayrshire,S12000028,2023,False,112050,54.7,11,4,3,0,0,0,1,9.82,3.57,0.0,526849.0,44347.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+South Ayrshire,S12000028,2024,False,112270,53.3,11,4,3,0,0,0,1,9.8,3.56,0.0,526849.0,44347.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+South Ayrshire,S12000028,2025,True,112280,55.1,11,4,3,0,0,0,1,9.8,3.56,0.0,526849.0,44347.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+South Lanarkshire,S12000029,2015,False,318110,49.0,41,7,14,4,0,0,11,12.89,2.2,1.26,2109236.0,259538.0,assumed tonnes (unit not stated by SEPA),4,2,2,1330000.0,2245335.0,253449.9,4
+South Lanarkshire,S12000029,2016,False,319050,53.0,35,6,11,3,0,0,9,10.97,1.88,0.94,1983328.0,184538.0,assumed tonnes (unit not stated by SEPA),4,2,2,1330000.0,2123207.0,269658.73,4
+South Lanarkshire,S12000029,2017,False,320480,47.3,33,6,11,3,0,0,8,10.3,1.87,0.94,1226096.0,184538.0,assumed tonnes (unit not stated by SEPA),3,1,2,580000.0,1752615.0,465357.0,3
+South Lanarkshire,S12000029,2018,False,321320,44.3,34,6,12,3,0,0,8,10.58,1.87,0.93,1636090.0,184538.0,assumed tonnes (unit not stated by SEPA),3,1,2,580000.0,448681.0,347811.05,3
+South Lanarkshire,S12000029,2019,False,323120,46.4,35,6,13,3,0,0,8,10.83,1.86,0.93,1646090.0,184538.0,assumed tonnes (unit not stated by SEPA),2,0,2,330000.0,350000.0,170565.0,2
+South Lanarkshire,S12000029,2020,False,323620,40.5,34,6,14,3,0,0,6,10.51,1.85,0.93,1636091.0,184538.0,assumed tonnes (unit not stated by SEPA),2,0,2,330000.0,300000.0,252562.87,2
+South Lanarkshire,S12000029,2021,False,325390,41.0,27,5,9,3,0,0,6,8.3,1.54,0.92,1770330.0,109538.0,assumed tonnes (unit not stated by SEPA),2,0,2,330000.0,300000.0,198258.19,2
+South Lanarkshire,S12000029,2022,False,327460,41.1,32,6,13,3,0,0,7,9.77,1.83,0.92,1167200.0,184538.0,assumed tonnes (unit not stated by SEPA),2,0,2,330000.0,1030000.0,131242.76,2
+South Lanarkshire,S12000029,2023,False,330930,41.0,30,6,11,3,0,0,7,9.07,1.81,0.91,1087400.0,184538.0,assumed tonnes (unit not stated by SEPA),2,0,2,330000.0,20000.0,74757.4,2
+South Lanarkshire,S12000029,2024,False,333070,40.7,31,6,12,3,0,0,7,9.31,1.8,0.9,1103440.0,184538.0,assumed tonnes (unit not stated by SEPA),2,0,2,330000.0,880000.0,67368.27,2
+South Lanarkshire,S12000029,2025,True,334330,42.1,30,6,12,3,0,0,6,8.97,1.79,0.9,985400.0,184538.0,assumed tonnes (unit not stated by SEPA),1,0,1,230000.0,862255.0,17745.0,1
+Stirling,S12000030,2015,False,90890,53.9,10,4,5,1,0,0,3,11.0,4.4,1.1,288824.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2016,False,91600,54.7,10,4,5,1,0,0,3,10.92,4.37,1.09,293487.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2017,False,91780,55.1,10,4,5,1,0,0,3,10.9,4.36,1.09,293487.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2018,False,91940,54.1,10,4,5,1,0,0,3,10.88,4.35,1.09,293487.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2019,False,92100,54.8,11,4,5,1,0,0,3,11.94,4.34,1.09,293487.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2020,False,92090,47.8,11,4,5,1,0,0,3,11.94,4.34,1.09,293487.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2021,False,91470,50.9,11,4,5,1,0,0,3,12.03,4.37,1.09,293487.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2022,False,92610,51.4,10,4,5,1,0,0,3,10.8,4.32,1.08,293487.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2023,False,93850,51.6,9,4,4,1,0,0,2,9.59,4.26,1.07,285587.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2024,False,94620,53.2,9,4,4,1,0,0,2,9.51,4.23,1.06,285587.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Stirling,S12000030,2025,True,94040,52.6,8,4,3,1,0,0,1,8.51,4.25,1.06,279787.0,58000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2015,False,226680,38.5,28,5,14,0,0,0,4,12.35,2.21,0.0,1121295.0,125000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2016,False,225340,39.0,27,5,13,0,0,0,4,11.98,2.22,0.0,1164094.0,125000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2017,False,223890,43.9,26,5,13,0,0,0,3,11.61,2.23,0.0,1286594.0,125000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2018,False,222170,47.3,26,5,14,0,0,0,3,11.7,2.25,0.0,1470594.0,125000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2019,False,222760,49.9,27,5,13,0,0,0,3,12.12,2.24,0.0,1535294.0,125000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2020,False,222710,45.6,27,5,13,0,0,0,3,12.12,2.25,0.0,1535294.0,125000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2021,False,220630,46.8,23,5,12,0,0,0,1,10.42,2.27,0.0,1320699.0,125000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2022,False,224250,41.8,26,4,12,0,0,0,3,11.59,1.78,0.0,1407824.0,40000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2023,False,230150,41.8,30,4,13,0,1,1,3,13.03,1.74,0.43,1583824.0,40000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2024,False,231320,43.1,29,4,12,0,1,1,3,12.54,1.73,0.43,1578825.0,40000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeen City,S12000033,2025,True,230180,40.6,30,5,11,0,1,1,3,13.03,2.17,0.43,1558825.0,40000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Aberdeenshire,S12000034,2015,False,263250,43.7,69,16,32,2,2,0,8,26.21,6.08,1.52,2488724.0,89606.0,assumed tonnes (unit not stated by SEPA),6,3,3,779999.0,4979424.0,398170.19,6
+Aberdeenshire,S12000034,2016,False,263460,43.5,68,16,31,2,2,0,9,25.81,6.07,1.52,2393619.0,89606.0,assumed tonnes (unit not stated by SEPA),5,3,2,754999.0,4763829.0,366411.54,5
+Aberdeenshire,S12000034,2017,False,262920,43.7,66,17,29,2,2,0,9,25.1,6.47,1.52,2372480.0,121467.0,assumed tonnes (unit not stated by SEPA),5,3,2,744999.0,6915930.0,289700.22,5
+Aberdeenshire,S12000034,2018,False,262220,43.4,68,16,31,2,2,0,9,25.93,6.1,1.53,2779298.0,113267.0,assumed tonnes (unit not stated by SEPA),5,3,2,744999.0,6252882.0,293687.31,5
+Aberdeenshire,S12000034,2019,False,261900,44.0,65,16,28,2,1,0,9,24.82,6.11,1.15,2749279.0,118767.0,assumed tonnes (unit not stated by SEPA),5,3,2,744999.0,4617837.0,309745.0,5
+Aberdeenshire,S12000034,2020,False,261510,40.8,68,16,31,2,1,0,9,26.0,6.12,1.15,2820179.0,118767.0,assumed tonnes (unit not stated by SEPA),5,3,2,744999.0,4337189.0,354599.11,5
+Aberdeenshire,S12000034,2021,False,263140,41.1,59,14,27,2,1,0,6,22.42,5.32,1.14,2888180.0,113767.0,assumed tonnes (unit not stated by SEPA),5,3,2,744999.0,3675318.0,375449.33,5
+Aberdeenshire,S12000034,2022,False,263750,40.2,65,14,32,2,2,0,6,24.64,5.31,1.52,2964719.0,113767.0,assumed tonnes (unit not stated by SEPA),5,3,1,669999.0,2683219.0,258679.774,5
+Aberdeenshire,S12000034,2023,False,264850,43.0,67,14,33,2,2,0,5,25.3,5.29,1.51,2959619.0,113767.0,assumed tonnes (unit not stated by SEPA),6,3,2,744999.0,2881567.0,208568.08,6
+Aberdeenshire,S12000034,2024,False,265110,44.7,70,14,34,2,2,0,5,26.4,5.28,1.51,2983980.0,108579.0,assumed tonnes (unit not stated by SEPA),4,3,1,669999.0,1915778.0,117416.961,4
+Aberdeenshire,S12000034,2025,True,264640,44.7,69,14,33,2,2,0,5,26.07,5.29,1.51,2950674.0,92773.0,assumed tonnes (unit not stated by SEPA),3,3,0,569999.0,1704620.0,162212.24,3
+Argyll and Bute,S12000035,2015,False,87850,33.8,22,11,16,4,0,0,3,25.04,12.52,4.55,232966.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,839026.0,42402.69,5
+Argyll and Bute,S12000035,2016,False,88230,33.9,21,11,15,4,0,0,2,23.8,12.47,4.53,193494.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,809206.0,33847.47,5
+Argyll and Bute,S12000035,2017,False,88090,38.7,21,11,15,4,0,0,2,23.84,12.49,4.54,181739.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,331959.0,39331.69,5
+Argyll and Bute,S12000035,2018,False,87590,37.8,21,11,15,4,0,0,2,23.98,12.56,4.57,181739.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,300212.0,42243.46,5
+Argyll and Bute,S12000035,2019,False,87360,38.6,21,11,15,4,0,0,2,24.04,12.59,4.58,181739.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,260209.0,36038.0,5
+Argyll and Bute,S12000035,2020,False,87160,31.2,21,11,15,4,0,0,2,24.09,12.62,4.59,177839.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,296969.0,29880.33,5
+Argyll and Bute,S12000035,2021,False,87960,39.3,20,11,15,4,0,0,2,22.74,12.51,4.55,176194.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,267939.0,29395.832,5
+Argyll and Bute,S12000035,2022,False,87930,40.8,20,11,15,4,0,0,2,22.75,12.51,4.55,176194.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,229910.0,38628.428,5
+Argyll and Bute,S12000035,2023,False,88080,40.7,21,11,15,4,0,0,2,23.84,12.49,4.54,191194.0,122410.0,assumed tonnes (unit not stated by SEPA),5,5,0,76060.0,205836.0,26909.9,5
+Argyll and Bute,S12000035,2024,False,87780,42.5,20,11,15,3,0,0,2,22.78,12.53,3.42,187194.0,122410.0,assumed tonnes (unit not stated by SEPA),4,4,0,75060.0,141400.0,26999.72,4
+Argyll and Bute,S12000035,2025,True,87310,42.6,19,11,15,3,0,0,2,21.76,12.6,3.44,183194.0,122410.0,assumed tonnes (unit not stated by SEPA),4,4,0,75060.0,111701.0,30115.636,4
+City of Edinburgh,S12000036,2015,False,490280,42.3,21,3,10,2,1,0,6,4.28,0.61,0.61,1034718.0,53499.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2016,False,496200,44.6,22,3,10,2,1,0,7,4.43,0.6,0.6,989716.0,53499.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2017,False,500770,41.0,22,3,9,2,1,0,8,4.39,0.6,0.6,843491.0,53499.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2018,False,503920,38.8,23,3,10,2,1,0,8,4.56,0.6,0.6,871340.0,53499.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2019,False,508280,38.6,23,3,12,2,1,0,8,4.53,0.59,0.59,1078311.0,185469.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2020,False,509550,37.0,23,3,12,2,1,0,8,4.51,0.59,0.59,1078311.0,185469.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2021,False,505750,39.9,22,3,13,0,1,0,8,4.35,0.59,0.2,1146261.0,185469.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2022,False,514570,37.1,22,3,12,2,1,0,7,4.28,0.58,0.58,1053312.0,185469.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2023,False,526660,38.0,21,3,11,2,1,0,7,3.99,0.57,0.57,1066037.0,185469.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2024,False,532070,37.5,21,3,11,2,1,0,7,3.95,0.56,0.56,1048313.0,185469.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+City of Edinburgh,S12000036,2025,True,531370,35.8,19,3,11,2,1,0,5,3.58,0.56,0.56,1038539.0,185469.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Renfrewshire,S12000038,2015,False,175900,43.9,26,5,9,0,0,1,6,14.78,2.84,0.0,1267949.0,30900.0,assumed tonnes (unit not stated by SEPA),2,1,1,350000.0,1309492.0,238713.45,2
+Renfrewshire,S12000038,2016,False,177400,48.5,22,5,8,0,0,1,4,12.4,2.82,0.0,1106855.0,48500.0,assumed tonnes (unit not stated by SEPA),1,0,1,250000.0,600000.0,242093.54,1
+Renfrewshire,S12000038,2017,False,178530,47.8,25,5,9,0,0,1,5,14.0,2.8,0.0,1231430.0,48500.0,assumed tonnes (unit not stated by SEPA),2,1,1,350000.0,146182.0,202232.09,2
+Renfrewshire,S12000038,2018,False,179510,49.2,25,5,10,1,0,1,4,13.93,2.79,0.56,1255279.0,48500.0,assumed tonnes (unit not stated by SEPA),2,1,1,350000.0,87227.0,58943.08,2
+Renfrewshire,S12000038,2019,False,181040,53.0,23,5,11,1,0,1,3,12.7,2.76,0.55,909309.0,48500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Renfrewshire,S12000038,2020,False,181610,49.1,26,5,13,1,0,1,3,14.32,2.75,0.55,1159309.0,48500.0,assumed tonnes (unit not stated by SEPA),1,1,0,100000.0,73920.0,0.0,0
+Renfrewshire,S12000038,2021,False,182330,51.7,23,5,10,1,0,1,3,12.61,2.74,0.55,1149128.0,48500.0,assumed tonnes (unit not stated by SEPA),1,1,0,100000.0,73680.0,239.68,1
+Renfrewshire,S12000038,2022,False,184370,53.7,23,5,11,1,0,1,3,12.47,2.71,0.54,1092760.0,48500.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Renfrewshire,S12000038,2023,False,187150,44.0,24,5,11,1,0,1,2,12.82,2.67,0.53,1227129.0,48500.0,assumed tonnes (unit not stated by SEPA),2,1,1,114500.0,994996.0,45359.48,2
+Renfrewshire,S12000038,2024,False,188610,42.8,25,5,12,1,0,1,2,13.25,2.65,0.53,1252829.0,48500.0,assumed tonnes (unit not stated by SEPA),1,0,1,14500.0,754651.0,236704.5,1
+Renfrewshire,S12000038,2025,True,189270,42.7,24,5,12,1,0,1,2,12.68,2.64,0.53,1246829.0,48500.0,assumed tonnes (unit not stated by SEPA),2,1,1,114500.0,769916.0,305190.84,2
+West Dunbartonshire,S12000039,2015,False,89930,46.4,14,3,6,1,0,0,3,15.57,3.34,1.11,1872198.0,22000.0,assumed tonnes (unit not stated by SEPA),2,1,1,490000.0,3050000.0,258738.93,2
+West Dunbartonshire,S12000039,2016,False,90260,48.5,13,2,6,1,0,0,3,14.4,2.22,1.11,1861014.0,11498.0,assumed tonnes (unit not stated by SEPA),2,1,1,490000.0,3490000.0,341841.24,2
+West Dunbartonshire,S12000039,2017,False,90120,47.6,13,2,6,1,0,0,3,14.43,2.22,1.11,2061014.0,11498.0,assumed tonnes (unit not stated by SEPA),2,1,1,490000.0,2790000.0,219300.62,2
+West Dunbartonshire,S12000039,2018,False,89660,43.5,13,3,5,1,0,0,3,14.5,3.35,1.12,2015414.0,17498.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2690000.0,161033.94,1
+West Dunbartonshire,S12000039,2019,False,89560,44.8,11,2,4,1,0,0,3,12.28,2.23,1.12,1938916.0,16000.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2690000.0,71410.0,1
+West Dunbartonshire,S12000039,2020,False,88990,36.8,11,2,4,1,0,0,3,12.36,2.25,1.12,1938916.0,16000.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2185813.0,136054.18,1
+West Dunbartonshire,S12000039,2021,False,88510,35.6,10,2,4,1,0,0,2,11.3,2.26,1.13,1933916.0,16000.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,2051813.0,163928.64,1
+West Dunbartonshire,S12000039,2022,False,88270,38.8,10,2,4,1,0,0,2,11.33,2.27,1.13,1933916.0,16000.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,1942786.0,109026.54,1
+West Dunbartonshire,S12000039,2023,False,88820,36.2,10,2,4,1,0,0,2,11.26,2.25,1.13,2133916.0,16000.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,1813976.0,128810.28,1
+West Dunbartonshire,S12000039,2024,False,88820,38.2,10,2,4,1,0,0,2,11.26,2.25,1.13,2129594.0,16000.0,assumed tonnes (unit not stated by SEPA),1,1,0,250000.0,1812713.0,1468.74,1
+West Dunbartonshire,S12000039,2025,True,88340,40.0,10,2,4,1,0,0,2,11.32,2.26,1.13,2129594.0,16000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+West Lothian,S12000040,2015,False,177060,47.4,30,6,13,2,0,0,9,16.94,3.39,1.13,1150410.0,77400.0,assumed tonnes (unit not stated by SEPA),2,1,1,225000.0,780000.0,57930.28,2
+West Lothian,S12000040,2016,False,178330,48.5,31,6,13,2,0,0,10,17.38,3.36,1.12,1071110.0,77400.0,assumed tonnes (unit not stated by SEPA),2,1,1,475000.0,469728.0,57698.37,2
+West Lothian,S12000040,2017,False,179080,61.3,32,6,13,2,0,1,10,17.87,3.35,1.12,1469510.0,77400.0,assumed tonnes (unit not stated by SEPA),2,1,1,475000.0,546869.0,82790.55,2
+West Lothian,S12000040,2018,False,179270,65.2,36,7,15,2,0,1,9,20.08,3.9,1.12,2049501.0,277390.0,assumed tonnes (unit not stated by SEPA),2,1,1,475000.0,516787.0,78458.34,2
+West Lothian,S12000040,2019,False,179740,58.2,34,7,13,2,0,1,9,18.92,3.89,1.11,1934801.0,277390.0,assumed tonnes (unit not stated by SEPA),2,1,1,475000.0,657187.0,80406.0,2
+West Lothian,S12000040,2020,False,179920,45.0,32,6,13,1,0,1,8,17.79,3.33,0.56,1899854.0,252390.0,assumed tonnes (unit not stated by SEPA),2,1,1,475000.0,532800.0,124561.161,2
+West Lothian,S12000040,2021,False,180850,41.3,29,6,12,1,0,1,7,16.04,3.32,0.55,1869801.0,252390.0,assumed tonnes (unit not stated by SEPA),2,1,1,475000.0,147600.0,155961.91,2
+West Lothian,S12000040,2022,False,181730,45.9,29,6,12,1,0,1,8,15.96,3.3,0.55,1740501.0,252390.0,assumed tonnes (unit not stated by SEPA),1,1,0,400000.0,92914.0,88775.98,1
+West Lothian,S12000040,2023,False,184250,50.8,29,6,12,1,0,1,8,15.74,3.26,0.54,1732553.0,252390.0,assumed tonnes (unit not stated by SEPA),1,1,0,400000.0,58000.0,71820.91,1
+West Lothian,S12000040,2024,False,186160,49.3,31,6,12,1,0,1,8,16.65,3.22,0.54,1808553.0,252390.0,assumed tonnes (unit not stated by SEPA),1,1,0,400000.0,58000.0,65305.42,1
+West Lothian,S12000040,2025,True,187240,42.1,28,6,11,2,0,1,7,14.95,3.2,1.07,1731997.0,252390.0,assumed tonnes (unit not stated by SEPA),1,1,0,400000.0,17500.0,48715.659,1
+Angus,S12000041,2015,False,116870,59.2,24,7,8,1,0,0,4,20.54,5.99,0.86,814565.0,44994.0,assumed tonnes (unit not stated by SEPA),6,1,5,359998.0,3483145.0,53503.24,6
+Angus,S12000041,2016,False,116450,56.7,24,7,8,1,0,0,4,20.61,6.01,0.86,814565.0,44994.0,assumed tonnes (unit not stated by SEPA),6,1,5,359998.0,4200026.0,86351.61,6
+Angus,S12000041,2017,False,116090,55.2,24,7,9,1,0,0,4,20.67,6.03,0.86,849601.0,44994.0,assumed tonnes (unit not stated by SEPA),5,1,4,334999.0,4115908.0,64844.26,5
+Angus,S12000041,2018,False,115610,54.7,26,7,9,1,0,0,5,22.49,6.05,0.86,875100.0,44994.0,assumed tonnes (unit not stated by SEPA),6,1,5,359998.0,3405720.0,25188.57,5
+Angus,S12000041,2019,False,115530,59.1,27,7,10,1,0,0,4,23.37,6.06,0.87,874652.0,44994.0,assumed tonnes (unit not stated by SEPA),5,0,5,214998.0,3368112.0,66916.0,5
+Angus,S12000041,2020,False,114990,57.9,25,7,9,1,0,0,4,21.74,6.09,0.87,859652.0,44994.0,assumed tonnes (unit not stated by SEPA),4,0,4,199998.0,3281932.0,74426.0,4
+Angus,S12000041,2021,False,114950,54.7,24,7,9,1,0,0,3,20.88,6.09,0.87,909601.0,44994.0,assumed tonnes (unit not stated by SEPA),5,1,4,344998.0,3239328.0,55741.0,5
+Angus,S12000041,2022,False,114670,51.7,25,7,10,1,0,0,4,21.8,6.1,0.87,899600.0,44994.0,assumed tonnes (unit not stated by SEPA),4,0,4,199998.0,3114578.0,21015.0,4
+Angus,S12000041,2023,False,115100,52.1,22,7,9,1,0,0,2,19.11,6.08,0.87,889602.0,44994.0,assumed tonnes (unit not stated by SEPA),4,0,4,199998.0,2427936.0,19272.0,4
+Angus,S12000041,2024,False,114930,53.3,23,7,9,1,0,0,3,20.01,6.09,0.87,894601.0,44994.0,assumed tonnes (unit not stated by SEPA),4,0,4,199998.0,2393229.0,7639.79,4
+Angus,S12000041,2025,True,114610,50.4,18,6,7,1,0,0,1,15.71,5.24,0.87,663106.0,37495.0,assumed tonnes (unit not stated by SEPA),4,0,4,199998.0,2383710.0,9518.77,4
+Dundee City,S12000042,2015,False,147320,33.3,19,4,7,1,0,1,7,12.9,2.72,0.68,620728.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2016,False,147220,33.6,21,4,9,1,0,1,8,14.26,2.72,0.68,723928.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2017,False,147810,35.5,19,4,9,1,0,1,6,12.85,2.71,0.68,733930.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2018,False,147770,35.8,19,4,8,1,0,1,6,12.86,2.71,0.68,776629.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2019,False,148290,38.4,18,4,8,1,0,1,6,12.14,2.7,0.67,771629.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2020,False,148070,34.7,18,4,8,1,0,1,6,12.16,2.7,0.68,771629.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2021,False,146790,32.6,15,4,6,1,0,1,3,10.22,2.72,0.68,714006.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2022,False,148470,33.8,17,4,7,1,0,1,5,11.45,2.69,0.67,740705.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2023,False,150200,36.6,18,4,8,1,0,1,5,11.98,2.66,0.67,795705.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2024,False,149330,35.1,18,4,8,1,0,1,5,12.05,2.68,0.67,795705.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Dundee City,S12000042,2025,True,148390,34.1,18,4,8,1,0,1,6,12.13,2.7,0.67,796455.0,100034.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2015,False,107350,50.7,8,1,3,1,0,0,1,7.45,0.93,0.93,563061.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2016,False,107830,48.5,6,1,2,1,0,0,0,5.56,0.93,0.93,511714.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2017,False,108460,47.9,6,1,2,1,0,0,0,5.53,0.92,0.92,511714.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2018,False,108560,54.6,6,1,2,1,0,0,0,5.53,0.92,0.92,511714.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2019,False,108870,55.3,6,1,2,1,0,0,0,5.51,0.92,0.92,511714.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2020,False,108880,50.9,6,1,2,1,0,0,0,5.51,0.92,0.92,511714.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2021,False,108920,45.3,8,1,3,1,0,0,1,7.34,0.92,0.92,561714.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2022,False,108990,51.8,8,1,3,1,0,0,1,7.34,0.92,0.92,561714.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2023,False,109340,46.0,9,1,3,1,0,0,1,8.23,0.91,0.91,561714.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2024,False,109680,54.3,9,1,3,1,0,0,1,8.21,0.91,0.91,643749.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+East Dunbartonshire,S12000045,2025,True,109550,52.0,9,1,3,1,0,0,1,8.22,0.91,0.91,643749.0,10000.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Fife,S12000047,2015,False,367020,52.3,52,11,24,3,1,2,15,14.17,3.0,1.09,5374405.0,823980.0,assumed tonnes (unit not stated by SEPA),3,3,0,1915000.0,4386259.0,567706.62,3
+Fife,S12000047,2016,False,368830,54.7,51,11,23,3,1,2,15,13.83,2.98,1.08,5076387.0,823980.0,assumed tonnes (unit not stated by SEPA),3,3,0,1915000.0,3376262.0,332940.98,3
+Fife,S12000047,2017,False,369400,54.7,50,11,22,3,1,2,15,13.54,2.98,1.08,2704860.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,1144270.0,242981.22,2
+Fife,S12000047,2018,False,369270,51.1,49,11,21,3,1,2,15,13.27,2.98,1.08,2659828.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,1232700.0,239962.94,2
+Fife,S12000047,2019,False,370620,44.5,47,11,21,3,1,2,13,12.68,2.97,1.08,2668699.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,667200.0,240514.0,2
+Fife,S12000047,2020,False,370760,43.7,49,11,23,3,1,2,13,13.22,2.97,1.08,2674749.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,476571.0,190628.9,2
+Fife,S12000047,2021,False,370880,43.6,45,11,22,3,1,2,9,12.13,2.97,1.08,2784062.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,322711.0,223863.44,2
+Fife,S12000047,2022,False,371390,45.7,50,11,24,3,1,2,11,13.46,2.96,1.08,2859660.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,300728.0,208100.98,2
+Fife,S12000047,2023,False,373790,45.9,46,11,22,3,1,2,9,12.31,2.94,1.07,2737935.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,158047.0,181399.43,2
+Fife,S12000047,2024,False,374810,44.5,47,11,22,3,1,3,9,12.54,2.93,1.07,2987935.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,87610.0,118617.49,2
+Fife,S12000047,2025,True,373990,43.1,45,11,20,3,1,3,9,12.03,2.94,1.07,2845436.0,836485.0,assumed tonnes (unit not stated by SEPA),2,2,0,665000.0,107220.0,38112.21,2
+Perth and Kinross,S12000048,2015,False,148490,54.2,30,9,16,2,1,0,6,20.2,6.06,2.02,1179885.0,121840.0,assumed tonnes (unit not stated by SEPA),1,1,0,372000.0,0.0,42864.32,1
+Perth and Kinross,S12000048,2016,False,149170,54.7,32,9,17,2,1,0,7,21.45,6.03,2.01,1274386.0,121840.0,assumed tonnes (unit not stated by SEPA),1,1,0,372000.0,0.0,1857.1,1
+Perth and Kinross,S12000048,2017,False,149540,55.6,32,9,17,2,1,0,6,21.4,6.02,2.01,1392506.0,121840.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Perth and Kinross,S12000048,2018,False,149350,51.7,32,9,17,2,1,0,6,21.43,6.03,2.01,1410256.0,121840.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Perth and Kinross,S12000048,2019,False,149740,52.7,31,9,16,2,1,0,6,20.7,6.01,2.0,1406760.0,123344.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Perth and Kinross,S12000048,2020,False,149410,49.4,32,9,17,2,1,0,6,21.42,6.02,2.01,1411760.0,123344.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Perth and Kinross,S12000048,2021,False,150700,50.2,29,9,15,2,1,0,5,19.24,5.97,1.99,1431260.0,123344.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Perth and Kinross,S12000048,2022,False,151130,49.3,31,9,16,2,1,0,6,20.51,5.96,1.99,1381862.0,123344.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Perth and Kinross,S12000048,2023,False,153180,51.7,29,9,15,2,1,0,5,18.93,5.88,1.96,1377363.0,123344.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Perth and Kinross,S12000048,2024,False,154490,50.9,28,9,15,2,1,0,5,18.12,5.83,1.94,1005363.0,123344.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Perth and Kinross,S12000048,2025,True,154930,48.8,28,9,15,2,1,0,5,18.07,5.81,1.94,1013363.0,123344.0,assumed tonnes (unit not stated by SEPA),0,0,0,0.0,0.0,0.0,0
+Glasgow City,S12000049,2015,False,595200,26.0,41,4,21,0,0,0,15,6.89,0.67,0.0,6303275.0,442000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,1300000.0,201079.76,1
+Glasgow City,S12000049,2016,False,600820,25.2,38,4,22,0,1,1,10,6.32,0.67,0.17,6707614.0,442000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,1115000.0,182313.9,1
+Glasgow City,S12000049,2017,False,604220,26.7,38,4,22,0,1,1,9,6.29,0.66,0.17,6619214.0,442000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,805000.0,200636.27,1
+Glasgow City,S12000049,2018,False,608190,24.6,39,4,24,0,1,1,8,6.41,0.66,0.16,6685883.0,468000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,570000.0,235625.79,1
+Glasgow City,S12000049,2019,False,612490,24.7,40,4,24,0,1,1,9,6.53,0.65,0.16,6869434.0,468000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,390000.0,187815.0,1
+Glasgow City,S12000049,2020,False,612710,29.6,40,4,24,0,1,1,9,6.53,0.65,0.16,6869434.0,468000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,275000.0,114982.79,1
+Glasgow City,S12000049,2021,False,610860,27.3,36,4,24,0,1,1,6,5.89,0.65,0.16,6787691.0,468000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,810000.0,163613.0,1
+Glasgow City,S12000049,2022,False,622050,27.6,42,4,24,0,1,1,10,6.75,0.64,0.16,7030319.0,468000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,510000.0,184481.62,1
+Glasgow City,S12000049,2023,False,640350,27.2,41,4,24,0,1,1,7,6.4,0.62,0.16,7031126.0,468000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,379000.0,145735.21,1
+Glasgow City,S12000049,2024,False,650320,30.6,42,4,24,0,1,1,7,6.46,0.62,0.15,7031126.0,468000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,225000.0,153537.23,1
+Glasgow City,S12000049,2025,True,654330,26.0,43,4,22,0,1,1,9,6.57,0.61,0.15,7203168.0,468000.0,assumed tonnes (unit not stated by SEPA),1,1,0,500000.0,241000.0,159269.62,1
+North Lanarkshire,S12000050,2015,False,338750,40.0,45,8,17,1,1,1,11,13.28,2.36,0.59,4628147.0,342910.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,13620000.0,384695.57,1
+North Lanarkshire,S12000050,2016,False,339740,41.1,38,8,15,1,1,1,8,11.19,2.35,0.59,4765998.0,342910.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,11443083.0,363643.18,1
+North Lanarkshire,S12000050,2017,False,340310,39.6,38,7,14,1,1,1,8,11.17,2.06,0.59,4855663.0,112510.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,11660353.0,340574.61,1
+North Lanarkshire,S12000050,2018,False,340350,43.7,42,7,17,1,1,1,8,12.34,2.06,0.59,4905028.0,112510.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,11347719.0,305017.9,1
+North Lanarkshire,S12000050,2019,False,341570,40.3,40,6,16,1,2,0,8,11.71,1.76,0.88,4825133.0,100010.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,11181872.0,201536.0,1
+North Lanarkshire,S12000050,2020,False,341400,39.4,44,6,18,1,2,1,9,12.89,1.76,0.88,4903383.0,100010.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,11880898.0,149476.15,1
+North Lanarkshire,S12000050,2021,False,341280,43.4,39,6,17,1,2,1,7,11.43,1.76,0.88,4918305.0,100010.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,16159334.0,158698.74,1
+North Lanarkshire,S12000050,2022,False,340920,43.0,43,6,17,1,2,1,9,12.61,1.76,0.88,4782998.0,100010.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,2869878.0,135356.03,1
+North Lanarkshire,S12000050,2023,False,342410,46.7,43,6,17,1,2,1,9,12.56,1.75,0.88,4793798.0,100010.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,3579070.0,112211.35,1
+North Lanarkshire,S12000050,2024,False,343550,47.9,44,6,17,1,2,1,10,12.81,1.75,0.87,4745797.0,100010.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,3099715.0,107152.17,1
+North Lanarkshire,S12000050,2025,True,343930,46.0,43,6,16,1,2,0,10,12.5,1.74,0.87,4730797.0,100010.0,assumed tonnes (unit not stated by SEPA),1,1,0,1300000.0,2600704.0,98768.73,1

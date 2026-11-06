@@ -1,7 +1,7 @@
 {
   "exported_at": "2026-11-06",
   "load_run_id": 1,
-  "git_commit": "fd1bbb4069fdb6f300ff755aa693b1ba87cff32f",
+  "git_commit": "53a24cd87dd5e07bd844b09483cfb784a0577d08",
   "files": {
     "council_year_panel.csv": {
       "rows": 480,
@@ -99,6 +99,18 @@
       "sha256": "48e4e45635e52fc66c74922d2308cc07a72b81f006f35981be0e0f2aa01e9155",
       "description": "Waste sites context: operational landfills, permitted annual capacity, remaining capacity (31 Dec) and waste accepted by council and year, 2015-2025 (SEPA Waste Capacity Maps). Council totals only."
     },
+    "facility_dashboard.csv": {
+      "rows": 352,
+      "columns": 26,
+      "sha256": "e8e472e69cda0d33dde54ab1d8d10690f525d37c4271bf7b43241cc17e8a9260",
+      "description": "Dashboard table for waste sites context: site counts, rates per 100,000 people, landfill capacity, population and recycling rate by council and year, 2015-2025. 2025 is provisional (is_provisional); licensed capacity is in assumed tonnes. Council totals only. Descriptive only; not a regression predictor."
+    },
+    "landfill_national_year.csv": {
+      "rows": 11,
+      "columns": 7,
+      "sha256": "77c4448f6aea8c2c2d1f439a567ea136ad78dce58d390bb90f2bbeeb0cc4b17e",
+      "description": "Scotland totals by year for the landfill trend: operational landfills, annual and remaining capacity (31 Dec), operational licensed sites and civic amenity sites. 2025 is provisional."
+    },
     "lgbf_waste.csv": {
       "rows": 1664,
       "columns": 9,
@@ -166,9 +178,9 @@
       "description": "Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06)."
     },
     "data_dictionary.csv": {
-      "rows": 404,
+      "rows": 436,
       "columns": 8,
-      "sha256": "29bc2d8c47db807f320738766d007470ace35d73937ad0f1bbd68bad82bf54f9",
+      "sha256": "dab86195bf9e2d1986737adfc9fa40ad41732c250ebbe565cc48b097d3747b36",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
