@@ -592,3 +592,45 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | waste_accepted_t | numeric | yes | tonnes | Sum of waste accepted that year, operational landfills; only those reporting it (see landfills_reporting_waste) |  |
 | landfills_reporting_waste | bigint | yes |  | Operational landfills with a waste-accepted figure |  |
 | is_provisional | boolean | yes |  | true for 2025: SEPA's page covers 2014-2024, so 2025 rows are treated as provisional until SEPA confirms (condition agreed with Raj, 6 Nov 2026) |  |
+
+## bi.facility_dashboard
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council (32) |  |
+| year | smallint | yes | year | 2015-2025 |  |
+| is_provisional | boolean | yes |  | true for 2025 (SEPA's page covers 2014-2024); show as provisional (condition agreed with Raj, 6 Nov 2026) |  |
+| population | integer | yes | persons | Mid-year population from NRS (bi.fact_waste) |  |
+| recycling_rate_pct | numeric | yes | percent 0-100 | Recycled tonnes / generated tonnes x 100 for the year (bi.fact_waste), 1 dp; context only, not part of the facilities data |  |
+| operational_licences | bigint | yes |  | Distinct operational licensed permits (see bi.facility_council_year) |  |
+| civic_amenity_sites | bigint | yes |  | Operational permits with a civic amenity activity |  |
+| transfer_station_sites | bigint | yes |  | Operational permits with a transfer station |  |
+| composting_sites | bigint | yes |  | Operational permits with composting |  |
+| anaerobic_digestion_sites | bigint | yes |  | Operational permits with anaerobic digestion |  |
+| incineration_sites | bigint | yes |  | Operational permits with incineration or co-incineration |  |
+| metal_recycler_sites | bigint | yes |  | Operational permits with a metal recycler |  |
+| operational_licences_per_100k | numeric | yes | per 100 | operational_licences / population x 100,000, 2 dp |  |
+| civic_amenity_sites_per_100k | numeric | yes | per 100 | civic_amenity_sites / population x 100,000, 2 dp; small populations (islands) give high values |  |
+| composting_ad_sites_per_100k | numeric | yes | per 100 | (composting + anaerobic digestion sites) / population x 100,000, 2 dp; a permit with both counts twice |  |
+| annual_capacity_assumed_t | numeric | yes | assumed tonnes per year | Permitted annual capacity of operational licensed sites; unit assumed, not stated by SEPA (condition agreed with Raj, 6 Nov 2026) |  |
+| civic_amenity_capacity_assumed_t | numeric | yes | assumed tonnes per year | Permitted annual capacity of operational civic amenity sites; unit assumed |  |
+| capacity_unit | text | yes |  | Label for the licensed capacity columns: assumed tonnes (unit not stated by SEPA) |  |
+| operational_landfills | bigint | yes |  | Landfill permits with status Operational |  |
+| operational_non_hazardous | bigint | yes |  | Of these, Non-Hazardous |  |
+| operational_inert | bigint | yes |  | Of these, Inert |  |
+| landfill_annual_capacity_t | numeric | yes | tonnes per year | Annual capacity on permit of operational landfills (stated in tonnes by SEPA) |  |
+| remaining_capacity_t | numeric | yes | tonnes | Remaining capacity at 31 December of operational landfills; permitted, not an estimate of years left |  |
+| waste_accepted_t | numeric | yes | tonnes | Waste accepted by operational landfills that reported it (see landfills_reporting_waste); all waste, not only household |  |
+| landfills_reporting_waste | bigint | yes |  | Operational landfills with a waste-accepted figure |  |
+
+## bi.landfill_national_year
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| year | smallint | yes | year | 2015-2025 |  |
+| is_provisional | boolean | yes |  | true for 2025 |  |
+| operational_landfills | integer | yes |  | Operational landfills in Scotland, sum over councils |  |
+| landfill_annual_capacity_t | numeric | yes | tonnes per year | Annual capacity on permit, operational landfills |  |
+| remaining_capacity_t | numeric | yes | tonnes | Remaining capacity at 31 December, operational landfills only (SEPA's headline totals include non-operational permits and are higher) |  |
+| operational_licences | integer | yes |  | Operational licensed permits in Scotland (council sum; excludes 7 unattributed mobile-plant rows) |  |
+| civic_amenity_sites | integer | yes |  | Operational civic amenity permits in Scotland (council sum) |  |

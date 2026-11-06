@@ -33,6 +33,11 @@ numbers use western ("63,821") and Indian ("1,47,000" = 147,000) grouping, so al
 and anything still not a number stops the load. The two tables are in the rebuild checksums (now 20).
 CSV exports (`facility_council_year.csv`, `landfill_council_year.csv`) hold council totals only.
 
+Two further views (built after the reporting model, `sql/07b_facility_views.sql`) serve the dashboard:
+`bi.facility_dashboard` (council by year: site counts, rates per 100,000 people, landfill capacity, population and
+recycling rate) and `bi.landfill_national_year` (Scotland totals for the landfill trend). Both carry `is_provisional`
+and the "assumed tonnes" label, and are exported as `facility_dashboard.csv` and `landfill_national_year.csv`.
+
 ## 4. Quality findings (rule V25, logged, nothing corrected)
 - 1 exact duplicate licensed row (dropped); 7 mobile-plant rows labelled "Scotland" have no council (left out of the council views).
 - 14 licensed coordinates are outside Scotland (e.g. latitude 557.78) and 1 is missing; set to NULL, not corrected.

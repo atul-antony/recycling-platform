@@ -80,6 +80,16 @@ EXPORTS = {
         "ORDER BY l.council_code, l.year",
         "Waste sites context: operational landfills, permitted annual capacity, remaining capacity (31 Dec) and "
         "waste accepted by council and year, 2015-2025 (SEPA Waste Capacity Maps). Council totals only."),
+    "facility_dashboard.csv": (
+        "SELECT c.council_name, d.* FROM bi.facility_dashboard d JOIN dw.dim_council c USING (council_code) "
+        "ORDER BY d.council_code, d.year",
+        "Dashboard table for waste sites context: site counts, rates per 100,000 people, landfill capacity, "
+        "population and recycling rate by council and year, 2015-2025. 2025 is provisional (is_provisional); "
+        "licensed capacity is in assumed tonnes. Council totals only. Descriptive only; not a regression predictor."),
+    "landfill_national_year.csv": (
+        "SELECT * FROM bi.landfill_national_year ORDER BY year",
+        "Scotland totals by year for the landfill trend: operational landfills, annual and remaining capacity "
+        "(31 Dec), operational licensed sites and civic amenity sites. 2025 is provisional."),
     "lgbf_waste.csv": (
         "SELECT * FROM dw.fact_lgbf_waste ORDER BY council_code, year, indicator_code",
         "LGBF waste indicators (ENV01a, ENV02a, ENV06, ENV07a), cash and real terms."),
