@@ -1,30 +1,29 @@
-import db_loader
 import os
 import re
-from fault_injector import load_dictionary, inject_faults
+from governance.resilience import db_loader
+from governance.resilience.fault_injector import inject_faults
 
-def validate_and_load_record(record):
-    """Validates a record against schema rules before committing to PostgreSQL."""
-    # 1. Schema Validation Check (Mandatory Keys & Nulls)
-    missing_mandatory = [k for k in ["council_area", "tonnage_collected", "recycling_rate_pct"] if k not in record or record[k] is None]
+def validate_record(record):
+    """Validates a record against schema rules and returns (is_valid, reason)."""
+    missing = [k for k in ["council_area", "tonnage_collected", "recycling_rate_pct"] if k not in record or record[k] is None]
+    if missing:
+        return False, f"Missing mandatory fields: {', '.join(missing)}"
     
-    # 2. Format Validation Check (Council Code 9-character format e.g., S12000033)
-    council_code = record.get("council_code", "S12000033")
-    code_pattern = re.compile(r"^S12\d{6}$")
-    invalid_code = not bool(code_pattern.match(str(council_code))) if "council_code" in record else False
+    code = record.get("council_code", "S12000038")
+    if not bool(re.match(r"^S12\d{6}$", str(code))):
+        return False, f"Invalid council code format: {code}"
 
-    # 3. Business Logic / Range Validation Check (e.g., no negative tonnages/rates)
-    invalid_values = [k for k, v in record.items() if isinstance(v, (int, float)) and v < 0]
+    negative_fields = [k for k, v in record.items() if isinstance(v, (int, float)) and v < 0]
+    if negative_fields:
+        return False, f"Negative values detected in: {', '.join(negative_fields)}"
     
-    if missing_mandatory or invalid_values or invalid_code:
-        return False # Invalid / Fault detected
-    return True # Valid / Clean
+    return True, "Valid"
 
 def run_metrics_evaluation():
-    print("--- Running Pipeline Resilience & Metrics Evaluation ---")
+    print("--- Running Pipeline Resilience & Metrics Demonstration ---")
     
     clean_record = {
-        "council_code": "S12000033",
+        "council_code": "S12000038", # Renfrewshire code
         "council_area": "Renfrewshire",
         "tonnage_collected": 1420.0,
         "recycling_rate_pct": 48.5,
@@ -32,58 +31,33 @@ def run_metrics_evaluation():
     }
     
     total_runs = 10
-    true_positives = 0  # Fault injected AND successfully caught
-    false_negatives = 0 # Fault injected BUT missed by validator
-
+    caught_count = 0
     valid_data = []
     invalid_data = []
     
     for i in range(1, total_runs + 1):
-        record_to_test = clean_record.copy()
+        corrupted_record, fault_desc = inject_faults(clean_record.copy())
+        is_valid, reason = validate_record(corrupted_record)
         
-        # Inject a fault
-        corrupted_record = inject_faults(record_to_test)
-        
-        # Run through validator
-        is_valid = validate_and_load_record(corrupted_record)
-        
-        # Categorize for database insertion
         if is_valid:
             valid_data.append(corrupted_record)
+            print(f"Run {i}: ⚠️ Anomaly missed")
         else:
-            invalid_data.append(corrupted_record)
+            caught_count += 1
+            invalid_data.append({"record": corrupted_record, "reason": reason})
+            print(f"Run {i}: ❌ Caught anomaly: {reason}")
 
-        if not is_valid:
-            true_positives += 1
-            print(f"Run {i}: ❌ Anomaly correctly caught and quarantined.")
-        else:
-            false_negatives += 1
-            print(f"Run {i}: ⚠️ Anomaly missed! Passed into database.")
-
-    recall = (true_positives / total_runs) * 100
-    
-    print("\n==============================")
-    print(f"Total Test Batches: {total_runs}")
-    print(f"Anomalies Caught: {true_positives}")
-    print(f"Pipeline Recall Rate: {recall:.1f}%")
-    print("==============================")
-
+    print(f"\nDemonstration complete: Caught {caught_count}/{total_runs} injected faults.")
     return valid_data, invalid_data
 
 if __name__ == "__main__":
     valid_data, invalid_data = run_metrics_evaluation()
-
-    print("\nConnecting to PostgreSQL to load results...")
     conn = db_loader.create_db_connection()
-
     if conn:
         db_loader.setup_tables(conn)
-        
         if valid_data:
             db_loader.load_clean_data(conn, valid_data)
-        
         if invalid_data:
             db_loader.load_failed_data(conn, invalid_data)
-        
         conn.close()
         print("Database loading complete.")
