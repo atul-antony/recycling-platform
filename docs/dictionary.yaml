@@ -518,3 +518,31 @@ bi.landfill_national_year:
   remaining_capacity_t: {unit: tonnes, definition: "Remaining capacity at 31 December, operational landfills only (SEPA's headline totals include non-operational permits and are higher)"}
   operational_licences: {definition: "Operational licensed permits in Scotland (council sum; excludes 7 unattributed mobile-plant rows)"}
   civic_amenity_sites: {definition: "Operational civic amenity permits in Scotland (council sum)"}
+
+audit.lineage:
+  run_id: {definition: "Build that wrote the row", source: audit.load_run}
+  stage: {definition: "raw (file in Raw Data, checksum in config/sources.yaml), reference (hand-maintained file), input (hand-in file), staging (stg table), curated (dw table), view (dw view), model (bi view, Power BI)"}
+  object_name: {definition: "schema.table, raw:<source_id> (config/sources.yaml) or a repository path"}
+  object_type: {definition: "file, table or view"}
+  built_by: {definition: "Parser, Python function or SQL file that builds the object"}
+  inputs: {definition: "Direct inputs, comma-separated lineage object names", transformation: "staging: from src_file_id; views: information_schema.view_table_usage; Python-built tables: declared in src/pipeline/lineage.py and checked by V27"}
+  raw_sources: {definition: "Raw Data files (source_id) and hand-in files the object goes back to, following every step", transformation: "inputs followed recursively to raw and input rows"}
+  row_count: {definition: "Rows in the object; NULL for files"}
+  sha256: {definition: "Tables and views: sha256 of every row as text, in byte order (key order for the tables in audit.table_checksum, same value). Files: sha256 of the file (reference and input files with line endings normalised to LF)"}
+
+audit.v_lineage_council_year:
+  council_code: {unit: GSS code, definition: Council}
+  council_name: {definition: Council name}
+  year: {definition: "Calendar year of the waste data"}
+  release_id: {definition: "SEPA release the council-year comes from", source: dw.fact_household_waste}
+  version_flag: {definition: "sgov_vintage, revised, first_published or current", source: dw.fact_household_waste}
+  source_id: {definition: "Source file id in config/sources.yaml", source: stg.source_file}
+  file_path: {definition: "Path of the published file under Raw Data", source: stg.source_file}
+  file_sha256: {definition: "sha256 of the published file, verified on every build (V01)", source: stg.source_file}
+  src_sheet: {definition: "Worksheet as recorded by the pipeline; for the 2023 revisions and 2024 summary files this is the title in cell A1 of their one worksheet (Sheet1); NULL for the sgov CSV"}
+  src_row: {definition: "Row number as Excel shows it; NULL for the sgov CSV"}
+  source_rows: {definition: "Source rows behind the values: 1, or the CSV lines summed for sgov years"}
+  locator: {definition: "Where to find the values in the published file, in words"}
+  generated_t: {unit: tonnes, definition: "Household waste generated", source: dw.fact_household_waste}
+  recycled_t: {unit: tonnes, definition: "Household waste recycled", source: dw.fact_household_waste}
+  recycling_rate_pub: {unit: "%", definition: "Recycling rate as published", source: dw.fact_household_waste}

@@ -130,6 +130,16 @@ EXPORTS = {
         "SELECT rule_id, table_name, severity, passed, rows_failed, detail FROM audit.validation_result "
         "ORDER BY rule_id, table_name",
         "Results of every validation rule in the build these files came from."),
+    "lineage.csv": (
+        "SELECT stage, object_name, object_type, built_by, inputs, raw_sources, row_count, sha256 "
+        "FROM audit.lineage WHERE run_id = (SELECT MAX(run_id) FROM audit.lineage) "
+        "ORDER BY CASE stage WHEN 'raw' THEN 1 WHEN 'reference' THEN 2 WHEN 'input' THEN 3 "
+        "WHEN 'staging' THEN 4 WHEN 'curated' THEN 5 WHEN 'view' THEN 6 ELSE 7 END, object_name",
+        "Lineage (O6): every object at every pipeline stage (raw file, staging, curated, view, Power BI model), "
+        "what it was built from, the published files it goes back to, its row count and sha256."),
+    "lineage_council_year.csv": (
+        "SELECT * FROM audit.v_lineage_council_year ORDER BY council_code, year",
+        "Lineage of the 480 council-years: each one back to its SEPA release, file, checksum, sheet and row."),
     "exceptions.csv": (
         "SELECT rule_id, council_code, year, release_id, expected, observed, diff, known, note "
         "FROM audit.exception ORDER BY rule_id, council_code, year, release_id, note",

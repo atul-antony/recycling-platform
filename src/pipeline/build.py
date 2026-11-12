@@ -14,8 +14,8 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from . import (build_context, build_model, build_sepa, checksums, config, dictionary, drivers, init_db, measures,
-               services, sites, validate)
+from . import (build_context, build_model, build_sepa, checksums, config, dictionary, drivers, init_db, lineage,
+               measures, services, sites, validate)
 
 CHECKSUM_TABLES = {
     "dw.fact_household_waste": ["council_code", "year"],
@@ -224,6 +224,11 @@ def run(eng: Engine) -> int:
                 for t, k in CHECKSUM_TABLES.items()]
         conn.execute(text("INSERT INTO audit.table_checksum VALUES (:run_id, :table_name, "
                           ":row_count, :sha256)"), sums)
+        # lineage table (O6): every object at every stage, its inputs, row count and checksum (V27)
+        lin = lineage.build(conn, run_id, checks,
+                            {s["table_name"]: (s["row_count"], s["sha256"]) for s in sums})
+        lineage.write(conn, lin)
+        results.append(lin.result)
     with eng.connect() as conn:
         results.append(validate.v19_o5(conn))
         # 7. reporting model test log (O6)

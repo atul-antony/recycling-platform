@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-11-06",
+  "exported_at": "2026-11-12",
   "load_run_id": 1,
-  "git_commit": "53a24cd87dd5e07bd844b09483cfb784a0577d08",
+  "git_commit": "1ce5781b8d830aa438841874d658eaad94a790e1",
   "files": {
     "council_year_panel.csv": {
       "rows": 480,
@@ -178,16 +178,28 @@
       "description": "Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06)."
     },
     "data_dictionary.csv": {
-      "rows": 436,
+      "rows": 460,
       "columns": 8,
-      "sha256": "dab86195bf9e2d1986737adfc9fa40ad41732c250ebbe565cc48b097d3747b36",
+      "sha256": "56000292ff2ee168eac812f7e08054ee676b609eb2a73bcc51539c471bb3fdcf",
       "description": "Column definitions for the curated tables."
     },
     "validation_results.csv": {
-      "rows": 44,
+      "rows": 45,
       "columns": 6,
-      "sha256": "dea01fce8a2a1535697d7484eedcf8e302ea4167808f296f9aee89a522b8ed72",
+      "sha256": "f86d04ab05d59d15e225eee5df56c247a89b6ae4b183d61c3d676c62cd2a6af4",
       "description": "Results of every validation rule in the build these files came from."
+    },
+    "lineage.csv": {
+      "rows": 111,
+      "columns": 8,
+      "sha256": "c33e5d7c9422b4d7e14d9786e397a4580d966998a2fa4856364a7d0c01550407",
+      "description": "Lineage (O6): every object at every pipeline stage (raw file, staging, curated, view, Power BI model), what it was built from, the published files it goes back to, its row count and sha256."
+    },
+    "lineage_council_year.csv": {
+      "rows": 480,
+      "columns": 15,
+      "sha256": "e3371757247cdd08e7509c666c6e4ece87870def012a2c0db2f9091d14bd97d7",
+      "description": "Lineage of the 480 council-years: each one back to its SEPA release, file, checksum, sheet and row."
     },
     "exceptions.csv": {
       "rows": 155,

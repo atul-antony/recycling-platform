@@ -39,6 +39,8 @@ def test_export_is_complete_and_repeatable(tmp_path, monkeypatch):
     assert first["model_fact_waste.csv"]["rows"] == 480
     assert first["measure_reference.csv"]["rows"] == 480 + 15
     assert first["scotland_check.csv"]["rows"] == 15
+    assert first["lineage.csv"]["rows"] == 111
+    assert first["lineage_council_year.csv"]["rows"] == 480
     second = export.run(eng)["files"]
     assert {k: v["sha256"] for k, v in first.items()} == {k: v["sha256"] for k, v in second.items()}
     m = json.loads((tmp_path / "manifest.json").read_text())

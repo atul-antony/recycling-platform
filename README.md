@@ -7,11 +7,11 @@ Layers: **raw** files (in the `Raw Data` folder, never edited or committed),
 **stg** (one typed table per source), **dw** (curated dimensions, facts and
 hand-off views), **audit** (runs, checksums, validation results, exceptions).
 
-## Status (20 Oct 2026)
+## Status (12 Nov 2026)
 
 | Done | Next |
 |---|---|
-| All sources (parsers P1-P18): SEPA series, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 480-row analysis panel; O5 revision and method-change metrics; validation V01-V26; **reporting model (`bi` schema, 33 DAX measures, model test log M01-M08)**; drivers analysis O5 (4 models + leave-one-out, V20); RQ1 collection services, descriptive (V21); audit; data dictionary; CSV exports; 57 tests | Build the model in Power BI (`docs/powerbi_model.md`); load the forecast table when delivered (due 9 Nov); v1.0 tag; SEPA 2025 data when published |
+| All sources (parsers P1-P18): SEPA series 2011-2025, NRS population and land area, SIMD 2020v2, URC 2022, boundaries, LGBF waste indicators, SEPA national series; complete 480-row analysis panel; O5 revision and method-change metrics; validation V01-V27; **reporting model (`bi` schema, 34 DAX measures, model test log M01-M08; Power BI hand-checked 4 Nov)**; 2026-2030 forecast loaded (M04); drivers analysis (V20); RQ1 collection services, descriptive (V21); waste sites and capacity context (V24-V26); **lineage table for every pipeline stage (O6, V27)**; audit; data dictionary; CSV exports; 83 tests | v1.0 tag; report sections |
 
 ## One-time setup on Windows
 
@@ -136,7 +136,22 @@ Every build writes its results to the `audit` schema:
 SELECT * FROM audit.validation_result;                 -- one row per rule
 SELECT * FROM audit.exception WHERE NOT known;         -- logged issues not yet documented
 SELECT * FROM audit.table_checksum;                    -- identical on every rebuild
+SELECT * FROM audit.lineage;                           -- every object at every stage: inputs, raw files, rows, sha256
+SELECT * FROM audit.v_lineage_council_year;            -- each council-year back to its file, sheet and row
 ```
+
+**Lineage (O6).** `audit.lineage` has one row per object at each stage: raw file,
+reference file, hand-in file (the forecast), staging table, curated table, view
+and Power BI model view. Each row gives its direct inputs, the raw files it goes
+back to through every step, its row count and a sha256 (for the tables in
+`audit.table_checksum`, the same value). Staging inputs come from the rows'
+`src_file_id` and view inputs from PostgreSQL's own catalogue; the inputs of
+tables built in Python are declared in `src/pipeline/lineage.py`, and rule V27
+fails if any `stg`, `dw` or `bi` object is missing, an input does not exist, or
+a raw file is used by nothing. `audit.v_lineage_council_year` traces each of the
+480 council-years to the SEPA file, its checksum, the worksheet and row (or, for
+2011-2020, the CSV lines summed). Both are exported as `lineage.csv` and
+`lineage_council_year.csv`, so Governance can check them without PostgreSQL.
 
 ## O5: revisions and the 2022 method change
 

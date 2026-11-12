@@ -1,4 +1,28 @@
 table_name,column_name,data_type,unit,definition,source,transformation,nullable
+audit.lineage,built_by,text,,"Parser, Python function or SQL file that builds the object",,,False
+audit.lineage,inputs,text,,"Direct inputs, comma-separated lineage object names",,staging: from src_file_id; views: information_schema.view_table_usage; Python-built tables: declared in src/pipeline/lineage.py and checked by V27,True
+audit.lineage,object_name,character varying,,"schema.table, raw:<source_id> (config/sources.yaml) or a repository path",,,False
+audit.lineage,object_type,character varying,,"file, table or view",,,False
+audit.lineage,raw_sources,text,,"Raw Data files (source_id) and hand-in files the object goes back to, following every step",,inputs followed recursively to raw and input rows,True
+audit.lineage,row_count,integer,,Rows in the object; NULL for files,,,True
+audit.lineage,run_id,integer,,Build that wrote the row,audit.load_run,,False
+audit.lineage,sha256,character,,"Tables and views: sha256 of every row as text, in byte order (key order for the tables in audit.table_checksum, same value). Files: sha256 of the file (reference and input files with line endings normalised to LF)",,,True
+audit.lineage,stage,character varying,,"raw (file in Raw Data, checksum in config/sources.yaml), reference (hand-maintained file), input (hand-in file), staging (stg table), curated (dw table), view (dw view), model (bi view, Power BI)",,,False
+audit.v_lineage_council_year,council_code,character,GSS code,Council,,,True
+audit.v_lineage_council_year,council_name,character varying,,Council name,,,True
+audit.v_lineage_council_year,file_path,character varying,,Path of the published file under Raw Data,stg.source_file,,True
+audit.v_lineage_council_year,file_sha256,character,,"sha256 of the published file, verified on every build (V01)",stg.source_file,,True
+audit.v_lineage_council_year,generated_t,numeric,tonnes,Household waste generated,dw.fact_household_waste,,True
+audit.v_lineage_council_year,locator,text,,"Where to find the values in the published file, in words",,,True
+audit.v_lineage_council_year,recycled_t,numeric,tonnes,Household waste recycled,dw.fact_household_waste,,True
+audit.v_lineage_council_year,recycling_rate_pub,numeric,%,Recycling rate as published,dw.fact_household_waste,,True
+audit.v_lineage_council_year,release_id,character varying,,SEPA release the council-year comes from,dw.fact_household_waste,,True
+audit.v_lineage_council_year,source_id,character varying,,Source file id in config/sources.yaml,stg.source_file,,True
+audit.v_lineage_council_year,source_rows,integer,,"Source rows behind the values: 1, or the CSV lines summed for sgov years",,,True
+audit.v_lineage_council_year,src_row,integer,,Row number as Excel shows it; NULL for the sgov CSV,,,True
+audit.v_lineage_council_year,src_sheet,character varying,,Worksheet as recorded by the pipeline; for the 2023 revisions and 2024 summary files this is the title in cell A1 of their one worksheet (Sheet1); NULL for the sgov CSV,,,True
+audit.v_lineage_council_year,version_flag,character varying,,"sgov_vintage, revised, first_published or current",dw.fact_household_waste,,True
+audit.v_lineage_council_year,year,smallint,,Calendar year of the waste data,,,True
 bi.dim_benchmark,applies_to,character varying,,Councils covered,,,True
 bi.dim_benchmark,basis,character varying,,Source and status of the figure,,,True
 bi.dim_benchmark,benchmark_id,character varying,,Benchmark key,,,True

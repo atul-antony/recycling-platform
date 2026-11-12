@@ -634,3 +634,37 @@ Governance approvals and variance decisions are in `docs/governance_approvals.md
 | remaining_capacity_t | numeric | yes | tonnes | Remaining capacity at 31 December, operational landfills only (SEPA's headline totals include non-operational permits and are higher) |  |
 | operational_licences | integer | yes |  | Operational licensed permits in Scotland (council sum; excludes 7 unattributed mobile-plant rows) |  |
 | civic_amenity_sites | integer | yes |  | Operational civic amenity permits in Scotland (council sum) |  |
+
+## audit.lineage
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| run_id | integer | no |  | Build that wrote the row | audit.load_run |
+| stage | character varying | no |  | raw (file in Raw Data, checksum in config/sources.yaml), reference (hand-maintained file), input (hand-in file), staging (stg table), curated (dw table), view (dw view), model (bi view, Power BI) |  |
+| object_name | character varying | no |  | schema.table, raw:<source_id> (config/sources.yaml) or a repository path |  |
+| object_type | character varying | no |  | file, table or view |  |
+| built_by | text | no |  | Parser, Python function or SQL file that builds the object |  |
+| inputs | text | yes |  | Direct inputs, comma-separated lineage object names | staging: from src_file_id; views: information_schema.view_table_usage; Python-built tables: declared in src/pipeline/lineage.py and checked by V27 |
+| raw_sources | text | yes |  | Raw Data files (source_id) and hand-in files the object goes back to, following every step | inputs followed recursively to raw and input rows |
+| row_count | integer | yes |  | Rows in the object; NULL for files |  |
+| sha256 | character | yes |  | Tables and views: sha256 of every row as text, in byte order (key order for the tables in audit.table_checksum, same value). Files: sha256 of the file (reference and input files with line endings normalised to LF) |  |
+
+## audit.v_lineage_council_year
+
+| Column | Type | Null | Unit | Definition | Source / transformation |
+|---|---|---|---|---|---|
+| council_code | character | yes | GSS code | Council |  |
+| council_name | character varying | yes |  | Council name |  |
+| year | smallint | yes |  | Calendar year of the waste data |  |
+| release_id | character varying | yes |  | SEPA release the council-year comes from | dw.fact_household_waste |
+| version_flag | character varying | yes |  | sgov_vintage, revised, first_published or current | dw.fact_household_waste |
+| source_id | character varying | yes |  | Source file id in config/sources.yaml | stg.source_file |
+| file_path | character varying | yes |  | Path of the published file under Raw Data | stg.source_file |
+| file_sha256 | character | yes |  | sha256 of the published file, verified on every build (V01) | stg.source_file |
+| src_sheet | character varying | yes |  | Worksheet as recorded by the pipeline; for the 2023 revisions and 2024 summary files this is the title in cell A1 of their one worksheet (Sheet1); NULL for the sgov CSV |  |
+| src_row | integer | yes |  | Row number as Excel shows it; NULL for the sgov CSV |  |
+| source_rows | integer | yes |  | Source rows behind the values: 1, or the CSV lines summed for sgov years |  |
+| locator | text | yes |  | Where to find the values in the published file, in words |  |
+| generated_t | numeric | yes | tonnes | Household waste generated | dw.fact_household_waste |
+| recycled_t | numeric | yes | tonnes | Household waste recycled | dw.fact_household_waste |
+| recycling_rate_pub | numeric | yes | % | Recycling rate as published | dw.fact_household_waste |

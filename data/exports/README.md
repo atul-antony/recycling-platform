@@ -34,8 +34,10 @@ rebuild and re-export instead. Checksums are in `manifest.json`.
 | `measure_reference.csv` | 495 | Expected values of the observed DAX measures for every council-year and Scotland, for checking the model. |
 | `forecast_reference.csv` | 64 | Expected values of the forecast DAX measures in the benchmark year (empty until forecasts are loaded). |
 | `scotland_check.csv` | 15 | Scotland's rate rebuilt from the 32 councils vs SEPA's published national rate (rule M06). |
-| `data_dictionary.csv` | 436 | Column definitions for the curated tables. |
-| `validation_results.csv` | 44 | Results of every validation rule in the build these files came from. |
+| `data_dictionary.csv` | 460 | Column definitions for the curated tables. |
+| `validation_results.csv` | 45 | Results of every validation rule in the build these files came from. |
+| `lineage.csv` | 111 | Lineage (O6): every object at every pipeline stage (raw file, staging, curated, view, Power BI model), what it was built from, the published files it goes back to, its row count and sha256. |
+| `lineage_council_year.csv` | 480 | Lineage of the 480 council-years: each one back to its SEPA release, file, checksum, sheet and row. |
 | `exceptions.csv` | 155 | Logged issues (tonnage imbalances, cross-source differences), not corrected in the data. |
 
 ## council_year_panel.csv columns
