@@ -1,31 +1,28 @@
 import os
+import json
 import psycopg
 from dotenv import load_dotenv
 
-# Load environment variables from the project root .env file
 load_dotenv()
 
 def create_db_connection():
-    """Creates a PostgreSQL connection using psycopg 3 and environment variables."""
+    """Creates a PostgreSQL connection using psycopg 3 and DB_URL from .env."""
+    db_url = os.getenv("DB_URL")
+    if not db_url:
+        raise ValueError("DB_URL environment variable is not set in .env")
     try:
-        conn = psycopg.connect(
-            dbname=os.getenv("DB_NAME", "environmental_db"),
-            user=os.getenv("DB_USER", "postgres"),
-            password=os.getenv("DB_PASSWORD", "postgres"),
-            host=os.getenv("DB_HOST", "localhost"),
-            port=os.getenv("DB_PORT", "5432")
-        )
+        conn = psycopg.connect(db_url)
         return conn
     except Exception as e:
         print(f"Database connection failed: {e}")
         return None
 
 def setup_tables(conn):
-    """Sets up clean tables and the Dead-Letter Queue."""
+    """Sets up clean tables and audit exception tracking."""
     with conn.cursor() as cur:
         cur.execute("""
             DROP TABLE IF EXISTS clean_recycling_data CASCADE;
-            DROP TABLE IF EXISTS dead_letter_queue CASCADE;
+            DROP TABLE IF EXISTS audit_exception CASCADE;
             
             CREATE TABLE clean_recycling_data (
                 id SERIAL PRIMARY KEY,
@@ -37,7 +34,7 @@ def setup_tables(conn):
                 loaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
             
-            CREATE TABLE dead_letter_queue (
+            CREATE TABLE audit_exception (
                 id SERIAL PRIMARY KEY,
                 payload JSONB,
                 error_reason TEXT,
@@ -53,7 +50,7 @@ def load_clean_data(conn, data):
                 """INSERT INTO clean_recycling_data (council_code, council_area, tonnage_collected, recycling_rate_pct, contamination_rate_pct)
                    VALUES (%s, %s, %s, %s, %s)""",
                 (
-                    record.get("council_code", "S12000033"),
+                    record.get("council_code", "S12000038"), # Correct Renfrewshire code
                     record.get("council_area"),
                     record.get("tonnage_collected"),
                     record.get("recycling_rate_pct"),
@@ -62,12 +59,15 @@ def load_clean_data(conn, data):
             )
         conn.commit()
 
-def load_failed_data(conn, data):
+def load_failed_data(conn, failed_records):
+    """Inserts failed payloads as valid JSON using json.dumps with specific reasons."""
     with conn.cursor() as cur:
-        for record in data:
+        for item in failed_records:
+            record = item.get("record")
+            reason = item.get("reason", "Unknown validation exception")
             cur.execute(
-                """INSERT INTO dead_letter_queue (payload, error_reason)
+                """INSERT INTO audit_exception (payload, error_reason)
                    VALUES (%s, %s)""",
-                (str(record), "Validation rule violation / schema anomaly")
+                (json.dumps(record), reason)
             )
         conn.commit()
