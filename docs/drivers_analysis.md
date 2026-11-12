@@ -24,9 +24,10 @@ every build, and rule V20 checks it. Results are in `bi.driver_*` (Power BI) and
 1. Scatter plots and **Spearman correlations** of each predictor with the 2024 rate.
 2. **One regression with three predictors fixed before analysis** (ordinary least
    squares), reporting coefficients, 95% confidence intervals and diagnostics.
-   The specification calls it descriptive: three predictors on 32 councils is
-   the limit of Harrell's (2015) guide of about 15 cases per predictor, and
-   nothing is selected from the data.
+   The three predictors were fixed in advance. With 32 councils this gives about
+   11 cases per predictor, slightly below Harrell's (2015) rule of thumb of about
+   15, so no further predictors were added and the results are treated as
+   descriptive.
 3. **Sensitivity checks:** the three island councils removed together, then each
    council removed in turn.
 4. **Stability:** the same regression for 2023 and 2022.
