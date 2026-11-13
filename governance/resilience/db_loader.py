@@ -6,17 +6,16 @@ from dotenv import load_dotenv
 load_dotenv()
 
 def create_db_connection():
-    """Creates a PostgreSQL connection using psycopg 3 and DB_URL from .env."""
-    db_url = os.getenv("DB_URL")
+    """Creates a PostgreSQL connection using psycopg 3 and TEST_DB_URL from .env."""
+    db_url = os.getenv("TEST_DB_URL") or os.getenv("DB_URL")
     if not db_url:
-        raise ValueError("DB_URL environment variable is not set in .env")
+        raise ValueError("TEST_DB_URL or DB_URL environment variable is not set in .env")
     try:
         conn = psycopg.connect(db_url)
         return conn
     except Exception as e:
         print(f"Database connection failed: {e}")
         return None
-
 def setup_tables(conn):
     """Sets up clean tables and audit exception tracking."""
     with conn.cursor() as cur:
