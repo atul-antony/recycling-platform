@@ -9,9 +9,9 @@ def validate_record(record):
     if missing:
         return False, f"Missing mandatory fields: {', '.join(missing)}"
     
-    code = record.get("council_code", "S12000038")
-    if not bool(re.match(r"^S12\d{6}$", str(code))):
-        return False, f"Invalid council code format: {code}"
+   code = record.get("council_code")
+if not code or not bool(re.match(r"^S12\d{6}$", str(code))):
+    return False, f"Missing or invalid council code format: {code}"
 
     negative_fields = [k for k, v in record.items() if isinstance(v, (int, float)) and v < 0]
     if negative_fields:
