@@ -32,9 +32,9 @@ erDiagram
 | Table | Grain (one row is) | Rows | Notes |
 |---|---|---|---|
 | `fact_waste` | one council in one observed year | 480 | Tonnes and population only. No rates: a rate cannot be summed, so the measure divides summed tonnes. |
-| `fact_forecast` | one council, one forecast year, one scenario | 0 until Forecasting delivers (then 32 x 6 x 2 = 384) | Rates and intervals as delivered. Kept apart from SEPA tonnes, because forecast rates cannot be added across councils. |
+| `fact_forecast` | one council, one forecast year, one scenario | 320 (32 councils x 5 years x 2 scenarios, 2026-2030; delivered 30 Oct 2026) | Rates and intervals as delivered. Kept apart from SEPA tonnes, because forecast rates cannot be added across councils. |
 | `dim_council` | one council | 32 | Includes the council characteristics for the drivers analysis: deprivation (SIMD 2020v2), rural share (URC 2022), density and population (latest year), island flag. These are dated snapshots, not yearly values. |
-| `dim_year` | one year | 20 (2011-2030) | Observed or forecast, SEPA definition period, the metals method of each year, and a break marker for 2014, 2021 and 2025 with the reason. |
+| `dim_year` | one year | 20 (2011-2030) | Observed or forecast, SEPA definition period, the metals method of each year, and a break marker for 2014, 2021 and 2026 with the reason. |
 | `dim_scenario` | one forecast scenario | 2 | `current_trend`, `policy_change` (Forecasting spec). |
 | `dim_benchmark` | one benchmark | 1 | 60% in 2030, its source and status. Marked **proposed** until Governance confirms it. Not related to the facts. |
 
@@ -113,7 +113,7 @@ All are many-to-one, with single cross-filter direction (dimension filters fact)
 2. Add the measures one of two ways:
    - **All at once (recommended):** install Tabular Editor 2 (free). In Power BI open
      External Tools → Tabular Editor → C# Script, open `powerbi/create_measures.csx`,
-     Run (F5), then Save (Ctrl+S). This creates all 33 measures with their format
+     Run (F5), then Save (Ctrl+S). This creates all 34 measures with their format
      strings, display folders and descriptions. Run it again after any change to
      `measures.yaml`: it replaces existing measures rather than duplicating them.
    - **By hand:** for each block in `powerbi/measures.dax`, select `_Measures` → New
@@ -166,7 +166,7 @@ why.
 | Column | Type | Rule |
 |---|---|---|
 | `council_code` | text | one of the 32 GSS codes in `dim_council` |
-| `year` | integer | 2025-2030 only (forecast years); never an observed year |
+| `year` | integer | 2026-2030 only (forecast years); never an observed year |
 | `scenario_code` | text | `current_trend` or `policy_change` (`reference/scenarios.csv`) |
 | `point_pct` | number | percentage 0-100, like SEPA's rates (not 0-1) |
 | `lower80_pct`, `upper80_pct`, `lower95_pct`, `upper95_pct` | number | 0-100 and lower95 ≤ lower80 ≤ point ≤ upper80 ≤ upper95 |
@@ -175,7 +175,7 @@ why.
 | `borderline` | true/false | true if the 80% interval contains 60; 2030 rows |
 | `model` | text | model name, e.g. `ETS_damped` |
 | `run_date` | date | YYYY-MM-DD |
-| `input_release` | text | SEPA release fitted on, e.g. `SEPA_2025` (`reference/releases.csv`) |
+| `input_release` | text | SEPA release fitted on, e.g. `SEPA_2026` (`reference/releases.csv`) |
 
 Every council must have every forecast year for every scenario it includes, and no
 council-year-scenario may appear twice. Extra columns, such as a definition-period
