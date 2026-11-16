@@ -36,7 +36,7 @@ erDiagram
 | `dim_council` | one council | 32 | Includes the council characteristics for the drivers analysis: deprivation (SIMD 2020v2), rural share (URC 2022), density and population (latest year), island flag. These are dated snapshots, not yearly values. |
 | `dim_year` | one year | 20 (2011-2030) | Observed or forecast, SEPA definition period, the metals method of each year, and a break marker for 2014, 2021 and 2026 with the reason. |
 | `dim_scenario` | one forecast scenario | 2 | `current_trend`, `policy_change` (Forecasting spec). |
-| `dim_benchmark` | one benchmark | 1 | 60% in 2030, its source and status. Marked **proposed** until Governance confirms it. Not related to the facts. |
+| `dim_benchmark` | one benchmark | 1 | 60% in 2030, its source and status: **confirmed** by the Governance lead on 20 Oct 2026 (`reference/benchmarks.csv`). Not related to the facts. |
 
 Decisions behind the design are in `docs/decisions.md` (18 Oct 2026 entries).
 
@@ -216,9 +216,10 @@ Caption the page: *associations between council areas, not causes*.
   the per-council size of the change is the seam estimate (largest: Edinburgh, Aberdeen,
   Shetland, which send residual waste to incinerators). Forecasting should treat 2021 as a
   break (Blessing's spec already does).
-- **The benchmark is proposed.** 60% in 2030 is the group's common benchmark, not a
-  statutory council target. `[Benchmark caption]` says "proposed" until
-  `reference/benchmarks.csv` records Governance's confirmation.
+- **The benchmark is confirmed, not statutory.** 60% in 2030 is the group's common
+  benchmark, confirmed by the Governance lead on 20 Oct 2026 (`reference/benchmarks.csv`).
+  It is not a statutory council target. `[Benchmark caption]` would show "proposed" only
+  if that status were changed back.
 - **Rank ties share a rank** (SQL `RANK`; DAX `RANKX` with Skip).
 
 ## References

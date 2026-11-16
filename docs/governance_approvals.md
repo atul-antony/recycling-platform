@@ -78,9 +78,8 @@ recycling benchmark for 2030**, as recorded in `reference/benchmarks.csv`
 - **Scope:** household waste, matching the SEPA data in the platform. Not to be
   confused with the EU target of 60% of *municipal* waste by 2030
   (Directive (EU) 2018/851), which covers a wider waste stream.
-- **Still to do:** set `status` to `confirmed` and fill in `confirmed_by` and
-  `confirmed_on` in `reference/benchmarks.csv`; the dashboard caption shows
-  "(proposed)" until then.
+- **Done:** `reference/benchmarks.csv` records `status = confirmed`,
+  confirmed on 2026-10-20, so the dashboard caption no longer shows "(proposed)".
 
 ### 2. Historical data variance (2011-2020)
 
