@@ -5,11 +5,12 @@ from governance.resilience.fault_injector import inject_faults
 
 def validate_record(record):
     """Validates a record against schema rules and returns (is_valid, reason)."""
-    missing = [k for k in ["council_area", "tonnage_collected", "recycling_rate_pct"] if k not in record or record[k] is None]
+    # council_code is now strictly mandatory with no default fallback
+    missing = [k for k in ["council_code", "council_area", "tonnage_collected", "recycling_rate_pct"] if k not in record or record[k] is None]
     if missing:
         return False, f"Missing mandatory fields: {', '.join(missing)}"
     
-    code = record.get("council_code", "S12000038")
+    code = record.get("council_code")
     if not bool(re.match(r"^S12\d{6}$", str(code))):
         return False, f"Invalid council code format: {code}"
 

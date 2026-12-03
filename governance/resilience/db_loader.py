@@ -2,20 +2,31 @@ import os
 import json
 import psycopg
 from dotenv import load_dotenv
+from urllib.parse import urlparse
 
 load_dotenv()
 
 def create_db_connection():
-    """Creates a PostgreSQL connection using psycopg 3 and DB_URL from .env."""
-    db_url = os.getenv("DB_URL")
+    """Creates a PostgreSQL connection using psycopg 3 with strict TEST_DB_URL validation."""
+    # 1. Enforce strict TEST_DB_URL with no fallback to DB_URL
+    db_url = os.getenv("TEST_DB_URL")
     if not db_url:
-        raise ValueError("DB_URL environment variable is not set in .env")
+        raise ValueError("CRITICAL: TEST_DB_URL is not set. Refusing to run in a non-test environment.")
+    
+    # Verify that the database name strictly ends in _test
+    parsed_url = urlparse(db_url)
+    db_name = parsed_url.path.lstrip('/')
+    if not db_name.endswith('_test'):
+        raise ValueError(f"CRITICAL: Database name '{db_name}' does not end in '_test'. Refusing execution.")
+
+    # 2. Fix connection string format for psycopg (replace SQLAlchemy prefix)
+    db_url = db_url.replace("postgresql+psycopg://", "postgresql://", 1)
+
     try:
         conn = psycopg.connect(db_url)
         return conn
     except Exception as e:
-        print(f"Database connection failed: {e}")
-        return None
+        raise RuntimeError(f"Database connection failed: {e}")
 
 def setup_tables(conn):
     """Sets up clean tables and audit exception tracking."""
@@ -48,9 +59,9 @@ def load_clean_data(conn, data):
         for record in data:
             cur.execute(
                 """INSERT INTO clean_recycling_data (council_code, council_area, tonnage_collected, recycling_rate_pct, contamination_rate_pct)
-                   VALUES (%s, %s, %s, %s, %s)""",
+                    VALUES (%s, %s, %s, %s, %s)""",
                 (
-                    record.get("council_code", "S12000038"), # Correct Renfrewshire code
+                    record.get("council_code"), # 3. Dropped "S12000038" default fallback to match validation
                     record.get("council_area"),
                     record.get("tonnage_collected"),
                     record.get("recycling_rate_pct"),
@@ -67,7 +78,7 @@ def load_failed_data(conn, failed_records):
             reason = item.get("reason", "Unknown validation exception")
             cur.execute(
                 """INSERT INTO audit_exception (payload, error_reason)
-                   VALUES (%s, %s)""",
+                    VALUES (%s, %s)""",
                 (json.dumps(record), reason)
             )
         conn.commit()
